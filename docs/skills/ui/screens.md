@@ -27,13 +27,15 @@ The About screen links to the project website, email, GitHub, X, and Threads as
 full-width text buttons. Threads announces `threads · @khlebobul` and opens
 `https://www.threads.com/@khlebobul` with the external URL launcher.
 
-After two successful video conversions, the result screen requests a rating.
-After three successful conversions, it can show a modal for the photo-compression
-app already linked in Settings and About. Each prompt has its own conversion
-counter and three-month cooldown. Only one prompt can appear per compression
-run. The photo suggestion slides in at the top with the same app card as Settings
-and About, without a border or shadow. It auto-dismisses, has a close button,
-and disappears when the compression screen closes.
+After two successful video conversions, the result screen can request a rating.
+After three successful conversions, it can suggest minimo (photo) using the app
+card from Settings and About. The rating and photo prompts keep their own
+conversion counters and three-month cooldowns.
+After seven successful compression runs, the app can show a one-time invitation
+to star the video repository on GitHub. The GitHub invitation waits for an
+eligible run if the rating or photo prompt takes that slot. Both banners slide
+in at the top, can be closed, and disappear after ten seconds or when leaving
+the compression screen. Reduced motion skips the entry animation.
 
 The start-screen bottom menu also opens a local statistics sheet showing the
 number of successfully compressed videos and total space saved. Its counters

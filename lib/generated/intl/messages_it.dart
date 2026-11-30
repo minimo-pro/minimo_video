@@ -161,6 +161,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "githubRepository": MessageLookupByLibrary.simpleMessage(
       "repository github",
     ),
+    "githubStarPrompt": MessageLookupByLibrary.simpleMessage(
+      "Sostieni minimo con una stella su GitHub",
+    ),
     "good": MessageLookupByLibrary.simpleMessage("buona"),
     "hdrToSdrHint": MessageLookupByLibrary.simpleMessage(
       "il video HDR verrà convertito in SDR — i colori potrebbero cambiare leggermente",

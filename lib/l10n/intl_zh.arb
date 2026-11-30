@@ -43,6 +43,7 @@
   "photoAppDescription": "直接在手机上压缩照片",
   "projectWebsite": "项目网站",
   "githubRepository": "github 仓库",
+  "githubStarPrompt": "在 GitHub 上给 minimo 点颗星，支持项目开发",
   "xTwitter": "x (twitter)",
   "myWebsite": "我的网站",
   "myOtherApps": "我的其他应用",
