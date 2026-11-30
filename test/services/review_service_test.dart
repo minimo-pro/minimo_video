@@ -114,4 +114,46 @@ void main() {
     );
     expect(requests, 2);
   });
+
+  test(
+    'GitHub prompt waits for seven successful runs and shows once',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      var reviewAvailable = false;
+      final service = ReviewService(
+        isAvailable: () async => reviewAvailable,
+        requestReview: () async {},
+        now: () => DateTime(2026, 11, 29),
+      );
+
+      for (var run = 0; run < 6; run++) {
+        expect(
+          await service.onSuccessfulConversions(10),
+          CompressionPrompt.none,
+        );
+      }
+      expect(await service.onSuccessfulConversions(0), CompressionPrompt.none);
+      expect(
+        await service.onSuccessfulConversions(1),
+        CompressionPrompt.githubStar,
+      );
+
+      reviewAvailable = true;
+      expect(
+        await service.onSuccessfulConversions(1),
+        CompressionPrompt.review,
+      );
+      expect(
+        await service.onSuccessfulConversions(1),
+        CompressionPrompt.photoApp,
+      );
+      expect(
+        await service.onSuccessfulConversions(1),
+        CompressionPrompt.githubStar,
+      );
+
+      await service.markGithubPromptShown();
+      expect(await service.onSuccessfulConversions(1), CompressionPrompt.none);
+    },
+  );
 }

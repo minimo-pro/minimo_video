@@ -2,8 +2,9 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../constants/app_icons.dart';
 import '../../../generated/l10n.dart';
@@ -99,8 +100,9 @@ class _CompressViewState extends State<_CompressView>
   final _videoFileAdapter = VideoFileAdapter();
   var _backgroundedWhileProcessing = false;
   int? _promptRequestedForRunId;
-  final _photoPrompt = OverlayPortalController();
-  Timer? _photoPromptTimer;
+  bool _showGithub = false;
+  final _resultPrompt = OverlayPortalController();
+  Timer? _resultPromptTimer;
   bool _loadingVideos = false;
   bool _screenAwakeEnabled = false;
   (int, int)? _loadingProgress;
@@ -123,7 +125,7 @@ class _CompressViewState extends State<_CompressView>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _photoPromptTimer?.cancel();
+    _resultPromptTimer?.cancel();
     if (_loadingVideos) {
       unawaited(_videoFileAdapter.cancelVideoPick());
     }
@@ -152,8 +154,8 @@ class _CompressViewState extends State<_CompressView>
   @override
   Widget build(BuildContext context) {
     return OverlayPortal(
-      controller: _photoPrompt,
-      overlayChildBuilder: _buildPhotoPrompt,
+      controller: _resultPrompt,
+      overlayChildBuilder: _buildResultPrompt,
       child: _buildContent(context),
     );
   }
@@ -251,7 +253,7 @@ class _CompressViewState extends State<_CompressView>
     );
   }
 
-  Widget _buildPhotoPrompt(BuildContext context) {
+  Widget _buildResultPrompt(BuildContext context) {
     return Positioned(
       left: 18,
       right: 18,
@@ -276,36 +278,53 @@ class _CompressViewState extends State<_CompressView>
             color: AppTheme.of(context).frameBackgroundColor,
             borderRadius: BorderRadius.circular(15),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
+              padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            S.of(context).photoAppPromptTitle,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                        ),
-                        Tooltip(
-                          message: MaterialLocalizations.of(
-                            context,
-                          ).closeButtonTooltip,
-                          child: AppActionButton(
-                            width: 40,
-                            height: 40,
-                            icon: AppIcons.close,
-                            variant: AppActionButtonVariant.text,
-                            onPressed: _dismissPhotoPrompt,
-                          ),
-                        ),
-                      ],
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: Tooltip(
+                      message: MaterialLocalizations.of(
+                        context,
+                      ).closeButtonTooltip,
+                      child: AppActionButton(
+                        width: 44,
+                        height: 44,
+                        icon: AppIcons.close,
+                        variant: AppActionButtonVariant.text,
+                        onPressed: _dismissResultPrompt,
+                      ),
                     ),
                   ),
-                  const PhotoAppCard(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Text(
+                      _showGithub
+                          ? S.of(context).githubStarPrompt
+                          : S.of(context).photoAppPromptTitle,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  if (_showGithub)
+                    AppActionButton(
+                      width: double.infinity,
+                      label: S.of(context).githubRepository,
+                      fontSize: 18,
+                      onPressed: () {
+                        _dismissResultPrompt();
+                        launchUrl(
+                          Uri.parse(
+                            'https://github.com/minimo-pro/minimo_video',
+                          ),
+                          mode: LaunchMode.externalApplication,
+                        );
+                      },
+                    )
+                  else
+                    const PhotoAppCard(),
                 ],
               ),
             ),
@@ -315,9 +334,9 @@ class _CompressViewState extends State<_CompressView>
     );
   }
 
-  void _dismissPhotoPrompt() {
-    _photoPromptTimer?.cancel();
-    _photoPrompt.hide();
+  void _dismissResultPrompt() {
+    _resultPromptTimer?.cancel();
+    _resultPrompt.hide();
   }
 
   Future<void> _pickMoreVideos() async {
@@ -398,18 +417,35 @@ class _CompressViewState extends State<_CompressView>
     }
 
     _promptRequestedForRunId = state.compressionRunId;
-    final prompt = await ReviewService.instance.onSuccessfulConversions(
-      state.successfulOutputPaths.length,
-    );
-    if (prompt != CompressionPrompt.photoApp ||
+    late final CompressionPrompt prompt;
+    try {
+      prompt = await ReviewService.instance.onSuccessfulConversions(
+        state.successfulOutputPaths.length,
+      );
+    } catch (_) {
+      return;
+    }
+    if ((prompt != CompressionPrompt.photoApp &&
+            prompt != CompressionPrompt.githubStar) ||
         !mounted ||
         context.read<CompressBloc>().state.compressionRunId !=
             state.compressionRunId) {
       return;
     }
-    _photoPrompt.show();
-    _photoPromptTimer?.cancel();
-    _photoPromptTimer = Timer(const Duration(seconds: 10), _dismissPhotoPrompt);
+    _showGithub = prompt == CompressionPrompt.githubStar;
+    _resultPrompt.show();
+    _resultPromptTimer?.cancel();
+    _resultPromptTimer = Timer(
+      const Duration(seconds: 10),
+      _dismissResultPrompt,
+    );
+    if (_showGithub) {
+      try {
+        await ReviewService.instance.markGithubPromptShown();
+      } catch (_) {
+        return;
+      }
+    }
   }
 
   void _showSaveMessage(BuildContext context, CompressState state) {

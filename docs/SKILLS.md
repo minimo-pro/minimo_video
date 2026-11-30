@@ -42,7 +42,7 @@ Compression presets, native pipeline, progress, cancellation, and output policy.
 English/Russian ARB workflow and generated files.
 
 ### #[[file:skills/features/changelog.md]]
-Versioned in-app changelog, remote copy override, and seen-version tracking.
+Bundled in-app changelog and seen-version tracking.
 
 ### #[[file:skills/features/platform.md]]
 iOS/Android media pickers, permissions, deletion, thumbnails, and orientation.

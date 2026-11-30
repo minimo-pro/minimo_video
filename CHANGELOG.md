@@ -1,3 +1,13 @@
+## [1.3.3]
+
+### Added
+
+* After seven successful compression runs, the results screen can show a one-time invitation to star [minimo (video) on GitHub](https://github.com/minimo-pro/minimo_video).
+
+### Changed
+
+* Refresh the results banner that suggests trying minimo (photo).
+
 ## [1.3.2]
 
 ### Fixed

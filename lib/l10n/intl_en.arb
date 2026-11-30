@@ -41,6 +41,7 @@
   "changelogDone": "got it",
   "projectWebsite": "project website",
   "githubRepository": "github repository",
+  "githubStarPrompt": "Support minimo with a star on GitHub?",
   "xTwitter": "x (twitter)",
   "myWebsite": "my website",
   "myOtherApps": "my other apps",

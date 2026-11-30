@@ -1,7 +1,7 @@
 import 'package:rate_my_app/rate_my_app.dart' show RateMyApp;
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum CompressionPrompt { none, review, photoApp }
+enum CompressionPrompt { none, review, photoApp, githubStar }
 
 class ReviewService {
   static const _successfulConversionsKey = 'review_successful_conversions';
@@ -11,6 +11,10 @@ class ReviewService {
   static const _successfulConversionsToShowReview = 2;
   static const _successfulConversionsToShowPhotoApp = 3;
   static const _monthsBetweenReviews = 3;
+
+  static const _githubRunsKey = 'github_star_successful_runs';
+  static const _githubShownKey = 'github_star_prompt_shown';
+  static const _runsToShowGithub = 7;
 
   static final instance = ReviewService();
   static const _rateMyApp = RateMyApp.customConditions(
@@ -46,7 +50,23 @@ class ReviewService {
       _photoConversionsKey,
       (prefs.getInt(_photoConversionsKey) ?? 0) + count,
     );
-    return _showPromptIfAllowed(prefs);
+    final githubShown = prefs.getBool(_githubShownKey) ?? false;
+    final runs = (prefs.getInt(_githubRunsKey) ?? 0) + 1;
+    if (!githubShown && runs <= _runsToShowGithub) {
+      await prefs.setInt(_githubRunsKey, runs);
+    }
+    final prompt = await _showPromptIfAllowed(prefs);
+    if (prompt == CompressionPrompt.none &&
+        !githubShown &&
+        runs >= _runsToShowGithub) {
+      return CompressionPrompt.githubStar;
+    }
+    return prompt;
+  }
+
+  Future<void> markGithubPromptShown() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_githubShownKey, true);
   }
 
   Future<CompressionPrompt> _showPromptIfAllowed(

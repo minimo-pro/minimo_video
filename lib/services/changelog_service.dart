@@ -43,6 +43,60 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.3.3': {
+    Language.en: [
+      'the results screen has a refreshed suggestion to try minimo (photo).',
+      'after several successful compression runs, you may see a one-time invitation to star minimo on GitHub.',
+    ],
+    Language.de: [
+      'in der ergebnisansicht erscheint der überarbeitete hinweis auf minimo (photo).',
+      'nach mehreren erfolgreichen komprimierungsvorgängen kann dort einmalig eine einladung erscheinen, minimo auf GitHub einen stern zu geben.',
+    ],
+    Language.es: [
+      'la pantalla de resultados muestra una sugerencia renovada para probar minimo (photo).',
+      'tras varias sesiones de compresión correctas, puede aparecer una invitación única para darle una estrella a minimo en GitHub.',
+    ],
+    Language.fr: [
+      'la suggestion d’essayer minimo (photo) a été revue sur l’écran des résultats.',
+      'après plusieurs compressions réussies, une invitation à donner une étoile à minimo sur GitHub peut s’afficher une seule fois.',
+    ],
+    Language.hi: [
+      'नतीजों की स्क्रीन पर minimo (photo) आज़माने का सुझाव नए रूप में दिखता है।',
+      'कई सफल कंप्रेशन के बाद GitHub पर minimo को स्टार देने का संदेश एक बार दिख सकता है।',
+    ],
+    Language.it: [
+      'nella schermata dei risultati trovi un invito rinnovato a provare minimo (photo).',
+      'dopo diverse compressioni riuscite può apparire un solo invito a dare una stella a minimo su GitHub.',
+    ],
+    Language.ja: [
+      '結果画面で minimo (photo) を案内するバナーのデザインを更新しました。',
+      '圧縮に何度か成功すると、GitHub で minimo にスターを付ける案内が一度だけ表示されることがあります。',
+    ],
+    Language.ko: [
+      '결과 화면에서 minimo (photo)를 추천하는 배너를 새롭게 바꿨어요.',
+      '압축에 여러 번 성공하면 GitHub에서 minimo에 스타를 달아 달라는 안내가 한 번 표시될 수 있어요.',
+    ],
+    Language.nl: [
+      'de suggestie om minimo (photo) te proberen is vernieuwd op het resultatenscherm.',
+      'na een paar geslaagde compressies kan er eenmalig een uitnodiging verschijnen om minimo een ster te geven op GitHub.',
+    ],
+    Language.pt: [
+      'a sugestão para experimentar o minimo (photo) foi renovada na tela de resultados.',
+      'após várias compressões bem-sucedidas, pode aparecer um convite único para dar uma estrela ao minimo no GitHub.',
+    ],
+    Language.ru: [
+      'на экране результатов обновился баннер с предложением попробовать minimo (photo).',
+      'после нескольких успешных запусков сжатия может один раз появиться предложение поставить звезду minimo на GitHub.',
+    ],
+    Language.tr: [
+      'sonuç ekranında minimo (photo) uygulamasını deneme önerisi yenilendi.',
+      'birkaç başarılı sıkıştırmadan sonra GitHub’da minimo’ya yıldız vermeniz için tek seferlik bir davet görünebilir.',
+    ],
+    Language.zh: [
+      '结果页更新了推荐试用 minimo (photo) 的横幅。',
+      '多次成功完成压缩后，结果页可能会显示一次邀请，请你在 GitHub 上给 minimo 点星。',
+    ],
+  },
   '1.3.2': {
     Language.en: ['reduced memory usage when importing large videos.'],
     Language.ru: ['снизили расход памяти при импорте больших видео.'],
