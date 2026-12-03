@@ -31,6 +31,11 @@ class CompressionResultView extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = S.of(context);
     final successResults = state.successResults;
+    final comparableResults = Theme.of(context).platform == TargetPlatform.iOS
+        ? successResults
+              .where((item) => !item.source.path.toLowerCase().endsWith('.mkv'))
+              .toList()
+        : successResults;
     final allFailed = successResults.isEmpty;
     final alreadyOptimized = allFailed && state.compressionError == null;
     final originalSize = state.resultsOriginalSize;
@@ -142,9 +147,9 @@ class CompressionResultView extends StatelessWidget {
                         icon: AppIcons.vs,
                         iconWidth: 22,
                         iconHeight: 30,
-                        onPressed: allFailed
+                        onPressed: comparableResults.isEmpty
                             ? null
-                            : () => _showComparison(context),
+                            : () => _showComparison(context, comparableResults),
                       ),
                     ),
                     SizedBox(width: buttonGap),
@@ -224,12 +229,12 @@ class CompressionResultView extends StatelessWidget {
     }
   }
 
-  void _showComparison(BuildContext context) {
+  void _showComparison(BuildContext context, List<CompressedVideo> results) {
     showAppSheet(
       context: context,
       heightFraction: 0.86,
       backgroundColor: Theme.of(context).colorScheme.surface,
-      child: CompressionComparisonSheet(results: state.successResults),
+      child: CompressionComparisonSheet(results: results),
     );
   }
 

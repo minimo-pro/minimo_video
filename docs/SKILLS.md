@@ -52,4 +52,4 @@ Save, share, deletion, result semantics, errors, and known limitations.
 
 ---
 
-*Last updated: November 19, 2026 · v1.3.0+40*
+*Last updated: December 3, 2026 · v1.3.4+44*

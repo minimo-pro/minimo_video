@@ -5,6 +5,7 @@ import Photos
 import PhotosUI
 import UIKit
 import UniformTypeIdentifiers
+import light_compressor_v2
 
 private struct PickedVideoMetadata {
   let creationDate: Date?
@@ -213,8 +214,8 @@ class SceneDelegate: FlutterSceneDelegate, PHPickerViewControllerDelegate, UIDoc
             pendingPickResult(videos)
           case .failure(let error):
             pendingPickResult(FlutterError(
-              code: "pick_failed",
-              message: error.localizedDescription,
+              code: error is MediaError ? "unsupported_mkv" : "pick_failed",
+              message: (error as? MediaError)?.message ?? error.localizedDescription,
               details: nil
             ))
           }
@@ -536,8 +537,9 @@ class SceneDelegate: FlutterSceneDelegate, PHPickerViewControllerDelegate, UIDoc
   }
 
   private func presentDocumentPicker() {
+    let types = [UTType.movie, UTType(filenameExtension: "mkv")].compactMap { $0 }
     let picker = UIDocumentPickerViewController(
-      forOpeningContentTypes: [.movie],
+      forOpeningContentTypes: types,
       asCopy: true
     )
     picker.allowsMultipleSelection = true
@@ -877,6 +879,10 @@ class SceneDelegate: FlutterSceneDelegate, PHPickerViewControllerDelegate, UIDoc
           userInfo: [NSLocalizedDescriptionKey:
             "incomplete video copy: expected \(sourceSize) bytes, copied \(outputSize ?? 0)"]
         )
+      }
+      if outputURL.pathExtension.lowercased() == "mkv" {
+        _ = try LightCompressor.mediaInfo(for: outputURL.path)
+        return outputURL
       }
       let asset = AVURLAsset(url: outputURL)
       if asset.tracks(withMediaType: .video).isEmpty {

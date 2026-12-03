@@ -11,20 +11,22 @@ PackageInfo _packageInfo(String version) => PackageInfo(
 );
 
 void main() {
-  test('bundled 1.3.3 banner notes cover every language', () {
-    final translations = <String>{};
-    for (final language in Language.values) {
-      final changes = unseenChanges(
-        lastSeen: '1.3.2',
-        current: '1.3.3',
-        language: language,
-      );
-      expect(changes, hasLength(2));
-      expect(changes.every((change) => change.isNotEmpty), isTrue);
-      translations.add(changes.join('\n'));
-    }
-    expect(translations, hasLength(Language.values.length));
-  });
+  for (final (previous, current) in [('1.3.3', '1.3.4'), ('1.3.2', '1.3.3')]) {
+    test('bundled $current notes cover every language', () {
+      final translations = <String>{};
+      for (final language in Language.values) {
+        final changes = unseenChanges(
+          lastSeen: previous,
+          current: current,
+          language: language,
+        );
+        expect(changes, hasLength(2));
+        expect(changes.every((change) => change.isNotEmpty), isTrue);
+        translations.add(changes.join('\n'));
+      }
+      expect(translations, hasLength(Language.values.length));
+    });
+  }
 
   test('bundled 1.2.0 import and onboarding notes cover every language', () {
     final translations = <String>{};

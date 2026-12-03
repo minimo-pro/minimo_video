@@ -39,7 +39,7 @@ temporary buffers after each chunk. The importer compares the source and cache
 sizes when available, then checks for a video track with AVFoundation. Files
 import logs include the extension and native error code. Flutter debug logs
 also show import and compression errors. The iOS picker requires a container
-AVFoundation can read. MKV is unsupported.
+AVFoundation can read. Files also accepts MKV with H.264 or HEVC video and AAC audio. The compressor remuxes supported MKV files to MP4 for validation, thumbnails, and compression. The side-by-side player skips MKV originals on iOS.
 
 For private-picker videos outside the app's Limited Photos selection, iOS reads
 the embedded QuickTime creation date and ISO 6709 location from the temporary

@@ -43,6 +43,60 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.3.4': {
+    Language.en: [
+      'import and compress supported MKV videos from Files. Use MKV files with H.264 or HEVC video and AAC audio.',
+      'fixed an issue that could interrupt compression when a video had multichannel audio, such as 5.1 surround sound.',
+    ],
+    Language.de: [
+      'kompatible MKV-Videos lassen sich aus der Dateien-App importieren und komprimieren. Unterstützt werden H.264 oder HEVC mit AAC-Ton.',
+      'ein Fehler wurde behoben, der die Komprimierung von Videos mit Mehrkanalton wie 5.1 unterbrechen konnte.',
+    ],
+    Language.es: [
+      'ya puedes importar y comprimir vídeos MKV compatibles desde Archivos. Se admite vídeo H.264 o HEVC con audio AAC.',
+      'se corrigió un fallo que podía interrumpir la compresión de vídeos con audio multicanal, como el sonido 5.1.',
+    ],
+    Language.fr: [
+      'importez et compressez les vidéos MKV compatibles depuis Fichiers. Les formats vidéo H.264 et HEVC sont pris en charge avec du son AAC.',
+      'un problème qui pouvait interrompre la compression de vidéos avec du son multicanal, notamment en 5.1, a été corrigé.',
+    ],
+    Language.hi: [
+      'Files ऐप से समर्थित MKV वीडियो आयात और कंप्रेस करें। AAC ऑडियो के साथ H.264 या HEVC वीडियो समर्थित हैं।',
+      '5.1 जैसे मल्टीचैनल ऑडियो वाले वीडियो का कंप्रेशन रुकने की समस्या ठीक की गई है।',
+    ],
+    Language.it: [
+      'puoi importare e comprimere da File i video MKV compatibili. Sono supportati video H.264 o HEVC con audio AAC.',
+      'è stato risolto un problema che poteva interrompere la compressione di video con audio multicanale, come il surround 5.1.',
+    ],
+    Language.ja: [
+      '「ファイル」から対応するMKV動画を読み込み、圧縮できるようになりました。AAC音声付きのH.264またはHEVC動画に対応します。',
+      '5.1サラウンドなどのマルチチャンネル音声を含む動画で圧縮が中断されることがあった問題を修正しました。',
+    ],
+    Language.ko: [
+      '이제 파일 앱에서 지원되는 MKV 동영상을 가져와 압축할 수 있습니다. AAC 오디오가 포함된 H.264 또는 HEVC 동영상을 지원합니다.',
+      '5.1 서라운드 등 다중 채널 오디오가 포함된 동영상의 압축이 중단될 수 있던 문제를 해결했습니다.',
+    ],
+    Language.nl: [
+      'importeer en comprimeer ondersteunde MKV-video’s vanuit Bestanden. H.264- of HEVC-video met AAC-audio wordt ondersteund.',
+      'een probleem opgelost waardoor compressie kon stoppen bij video’s met meerkanaalsaudio, zoals 5.1-surroundgeluid.',
+    ],
+    Language.pt: [
+      'importe e compacte vídeos MKV compatíveis pelo app Arquivos. São aceitos vídeos H.264 ou HEVC com áudio AAC.',
+      'corrigimos um problema que podia interromper a compactação de vídeos com áudio multicanal, como som surround 5.1.',
+    ],
+    Language.ru: [
+      'теперь можно импортировать и сжимать MKV из приложения «Файлы». Поддерживаются файлы с видео H.264 или HEVC и звуком AAC.',
+      'исправили ошибку, из-за которой могло прерываться сжатие видео с многоканальным звуком, например 5.1.',
+    ],
+    Language.tr: [
+      'desteklenen MKV videolarını Dosyalar’dan içe aktarabilir ve sıkıştırabilirsiniz. AAC ses içeren H.264 veya HEVC videolar desteklenir.',
+      '5.1 surround gibi çok kanallı ses içeren videoların sıkıştırılmasını kesintiye uğratabilen sorun giderildi.',
+    ],
+    Language.zh: [
+      '现在可以从「文件」导入并压缩受支持的 MKV 视频。支持含 AAC 音频的 H.264 或 HEVC 视频。',
+      '修复了压缩含 5.1 环绕声等多声道音频的视频时可能中断的问题。',
+    ],
+  },
   '1.3.3': {
     Language.en: [
       'the results screen has a refreshed suggestion to try minimo (photo).',

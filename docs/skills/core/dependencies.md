@@ -23,7 +23,7 @@
 | `stupid_simple_sheet` | Modal sheets with scroll-to-drag dismissal |
 | `flutter_svg` | SVG icons |
 
-`light_compressor_v2 1.12.0` supports fractional Mbps, optional 10-bit HDR export on iOS, and decoding Dolby Vision through its HEVC base layer on Android. The version is pinned in `pubspec.yaml`. Verify codec changes on physical devices.
+`light_compressor_v2 1.13.0` supports fractional Mbps, optional 10-bit HDR export on iOS, and decoding Dolby Vision through its HEVC base layer on Android. The version is pinned in `pubspec.yaml`. Verify codec changes on physical devices.
 
 UI code imports Material from `package:material_ui/material_ui.dart`. `MainApp` passes `GlobalMaterialLocalizations.delegates` and wraps the navigator in `MaterialUiCompatibilityBridge`, so packages that still import `package:flutter/material.dart` can read the theme. Leave the generated `flutter/material.dart` import in `lib/generated/l10n.dart` alone: `intl_utils` emits it, and that file only uses shared `Locale` and `LocalizationsDelegate` types.
 

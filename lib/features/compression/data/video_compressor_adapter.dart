@@ -257,7 +257,9 @@ class VideoCompressorAdapter {
     return _prepare(() async {
       // MediaMetadataRetriever cannot decode Dolby Vision on most Android
       // devices; the plugin falls back to the HEVC base layer.
-      if (Platform.isAndroid) {
+      if (Platform.isAndroid ||
+          (Platform.isIOS &&
+              path.extension(inputPath).toLowerCase() == '.mkv')) {
         try {
           return await _compressor.getVideoThumbnail(inputPath, quality: 82);
         } catch (_) {}
