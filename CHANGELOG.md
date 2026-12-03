@@ -1,3 +1,17 @@
+## [1.3.4]
+
+### Added
+
+* Import and compress MKV videos from Files on iOS when they contain H.264 or HEVC video and AAC audio ([#76](https://github.com/minimo-pro/minimo_video/issues/76)).
+
+### Fixed
+
+* Fix iOS compression crashes and AAC encoding errors on videos with multichannel audio ([#77](https://github.com/minimo-pro/minimo_video/issues/77)).
+
+### Changed
+
+* Update `light_compressor_v2` to 1.13.0.
+
 ## [1.3.3]
 
 ### Added

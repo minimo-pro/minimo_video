@@ -25,7 +25,7 @@ Advanced mode allows:
 
 With automatic bitrate, `CompressionSettings.effectiveBitrateMbps()` derives the encoder target from the fitted output pixel count, effective output FPS, quality tier, and codec efficiency. Original resolution uses source dimensions for bitrate calculation without passing them as resize dimensions. Requested FPS is capped at the source FPS because the package only downsamples. HEVC targets fewer bits than H.264 for comparable quality. `light_compressor_v2` accepts fractional Mbps. Automatic targets retain their fractional precision and are clamped to `1–8 Mbps`. Manually selected values use `0.5 Mbps` steps up to `20 Mbps` and are absolute, not modified by resolution, FPS, or codec. `CompressionSettings.videoBitrateMbps` and the shared encode plan use `double`; `null` means automatic. Both native compression and native size estimates receive the same unrounded value. Manual bitrate must be finite and greater than zero.
 
-`light_compressor_v2 1.12.0` does not expose encoder speed presets or video
+`light_compressor_v2 1.13.0` does not expose encoder speed presets or video
 container metadata copying. Do not add UI switches for either until the native
 pipeline can honor them on both Android and iOS.
 

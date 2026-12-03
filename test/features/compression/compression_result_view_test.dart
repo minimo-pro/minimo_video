@@ -15,66 +15,78 @@ import 'package:minimo_video/widgets/app_action_button.dart';
 import 'package:minimo_video/widgets/minimo_loader.dart';
 
 void main() {
-  testWidgets('result actions are compare, save, then share', (tester) async {
-    const source = PickedVideo(
-      path: '/video.mp4',
-      name: 'video.mp4',
-      size: 100,
-    );
-    const state = CompressState(
-      status: CompressStatus.done,
-      videos: [source],
-      thumbnailPaths: [null],
-      videoStatuses: [VideoCompressionStatus.compressed],
-      results: [
-        CompressedVideo(
-          source: source,
-          result: CompressionResult(
-            success: true,
-            originalSize: 100,
-            outputSize: 40,
-            outputPath: '/small.mp4',
+  for (final (platform, extension, canCompare) in [
+    (TargetPlatform.iOS, 'mp4', true),
+    (TargetPlatform.iOS, 'mkv', false),
+    (TargetPlatform.android, 'mkv', true),
+  ]) {
+    testWidgets('result actions for $platform and $extension', (tester) async {
+      final source = PickedVideo(
+        path: '/video.$extension',
+        name: 'video.$extension',
+        size: 100,
+      );
+      final state = CompressState(
+        status: CompressStatus.done,
+        videos: [source],
+        thumbnailPaths: [null],
+        videoStatuses: [VideoCompressionStatus.compressed],
+        results: [
+          CompressedVideo(
+            source: source,
+            result: CompressionResult(
+              success: true,
+              originalSize: 100,
+              outputSize: 40,
+              outputPath: '/small.mp4',
+            ),
+          ),
+        ],
+        compressionRunId: 1,
+        processingIndex: 0,
+        progress: 1,
+        elapsed: Duration.zero,
+        settings: CompressionSettings(),
+        isSaving: false,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: const [
+            S.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          theme: ThemeData(platform: platform),
+          home: Scaffold(
+            body: CompressionResultView(state: state, onTryAgain: _noop),
           ),
         ),
-      ],
-      compressionRunId: 1,
-      processingIndex: 0,
-      progress: 1,
-      elapsed: Duration.zero,
-      settings: CompressionSettings(),
-      isSaving: false,
-    );
+      );
 
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: const [
-          S.delegate,
-          ...GlobalMaterialLocalizations.delegates,
-        ],
-        supportedLocales: S.delegate.supportedLocales,
-        home: const Scaffold(
-          body: CompressionResultView(state: state, onTryAgain: _noop),
+      final compare = find.byWidgetPredicate(
+        (widget) => widget is AppActionButton && widget.icon == AppIcons.vs,
+      );
+      expect(
+        tester.widget<AppActionButton>(compare).onPressed != null,
+        canCompare,
+      );
+      final save = find.text('save');
+      final share = find.byWidgetPredicate(
+        (widget) => widget is AppActionButton && widget.icon == AppIcons.share,
+      );
+
+      expect(tester.getCenter(compare).dx, lessThan(tester.getCenter(save).dx));
+      expect(tester.getCenter(save).dx, lessThan(tester.getCenter(share).dx));
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Tooltip && widget.message == 'share or save to…',
         ),
-      ),
-    );
-
-    final compare = find.byWidgetPredicate(
-      (widget) => widget is AppActionButton && widget.icon == AppIcons.vs,
-    );
-    final save = find.text('save');
-    final share = find.byWidgetPredicate(
-      (widget) => widget is AppActionButton && widget.icon == AppIcons.share,
-    );
-
-    expect(tester.getCenter(compare).dx, lessThan(tester.getCenter(save).dx));
-    expect(tester.getCenter(save).dx, lessThan(tester.getCenter(share).dx));
-    expect(
-      find.byWidgetPredicate(
-        (widget) => widget is Tooltip && widget.message == 'share or save to…',
-      ),
-      findsOneWidget,
-    );
-  });
+        findsOneWidget,
+      );
+    });
+  }
 
   testWidgets('shows notice when requested HEVC falls back to H.264', (
     tester,

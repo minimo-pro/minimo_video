@@ -5,7 +5,7 @@
 `ChangelogService` stores a local versioned changelog map in Dart. Keys are semantic versions, language keys use the `Language` enum, and version comparisons use `pub_semver`.
 The app never fetches changelog content remotely.
 
-Current release: `1.3.3+43`. The root and in-app changelogs cover the refreshed photo-app banner and the one-time GitHub invitation. In-app notes are available in all 13 languages.
+Current release: `1.3.4+44`. The root and in-app changelogs cover iOS MKV import and the multichannel audio fix. In-app notes are available in all 13 languages.
 
 ## Seen Version
 

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -382,7 +383,9 @@ class _CompressViewState extends State<_CompressView>
       if (mounted) {
         AppSnackBar.show(
           context,
-          message: S.of(context).failedToPickVideos,
+          message: error is PlatformException && error.code == 'unsupported_mkv'
+              ? error.message ?? S.of(context).failedToPickVideos
+              : S.of(context).failedToPickVideos,
           type: AppSnackBarType.error,
         );
         if (initial) {
