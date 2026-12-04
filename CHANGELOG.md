@@ -1,3 +1,10 @@
+## [1.3.5]
+
+### Changed
+
+* Feedback and bug-report emails now include space for a message followed by the application name, OS version, device model, app version, and build number.
+* Remove the What's New button from the About screen.
+
 ## [1.3.4]
 
 ### Added

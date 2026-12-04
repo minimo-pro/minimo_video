@@ -11,10 +11,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../constants/app_icons.dart';
 import '../generated/l10n.dart';
-import '../services/changelog_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_snack_bar.dart';
-import '../widgets/changelog_dialog.dart';
 import '../widgets/faded_scroll_view.dart';
 import '../widgets/pressable.dart';
 import '../widgets/photo_app_card.dart';
@@ -75,18 +73,33 @@ class InfoScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _sendEmail(
-    BuildContext context, {
-    String? subject,
-    String? body,
-  }) async {
+  Future<void> _sendEmail(BuildContext context, {String? subject}) async {
     final strings = S.of(context);
+    final info = await PackageInfo.fromPlatform();
+    var device = <String, String>{};
+    try {
+      device =
+          await const MethodChannel(
+            'minimo_video/device_info',
+          ).invokeMapMethod<String, String>('getInfo') ??
+          {};
+    } on Exception {
+      // Device diagnostics must not prevent opening a feedback email.
+    }
+    final osName = device['osName'] ?? Platform.operatingSystem;
+    final body =
+        '\n\n--------------------------------------\n'
+        'Application Name: ${info.appName}\n'
+        '$osName: ${device['osVersion'] ?? 'unknown'}\n'
+        'Device Model: ${device['model'] ?? 'unknown'}\n'
+        'App Version: ${info.version}\n'
+        'App Build: ${info.buildNumber}';
     final uri = Uri(
       scheme: 'mailto',
       path: _email,
       query: [
         'subject=${Uri.encodeComponent(subject ?? 'feedback ${strings.appName}')}',
-        if (body != null) 'body=${Uri.encodeComponent(body)}',
+        'body=${Uri.encodeComponent(body)}',
       ].join('&'),
     );
 
@@ -160,7 +173,6 @@ class InfoScreen extends StatelessWidget {
                     _CompressionExplanation(strings: strings),
                     const SizedBox(height: 18),
 
-                    const _WhatsNewLink(),
                     _InfoLink(title: strings.rateTheApp, onTap: _rateApp),
                     _InfoLink(
                       title: strings.shareWithFriends,
@@ -171,7 +183,6 @@ class InfoScreen extends StatelessWidget {
                       onTap: () => _sendEmail(
                         context,
                         subject: '${strings.appName} — ${strings.reportBug}',
-                        body: strings.bugReportBody,
                       ),
                     ),
                     _InfoLink(
@@ -209,47 +220,6 @@ class InfoScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _WhatsNewLink extends StatefulWidget {
-  const _WhatsNewLink();
-
-  @override
-  State<_WhatsNewLink> createState() => _WhatsNewLinkState();
-}
-
-class _WhatsNewLinkState extends State<_WhatsNewLink> {
-  ChangelogUpdate? _update;
-  String? _languageCode;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final languageCode = Localizations.localeOf(context).languageCode;
-    if (_languageCode == languageCode) return;
-    _languageCode = languageCode;
-    _load(languageCode);
-  }
-
-  Future<void> _load(String languageCode) async {
-    final update = await ChangelogService.instance.currentUpdate(
-      language: Language.fromCode(languageCode),
-    );
-    if (mounted && _languageCode == languageCode) {
-      setState(() => _update = update);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final update = _update;
-    if (update == null) return const SizedBox.shrink();
-
-    return _InfoLink(
-      title: S.of(context).changelogTitle(update.version),
-      onTap: () => showChangelogDialog(context, update),
     );
   }
 }

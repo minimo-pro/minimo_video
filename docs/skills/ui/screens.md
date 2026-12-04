@@ -24,8 +24,13 @@ last action both save onboarding completion and the current changelog version
 before replacing the route with `StartRoute`.
 
 The About screen links to the project website, email, GitHub, X, and Threads as
-full-width text buttons. Threads announces `threads · @khlebobul` and opens
+full-width text buttons. It has no What's New button; update notes appear through
+the start-screen changelog prompt. Threads announces `threads · @khlebobul` and opens
 `https://www.threads.com/@khlebobul` with the external URL launcher.
+Both email and bug-report actions open a draft with blank space for the user's
+message, a separator, then Application Name, iOS/Android version, Device Model,
+App Version, and App Build. Values come from the installed app and device;
+unavailable device diagnostics use `unknown` without blocking the draft.
 
 After two successful video conversions, the result screen can request a rating.
 After three successful conversions, it can suggest minimo (photo) using the app

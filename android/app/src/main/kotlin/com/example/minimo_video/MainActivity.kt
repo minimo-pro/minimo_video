@@ -31,6 +31,19 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
+            "minimo_video/device_info"
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getInfo" -> result.success(mapOf(
+                    "osName" to "Android",
+                    "osVersion" to Build.VERSION.RELEASE,
+                    "model" to Build.MODEL
+                ))
+                else -> result.notImplemented()
+            }
+        }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
             "minimo_video/thermal"
         ).setMethodCallHandler { call, result ->
             when (call.method) {

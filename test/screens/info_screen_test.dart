@@ -18,9 +18,25 @@ void main() {
     PackageInfo.setMockInitialValues(
       appName: 'minimo',
       packageName: 'minimo',
-      version: '1.2.0',
-      buildNumber: '38',
+      version: '3.1.2',
+      buildNumber: '20',
       buildSignature: '',
+    );
+    const deviceChannel = MethodChannel('minimo_video/device_info');
+    var failDeviceInfo = false;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      deviceChannel,
+      (call) async {
+        expect(call.method, 'getInfo');
+        if (failDeviceInfo) throw PlatformException(code: 'UNAVAILABLE');
+        return {'osName': 'iOS', 'osVersion': '27.2', 'model': 'iPhone18,4'};
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        deviceChannel,
+        null,
+      ),
     );
     const channel = MethodChannel('plugins.flutter.io/url_launcher');
     MethodCall? launched;
@@ -66,10 +82,14 @@ void main() {
     expect(mail.scheme, 'mailto');
     expect(mail.path, 'khlebobul@gmail.com');
     expect(mail.queryParameters['subject'], endsWith(' — сообщить об ошибке'));
-    expect(
-      mail.queryParameters['body'],
-      'Опишите, что произошло и как повторить ошибку.',
-    );
+    const expectedBody =
+        '\n\n--------------------------------------\n'
+        'Application Name: minimo\n'
+        'iOS: 27.2\n'
+        'Device Model: iPhone18,4\n'
+        'App Version: 3.1.2\n'
+        'App Build: 20';
+    expect(mail.queryParameters['body'], expectedBody);
 
     MethodCall? clipboard;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -90,6 +110,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(clipboard?.arguments, {'text': 'khlebobul@gmail.com'});
     failLaunch = false;
+
+    final email = find.text('email');
+    await tester.ensureVisible(email);
+    await tester.pumpAndSettle();
+    await tester.tap(email);
+    await tester.pumpAndSettle();
+    final feedback = Uri.parse((launched!.arguments as Map)['url'] as String);
+    expect(feedback.queryParameters['subject'], startsWith('feedback '));
+    expect(feedback.queryParameters['body'], expectedBody);
+
+    failDeviceInfo = true;
+    await tester.tap(email);
+    await tester.pumpAndSettle();
+    final withoutDevice = Uri.parse(
+      (launched!.arguments as Map)['url'] as String,
+    );
+    expect(
+      withoutDevice.queryParameters['body'],
+      contains('Device Model: unknown'),
+    );
+    expect(withoutDevice.queryParameters['body'], contains('App Build: 20'));
 
     final threads = find.text('threads');
     expect(threads, findsOneWidget);
