@@ -33,6 +33,27 @@ class SceneDelegate: FlutterSceneDelegate, PHPickerViewControllerDelegate, UIDoc
 
     guard let controller = window?.rootViewController as? FlutterViewController else { return }
 
+    let deviceChannel = FlutterMethodChannel(
+      name: "minimo_video/device_info",
+      binaryMessenger: controller.binaryMessenger
+    )
+    deviceChannel.setMethodCallHandler { call, result in
+      guard call.method == "getInfo" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      var systemInfo = utsname()
+      uname(&systemInfo)
+      let model = withUnsafeBytes(of: &systemInfo.machine) {
+        String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self)
+      }
+      result([
+        "osName": "iOS",
+        "osVersion": UIDevice.current.systemVersion,
+        "model": model,
+      ])
+    }
+
     let backgroundChannel = FlutterMethodChannel(
       name: "minimo_video/background_compression",
       binaryMessenger: controller.binaryMessenger

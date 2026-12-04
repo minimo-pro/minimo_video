@@ -11,6 +11,21 @@ PackageInfo _packageInfo(String version) => PackageInfo(
 );
 
 void main() {
+  test('bundled 1.3.5 feedback notes cover every language', () {
+    final translations = <String>{};
+    for (final language in Language.values) {
+      final changes = unseenChanges(
+        lastSeen: '1.3.4',
+        current: '1.3.5',
+        language: language,
+      );
+      expect(changes, hasLength(1));
+      expect(changes.single, isNotEmpty);
+      translations.add(changes.single);
+    }
+    expect(translations, hasLength(Language.values.length));
+  });
+
   for (final (previous, current) in [('1.3.3', '1.3.4'), ('1.3.2', '1.3.3')]) {
     test('bundled $current notes cover every language', () {
       final translations = <String>{};

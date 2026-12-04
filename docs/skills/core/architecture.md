@@ -54,6 +54,10 @@ onboarding, active compression, and unsaved results are never interrupted.
 
 Channel `minimo_video/thermal` exposes `currentState` for overheating warnings.
 
+Channel `minimo_video/device_info` exposes `getInfo` with `osName`, `osVersion`,
+and `model` for feedback email diagnostics. iOS returns the hardware identifier
+from `uname` (for example `iPhone18,4`); Android returns `Build.MODEL`.
+
 ## File Lifecycle
 
 1. The start screen chooses a source and routes immediately to `CompressScreen`, which opens the native picker. Add-more uses the same picker from `ready`.

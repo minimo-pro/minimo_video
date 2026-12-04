@@ -43,6 +43,41 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.3.5': {
+    Language.en: [
+      'feedback and bug-report emails now include app and device details to help us investigate your message faster.',
+    ],
+    Language.ru: [
+      'в письма с отзывами и сообщениями об ошибках теперь добавляются данные приложения и устройства — так мы сможем быстрее разобраться в обращении.',
+    ],
+    Language.es: [
+      'los correos con comentarios e informes de errores ahora incluyen datos de la app y del dispositivo para ayudarnos a investigar tu mensaje más rápido.',
+    ],
+    Language.pt: [
+      'os e-mails com comentários e relatos de erros agora incluem dados do app e do dispositivo para nos ajudar a analisar sua mensagem mais rápido.',
+    ],
+    Language.de: [
+      'E-Mails mit Feedback und Fehlermeldungen enthalten jetzt Angaben zur App und zum Gerät, damit wir dein Anliegen schneller prüfen können.',
+    ],
+    Language.fr: [
+      'les e-mails de commentaires et de signalement de bugs incluent désormais les informations de l’application et de l’appareil pour nous aider à traiter votre message plus rapidement.',
+    ],
+    Language.zh: ['反馈和错误报告邮件现在会附上应用及设备信息，帮助我们更快地处理您的问题。'],
+    Language.hi: [
+      'फ़ीडबैक और बग रिपोर्ट वाले ईमेल में अब ऐप और डिवाइस की जानकारी शामिल होती है, ताकि हम आपके संदेश की तेज़ी से जाँच कर सकें।',
+    ],
+    Language.nl: [
+      'e-mails met feedback en foutmeldingen bevatten nu app- en apparaatgegevens, zodat we je bericht sneller kunnen onderzoeken.',
+    ],
+    Language.ko: ['피드백 및 버그 신고 이메일에 앱과 기기 정보가 포함되어 문의 내용을 더 빠르게 확인할 수 있습니다.'],
+    Language.ja: ['フィードバックや不具合報告のメールにアプリと端末の情報が追加され、より迅速に調査できるようになりました。'],
+    Language.it: [
+      'le email con feedback e segnalazioni di errori ora includono i dati dell’app e del dispositivo per aiutarci a esaminare il tuo messaggio più rapidamente.',
+    ],
+    Language.tr: [
+      'geri bildirim ve hata bildirme e-postaları artık mesajınızı daha hızlı incelememize yardımcı olmak için uygulama ve cihaz bilgilerini içeriyor.',
+    ],
+  },
   '1.3.4': {
     Language.en: [
       'import and compress supported MKV videos from Files. Use MKV files with H.264 or HEVC video and AAC audio.',
