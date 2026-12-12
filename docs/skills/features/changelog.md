@@ -5,7 +5,7 @@
 `ChangelogService` stores a local versioned changelog map in Dart. Keys are semantic versions, language keys use the `Language` enum, and version comparisons use `pub_semver`.
 The app never fetches changelog content remotely.
 
-Current release: `1.3.5+45`. The root and in-app changelogs cover app and device details in feedback and bug-report emails. Only the root changelog mentions removal of the About-screen What's New button. In-app notes are available in all 13 languages.
+The `1.3.6+46` release adds **Compress with minimo** to the iOS share sheet’s action list. The root changelog and in-app notes describe the action. In-app notes are available in all 13 languages.
 
 ## Seen Version
 

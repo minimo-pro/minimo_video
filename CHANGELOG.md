@@ -1,3 +1,9 @@
+## [1.3.6]
+
+### Added
+
+* On iOS, select videos in Photos and tap **Share → Compress with minimo** in the actions list. Open minimo after import to continue.
+
 ## [1.3.5]
 
 ### Changed
