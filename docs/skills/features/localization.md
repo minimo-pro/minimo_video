@@ -20,6 +20,11 @@
 
 The default follows the system locale. Users can select any supported language or the system language in Settings.
 
+iOS localizes the share sheet action from the Action Extension bundle. It displays
+**Сжать с minimo** in Russian and falls back to **Compress with minimo** for
+other system languages. Flutter’s language setting applies to the in-app release
+notes, which cover all 13 languages.
+
 ## Workflow
 
 1. Add the same key to every ARB file.

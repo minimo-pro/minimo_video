@@ -4,14 +4,16 @@
 
 ## External Share and iOS Shortcuts
 
-iOS Share Extension and the iOS 16+ `Compress Videos in minimo` App Intent
+iOS Share and Action extensions and the iOS 16+ `Compress Videos in minimo` App Intent
 publish atomic request directories into the App Group
 `group.com.khlebobul.minimoVideo`. Files are copied before `manifest.json` is
 written and the staging directory is atomically renamed. Runner validates and
 copies each request into `Library/Caches/picked_videos`, then removes it.
-Share Extension supports 1–20 movies and attempts the public extension-context
-URL open API. iOS normally rejects app launches from Share Extensions, so the
-UI asks the user to open minimo manually; the request remains queued.
+Both extensions support 1–20 movies and reuse the same import screen. The
+Share Extension appears in the share sheet's app row. The Action Extension
+adds a separate item in the actions list below it. To use it, select videos
+in Photos, tap **Share**, and choose **Compress with minimo**. After import,
+open minimo to continue with the queued videos.
 
 Android declares `ACTION_SEND` and `ACTION_SEND_MULTIPLE` for `video/*`,
 deduplicates incoming `content://` URIs, and copies them sequentially only when

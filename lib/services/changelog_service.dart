@@ -43,6 +43,43 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.3.6': {
+    Language.en: [
+      'on iOS, select videos in Photos and choose “Compress with minimo” from the share menu.',
+    ],
+    Language.ru: [
+      'на iOS выберите видео в «Фото» и нажмите «Сжать с minimo» в меню «Поделиться».',
+    ],
+    Language.es: [
+      'en iOS, selecciona vídeos en Fotos y elige «Compress with minimo» en el menú Compartir.',
+    ],
+    Language.pt: [
+      'no iOS, selecione vídeos no app Fotos e escolha “Compress with minimo” no menu Compartilhar.',
+    ],
+    Language.de: [
+      'wähle unter iOS Videos in der Fotos-App aus und tippe im Teilen-Menü auf „Compress with minimo“.',
+    ],
+    Language.fr: [
+      'sur iOS, sélectionnez des vidéos dans Photos et choisissez « Compress with minimo » dans le menu de partage.',
+    ],
+    Language.zh: ['在 iOS 上，在「照片」中选择视频，然后在共享菜单中选择「Compress with minimo」。'],
+    Language.hi: [
+      'iOS पर, Photos ऐप में वीडियो चुनें और शेयर मेनू में “Compress with minimo” पर टैप करें।',
+    ],
+    Language.nl: [
+      'selecteer op iOS video’s in Foto’s en kies ‘Compress with minimo’ in het deelmenu.',
+    ],
+    Language.ko: [
+      'iOS의 사진 앱에서 동영상을 선택한 뒤 공유 메뉴에서 ‘Compress with minimo’를 누르세요.',
+    ],
+    Language.ja: ['iOSの「写真」で動画を選択し、共有メニューの「Compress with minimo」をタップしてください。'],
+    Language.it: [
+      'su iOS, seleziona i video in Foto e scegli «Compress with minimo» dal menu di condivisione.',
+    ],
+    Language.tr: [
+      'iOS’ta Fotoğraflar’dan videoları seçin ve paylaşım menüsünde “Compress with minimo” seçeneğine dokunun.',
+    ],
+  },
   '1.3.5': {
     Language.en: [
       'feedback and bug-report emails now include app and device details to help us investigate your message faster.',
