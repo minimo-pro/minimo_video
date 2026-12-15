@@ -311,9 +311,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
                 )
               : List<VideoCompressionStatus>.of(state.videoStatuses)
           ..[startIndex] = VideoCompressionStatus.waiting;
-    final previousResults = startIndex == 0
-        ? const <CompressedVideo>[]
-        : state.results;
+    final previousResults = state.results.take(startIndex).toList();
     emit(
       state.copyWith(
         status: CompressStatus.processing,
