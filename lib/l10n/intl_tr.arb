@@ -190,6 +190,19 @@
   "compressionComplete": "sıkıştırma tamamlandı",
   "compressionCompleted": "sıkıştırma tamamlandı",
   "compressionFailed": "sıkıştırma başarısız",
+  "compressionSpaceRequired": "yetersiz alan. yaklaşık {needed} MB gerekiyor, {available} MB kullanılabilir.",
+  "@compressionSpaceRequired": {
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionUnsupported": "video biçimi veya codec desteklenmiyor.",
+  "compressionUnreadable": "video okunamadı.",
   "compressionFailedDescription": "bu video sıkıştırılamadı. tekrar dene veya başka bir video seç.",
   "alreadyOptimized": "zaten optimize edilmiş",
   "alreadyOptimizedDescription": "bu video zaten küçük. daha düşük kaliteyi dene veya başka bir video seç.",

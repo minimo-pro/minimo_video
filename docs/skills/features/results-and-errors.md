@@ -70,6 +70,7 @@ chronological gallery position without risky in-place writes.
 - Picker errors, including providers returning non-video files, show an error snackbar and do not add files to the batch.
 - User-facing save, delete, and share errors are localized messages; raw platform exceptions remain internal.
 - Plugin failure/cancel variants become `StateError` in the adapter.
+- The result screen shows localized storage requirements, unsupported format or read errors per video. Unknown errors use a generic message.
 - Normal encoder errors mark that item failed; remaining batch items continue.
 - User cancellation exits the active run and ignores later callbacks.
 - Run IDs reject progress from previous compression runs.
@@ -77,7 +78,7 @@ chronological gallery position without risky in-place writes.
 
 ## Known Limitations
 
-- `light_compressor_v2` is pinned to `1.13.0`; update it deliberately and repeat physical-device codec checks.
+- `light_compressor_v2` is pinned to `1.15.0`; update it deliberately and repeat physical-device codec checks.
 - Installing/changing a native plugin requires a full rebuild; hot reload cannot register new platform channels.
 - Already compressed inputs are re-encoded before the 10% policy decides whether to keep output.
 - Estimates are bitrate-based approximations, not guarantees.

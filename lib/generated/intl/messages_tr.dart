@@ -27,41 +27,44 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(version) => "${version} sürümündeki yenilikler";
 
-  static String m3(count) =>
-      "${Intl.plural(count, one: 'yaklaşık 1 dakika kaldı', other: 'yaklaşık ${count} dakika kaldı')}";
+  static String m3(needed, available) =>
+      "yetersiz alan. yaklaşık ${needed} MB gerekiyor, ${available} MB kullanılabilir.";
 
   static String m4(count) =>
+      "${Intl.plural(count, one: 'yaklaşık 1 dakika kaldı', other: 'yaklaşık ${count} dakika kaldı')}";
+
+  static String m5(count) =>
       "${Intl.plural(count, one: '1 videoyu kaydet', other: '${count} videoyu kaydet')}";
 
-  static String m5(album) =>
+  static String m6(album) =>
       "sıkıştırılmış videoları son kaydedilenler yerine ${album} albümüne kaydeder";
 
-  static String m6(error) =>
+  static String m7(error) =>
       "videolar kaydedildi ancak bazı orijinaller silinemedi: ${error}";
 
-  static String m7(saved, deleted) =>
+  static String m8(saved, deleted) =>
       "${saved} video kaydedildi ve ${deleted} orijinal silindi";
 
-  static String m8(count) =>
+  static String m9(count) =>
       "${Intl.plural(count, one: '1 video galeriye kaydedildi', other: '${count} video galeriye kaydedildi')}";
 
-  static String m9(error) => "videolar bazı sorunlarla kaydedildi: ${error}";
+  static String m10(error) => "videolar bazı sorunlarla kaydedildi: ${error}";
 
-  static String m10(count) =>
+  static String m11(count) =>
       "${Intl.plural(count, one: 'yaklaşık 1 saniye kaldı', other: 'yaklaşık ${count} saniye kaldı')}";
 
-  static String m11(url) =>
+  static String m12(url) =>
       "telefonundaki videoları küçülten basit uygulama minimo (video)\'yu dene: ${url}";
 
-  static String m12(count, size, url) =>
+  static String m13(count, size, url) =>
       "minimo (video) ile sonuçlarım 🎬\nSıkıştırılan video: ${count}\nKazanılan alan: ${size}\n\nminimo’yu dene ve telefonunda yer aç: ${url}";
 
-  static String m13(current, total) => "video ${current}/${total}";
+  static String m14(current, total) => "video ${current}/${total}";
 
-  static String m14(completed, total) =>
+  static String m15(completed, total) =>
       "${total} videodan ${completed} tanesi sıkıştırıldı";
 
-  static String m15(size) => "${size} tasarruf ettin";
+  static String m16(size) => "${size} tasarruf ettin";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -132,6 +135,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "compressionFailedDescription": MessageLookupByLibrary.simpleMessage(
       "bu video sıkıştırılamadı. tekrar dene veya başka bir video seç.",
+    ),
+    "compressionSpaceRequired": m3,
+    "compressionUnreadable": MessageLookupByLibrary.simpleMessage(
+      "video okunamadı.",
+    ),
+    "compressionUnsupported": MessageLookupByLibrary.simpleMessage(
+      "video biçimi veya codec desteklenmiyor.",
     ),
     "darkTheme": MessageLookupByLibrary.simpleMessage("koyu tema"),
     "darkThemeDescription": MessageLookupByLibrary.simpleMessage(
@@ -225,7 +235,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "metadataPreservationIncomplete": MessageLookupByLibrary.simpleMessage(
       "bazı galeri meta verileri kopyalanamadı",
     ),
-    "minutesRemaining": m3,
+    "minutesRemaining": m4,
     "myOtherApps": MessageLookupByLibrary.simpleMessage("diğer uygulamalarım"),
     "myWebsite": MessageLookupByLibrary.simpleMessage("web sitem"),
     "next": MessageLookupByLibrary.simpleMessage("ileri"),
@@ -319,24 +329,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveOptionsTitle": MessageLookupByLibrary.simpleMessage(
       "nasıl kaydedilsin",
     ),
-    "saveVideos": m4,
+    "saveVideos": m5,
     "saveVideosToAlbum": MessageLookupByLibrary.simpleMessage(
       "videoları albüme kaydet",
     ),
-    "saveVideosToAlbumDescription": m5,
+    "saveVideosToAlbumDescription": m6,
     "saved": MessageLookupByLibrary.simpleMessage("kaydedildi"),
-    "savedButOriginalsNotDeleted": m6,
-    "savedVideosAndDeletedOriginals": m7,
-    "savedVideosToGallery": m8,
-    "savedWithWarnings": m9,
-    "secondsRemaining": m10,
+    "savedButOriginalsNotDeleted": m7,
+    "savedVideosAndDeletedOriginals": m8,
+    "savedVideosToGallery": m9,
+    "savedWithWarnings": m10,
+    "secondsRemaining": m11,
     "settings": MessageLookupByLibrary.simpleMessage("ayarlar"),
     "share": MessageLookupByLibrary.simpleMessage("paylaş"),
-    "shareAppText": m11,
+    "shareAppText": m12,
     "shareOrSave": MessageLookupByLibrary.simpleMessage(
       "paylaş veya şuraya kaydet…",
     ),
-    "shareStatisticsText": m12,
+    "shareStatisticsText": m13,
     "shareWithFriends": MessageLookupByLibrary.simpleMessage(
       "arkadaşlarla paylaş",
     ),
@@ -376,13 +386,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "videoPreviewUnavailable": MessageLookupByLibrary.simpleMessage(
       "önizleme kullanılamıyor",
     ),
-    "videoProgress": m13,
-    "videosCompressed": m14,
+    "videoProgress": m14,
+    "videosCompressed": m15,
     "videosCompressedStat": MessageLookupByLibrary.simpleMessage(
       "sıkıştırılan videolar",
     ),
     "waiting": MessageLookupByLibrary.simpleMessage("bekliyor"),
     "xTwitter": MessageLookupByLibrary.simpleMessage("x (twitter)"),
-    "youSavedSize": m15,
+    "youSavedSize": m16,
   };
 }

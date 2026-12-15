@@ -1,8 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../generated/l10n.dart';
 import '../../../../theme/app_colors.dart';
+import '../../domain/compression_result.dart';
 import '../../../../widgets/faded_scroll_view.dart';
 import '../../bloc/compress_state.dart';
+
+String compressionFailureMessage(S strings, CompressionFailure? failure) {
+  return switch (failure) {
+    InsufficientSpace(:final neededMb, :final availableMb) =>
+      strings.compressionSpaceRequired(neededMb, availableMb),
+    UnsupportedVideo() => strings.compressionUnsupported,
+    UnreadableVideo() => strings.compressionUnreadable,
+    null => strings.compressionFailedDescription,
+  };
+}
 
 class VideoStatusList extends StatelessWidget {
   final CompressState state;
@@ -48,7 +60,7 @@ class _VideoStatusRow extends StatelessWidget {
         ? state.videoStatuses[index]
         : VideoCompressionStatus.waiting;
 
-    return Row(
+    final row = Row(
       children: [
         Expanded(
           child: Text(
@@ -64,6 +76,26 @@ class _VideoStatusRow extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         _StatusIndicator(status: status, progress: state.currentVideoProgress),
+      ],
+    );
+    if (status != VideoCompressionStatus.failed || state.videos.length == 1) {
+      return row;
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        row,
+        const SizedBox(height: 4),
+        Text(
+          compressionFailureMessage(
+            S.of(context),
+            state.results[index].result.failure,
+          ),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 13,
+          ),
+        ),
       ],
     );
   }

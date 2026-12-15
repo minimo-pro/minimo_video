@@ -1129,6 +1129,36 @@ class S {
     );
   }
 
+  /// `not enough space. about {needed} MB needed, {available} MB available.`
+  String compressionSpaceRequired(String needed, String available) {
+    return Intl.message(
+      'not enough space. about $needed MB needed, $available MB available.',
+      name: 'compressionSpaceRequired',
+      desc: '',
+      args: [needed, available],
+    );
+  }
+
+  /// `unsupported video format or codec.`
+  String get compressionUnsupported {
+    return Intl.message(
+      'unsupported video format or codec.',
+      name: 'compressionUnsupported',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `couldn’t read this video.`
+  String get compressionUnreadable {
+    return Intl.message(
+      'couldn’t read this video.',
+      name: 'compressionUnreadable',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `we couldn't compress this video. try again or choose another one.`
   String get compressionFailedDescription {
     return Intl.message(

@@ -151,6 +151,19 @@
   "compressionComplete": "compressão concluída",
   "compressionCompleted": "compressão concluída",
   "compressionFailed": "falha na compressão",
+  "compressionSpaceRequired": "espaço insuficiente. são necessários cerca de {needed} MB, com {available} MB disponíveis.",
+  "@compressionSpaceRequired": {
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionUnsupported": "formato de vídeo ou codec incompatível.",
+  "compressionUnreadable": "não foi possível ler o vídeo.",
   "compressionFailedDescription": "não foi possível comprimir este vídeo. tente novamente ou escolha outro.",
   "alreadyOptimized": "já otimizado",
   "alreadyOptimizedDescription": "este vídeo já é pequeno. tente uma qualidade menor ou escolha outro.",

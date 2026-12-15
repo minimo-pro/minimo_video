@@ -27,40 +27,43 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(version) => "${version} में नया";
 
-  static String m3(count) =>
-      "${Intl.plural(count, one: 'लगभग 1 मिनट बाक़ी', other: 'लगभग ${count} मिनट बाक़ी')}";
+  static String m3(needed, available) =>
+      "जगह कम है। लगभग ${needed} MB चाहिए, ${available} MB उपलब्ध है।";
 
   static String m4(count) =>
+      "${Intl.plural(count, one: 'लगभग 1 मिनट बाक़ी', other: 'लगभग ${count} मिनट बाक़ी')}";
+
+  static String m5(count) =>
       "${Intl.plural(count, one: '1 वीडियो सेव करें', other: '${count} वीडियो सेव करें')}";
 
-  static String m5(album) =>
+  static String m6(album) =>
       "कंप्रेस्ड वीडियो को ${album} एल्बम में सेव करता है";
 
-  static String m6(error) => "वीडियो सेव हुए, पर कुछ मूल नहीं हटे: ${error}";
+  static String m7(error) => "वीडियो सेव हुए, पर कुछ मूल नहीं हटे: ${error}";
 
-  static String m7(saved, deleted) =>
+  static String m8(saved, deleted) =>
       "${saved} वीडियो सेव, ${deleted} मूल हटाए";
 
-  static String m8(count) =>
+  static String m9(count) =>
       "${Intl.plural(count, one: '1 वीडियो गैलरी में सेव', other: '${count} वीडियो गैलरी में सेव')}";
 
-  static String m9(error) => "वीडियो कुछ समस्याओं के साथ सेव हुए: ${error}";
+  static String m10(error) => "वीडियो कुछ समस्याओं के साथ सेव हुए: ${error}";
 
-  static String m10(count) =>
+  static String m11(count) =>
       "${Intl.plural(count, one: 'लगभग 1 सेकंड बाक़ी', other: 'लगभग ${count} सेकंड बाक़ी')}";
 
-  static String m11(url) =>
+  static String m12(url) =>
       "minimo (video) आज़माएँ — फ़ोन पर वीडियो छोटे करने का आसान ऐप: ${url}";
 
-  static String m12(count, size, url) =>
+  static String m13(count, size, url) =>
       "minimo (video) के साथ मेरे नतीजे 🎬\nकंप्रेस किए गए वीडियो: ${count}\nबचाई गई जगह: ${size}\n\nminimo आज़माएँ और अपने फ़ोन में जगह खाली करें: ${url}";
 
-  static String m13(current, total) => "वीडियो ${current} / ${total}";
+  static String m14(current, total) => "वीडियो ${current} / ${total}";
 
-  static String m14(completed, total) =>
+  static String m15(completed, total) =>
       "${total} में से ${completed} वीडियो कंप्रेस्ड";
 
-  static String m15(size) => "आपने ${size} बचाया";
+  static String m16(size) => "आपने ${size} बचाया";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -129,6 +132,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "compressionFailed": MessageLookupByLibrary.simpleMessage("कंप्रेशन असफल"),
     "compressionFailedDescription": MessageLookupByLibrary.simpleMessage(
       "यह वीडियो कंप्रेस नहीं हुआ। फिर कोशिश करें या दूसरा चुनें।",
+    ),
+    "compressionSpaceRequired": m3,
+    "compressionUnreadable": MessageLookupByLibrary.simpleMessage(
+      "वीडियो पढ़ा नहीं जा सका।",
+    ),
+    "compressionUnsupported": MessageLookupByLibrary.simpleMessage(
+      "वीडियो फ़ॉर्मैट या कोडेक समर्थित नहीं है।",
     ),
     "darkTheme": MessageLookupByLibrary.simpleMessage("डार्क थीम"),
     "darkThemeDescription": MessageLookupByLibrary.simpleMessage(
@@ -220,7 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "metadataPreservationIncomplete": MessageLookupByLibrary.simpleMessage(
       "कुछ गैलरी मेटाडेटा कॉपी नहीं हुआ",
     ),
-    "minutesRemaining": m3,
+    "minutesRemaining": m4,
     "myOtherApps": MessageLookupByLibrary.simpleMessage("मेरे अन्य ऐप"),
     "myWebsite": MessageLookupByLibrary.simpleMessage("मेरी वेबसाइट"),
     "next": MessageLookupByLibrary.simpleMessage("अगला"),
@@ -306,22 +316,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "मूल रखें और उसकी तारीख व मेटाडेटा कॉपी करें",
     ),
     "saveOptionsTitle": MessageLookupByLibrary.simpleMessage("कैसे सेव करें"),
-    "saveVideos": m4,
+    "saveVideos": m5,
     "saveVideosToAlbum": MessageLookupByLibrary.simpleMessage(
       "वीडियो एल्बम में सेव करें",
     ),
-    "saveVideosToAlbumDescription": m5,
+    "saveVideosToAlbumDescription": m6,
     "saved": MessageLookupByLibrary.simpleMessage("सेव हुआ"),
-    "savedButOriginalsNotDeleted": m6,
-    "savedVideosAndDeletedOriginals": m7,
-    "savedVideosToGallery": m8,
-    "savedWithWarnings": m9,
-    "secondsRemaining": m10,
+    "savedButOriginalsNotDeleted": m7,
+    "savedVideosAndDeletedOriginals": m8,
+    "savedVideosToGallery": m9,
+    "savedWithWarnings": m10,
+    "secondsRemaining": m11,
     "settings": MessageLookupByLibrary.simpleMessage("सेटिंग्स"),
     "share": MessageLookupByLibrary.simpleMessage("शेयर"),
-    "shareAppText": m11,
+    "shareAppText": m12,
     "shareOrSave": MessageLookupByLibrary.simpleMessage("शेयर या सेव…"),
-    "shareStatisticsText": m12,
+    "shareStatisticsText": m13,
     "shareWithFriends": MessageLookupByLibrary.simpleMessage(
       "दोस्तों के साथ शेयर करें",
     ),
@@ -361,13 +371,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "videoPreviewUnavailable": MessageLookupByLibrary.simpleMessage(
       "प्रीव्यू उपलब्ध नहीं",
     ),
-    "videoProgress": m13,
-    "videosCompressed": m14,
+    "videoProgress": m14,
+    "videosCompressed": m15,
     "videosCompressedStat": MessageLookupByLibrary.simpleMessage(
       "कंप्रेस किए गए वीडियो",
     ),
     "waiting": MessageLookupByLibrary.simpleMessage("इंतज़ार"),
     "xTwitter": MessageLookupByLibrary.simpleMessage("x (twitter)"),
-    "youSavedSize": m15,
+    "youSavedSize": m16,
   };
 }
