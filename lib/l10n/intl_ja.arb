@@ -190,6 +190,19 @@
     "compressionComplete": "圧縮完了",
     "compressionCompleted": "圧縮が完了しました",
     "compressionFailed": "圧縮に失敗しました",
+    "compressionSpaceRequired": "空き容量が不足しています。約{needed}MB必要ですが、空きは{available}MBです。",
+    "@compressionSpaceRequired": {
+      "placeholders": {
+        "needed": {
+          "type": "String"
+        },
+        "available": {
+          "type": "String"
+        }
+      }
+    },
+    "compressionUnsupported": "動画形式またはコーデックがサポートされていません。",
+    "compressionUnreadable": "動画を読み込めませんでした。",
     "compressionFailedDescription": "この動画を圧縮できませんでした。再試行するか別の動画を選択してください。",
     "alreadyOptimized": "最適化済み",
     "alreadyOptimizedDescription": "この動画はすでに小さいです。画質を下げるか別の動画を選択してください。",

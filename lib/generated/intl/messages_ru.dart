@@ -27,41 +27,44 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(version) => "что нового в ${version}";
 
-  static String m3(count) =>
-      "${Intl.plural(count, one: 'осталась примерно 1 минута', few: 'осталось примерно ${count} минуты', many: 'осталось примерно ${count} минут', other: 'осталось примерно ${count} минуты')}";
+  static String m3(needed, available) =>
+      "недостаточно места. нужно около ${needed} МБ, доступно ${available} МБ.";
 
   static String m4(count) =>
+      "${Intl.plural(count, one: 'осталась примерно 1 минута', few: 'осталось примерно ${count} минуты', many: 'осталось примерно ${count} минут', other: 'осталось примерно ${count} минуты')}";
+
+  static String m5(count) =>
       "${Intl.plural(count, one: 'сохранить 1 видео', few: 'сохранить ${count} видео', many: 'сохранить ${count} видео', other: 'сохранить ${count} видео')}";
 
-  static String m5(album) =>
+  static String m6(album) =>
       "сохраняет сжатые видео в альбом ${album} вместо недавних сохранений";
 
-  static String m6(error) =>
+  static String m7(error) =>
       "видео сохранены, но некоторые оригиналы удалить не удалось: ${error}";
 
-  static String m7(saved, deleted) =>
+  static String m8(saved, deleted) =>
       "сохранено видео: ${saved}, удалено оригиналов: ${deleted}";
 
-  static String m8(count) =>
+  static String m9(count) =>
       "${Intl.plural(count, one: '1 видео сохранено в галерею', few: '${count} видео сохранено в галерею', many: '${count} видео сохранено в галерею', other: '${count} видео сохранено в галерею')}";
 
-  static String m9(error) => "видео сохранены с замечаниями: ${error}";
+  static String m10(error) => "видео сохранены с замечаниями: ${error}";
 
-  static String m10(count) =>
+  static String m11(count) =>
       "${Intl.plural(count, one: 'осталась примерно 1 секунда', few: 'осталось примерно ${count} секунды', many: 'осталось примерно ${count} секунд', other: 'осталось примерно ${count} секунды')}";
 
-  static String m11(url) =>
+  static String m12(url) =>
       "попробуй minimo (video) — простое приложение, чтобы сжимать видео прямо на телефоне: ${url}";
 
-  static String m12(count, size, url) =>
+  static String m13(count, size, url) =>
       "Мой результат с minimo (video) 🎬\nВидео сжато: ${count}\nОсвобождено места: ${size}\n\nПопробуй minimo и освободи место на телефоне: ${url}";
 
-  static String m13(current, total) => "видео ${current} из ${total}";
+  static String m14(current, total) => "видео ${current} из ${total}";
 
-  static String m14(completed, total) =>
+  static String m15(completed, total) =>
       "сжато видео: ${completed} из ${total}";
 
-  static String m15(size) => "экономия ${size}";
+  static String m16(size) => "экономия ${size}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -132,6 +135,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "compressionFailedDescription": MessageLookupByLibrary.simpleMessage(
       "попробуйте ещё раз или выберите другое видео.",
+    ),
+    "compressionSpaceRequired": m3,
+    "compressionUnreadable": MessageLookupByLibrary.simpleMessage(
+      "не удалось прочитать видео.",
+    ),
+    "compressionUnsupported": MessageLookupByLibrary.simpleMessage(
+      "формат видео или кодек не поддерживается.",
     ),
     "darkTheme": MessageLookupByLibrary.simpleMessage("темная тема"),
     "darkThemeDescription": MessageLookupByLibrary.simpleMessage(
@@ -223,7 +233,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "metadataPreservationIncomplete": MessageLookupByLibrary.simpleMessage(
       "некоторые метаданные галереи перенести не удалось",
     ),
-    "minutesRemaining": m3,
+    "minutesRemaining": m4,
     "myOtherApps": MessageLookupByLibrary.simpleMessage(
       "другие мои приложения",
     ),
@@ -315,24 +325,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "оставить оригинал и перенести его дату и метаданные",
     ),
     "saveOptionsTitle": MessageLookupByLibrary.simpleMessage("как сохранить"),
-    "saveVideos": m4,
+    "saveVideos": m5,
     "saveVideosToAlbum": MessageLookupByLibrary.simpleMessage(
       "сохранять видео в альбом",
     ),
-    "saveVideosToAlbumDescription": m5,
+    "saveVideosToAlbumDescription": m6,
     "saved": MessageLookupByLibrary.simpleMessage("сохранено"),
-    "savedButOriginalsNotDeleted": m6,
-    "savedVideosAndDeletedOriginals": m7,
-    "savedVideosToGallery": m8,
-    "savedWithWarnings": m9,
-    "secondsRemaining": m10,
+    "savedButOriginalsNotDeleted": m7,
+    "savedVideosAndDeletedOriginals": m8,
+    "savedVideosToGallery": m9,
+    "savedWithWarnings": m10,
+    "secondsRemaining": m11,
     "settings": MessageLookupByLibrary.simpleMessage("настройки"),
     "share": MessageLookupByLibrary.simpleMessage("поделиться"),
-    "shareAppText": m11,
+    "shareAppText": m12,
     "shareOrSave": MessageLookupByLibrary.simpleMessage(
       "поделиться или сохранить в…",
     ),
-    "shareStatisticsText": m12,
+    "shareStatisticsText": m13,
     "shareWithFriends": MessageLookupByLibrary.simpleMessage(
       "поделиться с друзьями",
     ),
@@ -372,11 +382,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "videoPreviewUnavailable": MessageLookupByLibrary.simpleMessage(
       "предпросмотр недоступен",
     ),
-    "videoProgress": m13,
-    "videosCompressed": m14,
+    "videoProgress": m14,
+    "videosCompressed": m15,
     "videosCompressedStat": MessageLookupByLibrary.simpleMessage("видео сжато"),
     "waiting": MessageLookupByLibrary.simpleMessage("ожидает"),
     "xTwitter": MessageLookupByLibrary.simpleMessage("x (twitter)"),
-    "youSavedSize": m15,
+    "youSavedSize": m16,
   };
 }

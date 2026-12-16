@@ -1,6 +1,20 @@
 import 'compression_settings.dart';
 
+sealed class CompressionFailure {}
+
+class InsufficientSpace extends CompressionFailure {
+  final String neededMb;
+  final String availableMb;
+
+  InsufficientSpace(this.neededMb, this.availableMb);
+}
+
+class UnsupportedVideo extends CompressionFailure {}
+
+class UnreadableVideo extends CompressionFailure {}
+
 class CompressionResult {
+  final CompressionFailure? failure;
   final bool success;
   final int? originalSize;
   final int? outputSize;
@@ -12,6 +26,7 @@ class CompressionResult {
 
   const CompressionResult({
     required this.success,
+    this.failure,
     this.originalSize,
     this.outputSize,
     this.outputPath,

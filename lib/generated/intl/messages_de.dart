@@ -27,42 +27,45 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(version) => "neu in ${version}";
 
-  static String m3(count) =>
-      "${Intl.plural(count, one: 'noch etwa 1 minute', other: 'noch etwa ${count} minuten')}";
+  static String m3(needed, available) =>
+      "nicht genug Speicherplatz. ca. ${needed} MB benötigt, ${available} MB verfügbar.";
 
   static String m4(count) =>
+      "${Intl.plural(count, one: 'noch etwa 1 minute', other: 'noch etwa ${count} minuten')}";
+
+  static String m5(count) =>
       "${Intl.plural(count, one: '1 video speichern', other: '${count} videos speichern')}";
 
-  static String m5(album) =>
+  static String m6(album) =>
       "speichert komprimierte videos im album ${album} statt unter den zuletzt gespeicherten";
 
-  static String m6(error) =>
+  static String m7(error) =>
       "videos gespeichert, aber einige originale konnten nicht gelöscht werden: ${error}";
 
-  static String m7(saved, deleted) =>
+  static String m8(saved, deleted) =>
       "${saved} video(s) gespeichert und ${deleted} original(e) gelöscht";
 
-  static String m8(count) =>
+  static String m9(count) =>
       "${Intl.plural(count, one: '1 video in galerie gespeichert', other: '${count} videos in galerie gespeichert')}";
 
-  static String m9(error) =>
+  static String m10(error) =>
       "videos mit einigen problemen gespeichert: ${error}";
 
-  static String m10(count) =>
+  static String m11(count) =>
       "${Intl.plural(count, one: 'noch etwa 1 sekunde', other: 'noch etwa ${count} sekunden')}";
 
-  static String m11(url) =>
+  static String m12(url) =>
       "probiere minimo (video) – eine einfache app, die videos auf deinem handy verkleinert: ${url}";
 
-  static String m12(count, size, url) =>
+  static String m13(count, size, url) =>
       "Meine Ergebnisse mit minimo (video) 🎬\nKomprimierte Videos: ${count}\nGesparter Speicherplatz: ${size}\n\nProbiere minimo aus und schaffe Platz auf deinem Handy: ${url}";
 
-  static String m13(current, total) => "video ${current} von ${total}";
+  static String m14(current, total) => "video ${current} von ${total}";
 
-  static String m14(completed, total) =>
+  static String m15(completed, total) =>
       "${completed} von ${total} videos komprimiert";
 
-  static String m15(size) => "du hast ${size} gespart";
+  static String m16(size) => "du hast ${size} gespart";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -133,6 +136,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "compressionFailedDescription": MessageLookupByLibrary.simpleMessage(
       "dieses video konnte nicht komprimiert werden. versuche es erneut oder wähle ein anderes.",
+    ),
+    "compressionSpaceRequired": m3,
+    "compressionUnreadable": MessageLookupByLibrary.simpleMessage(
+      "Video konnte nicht gelesen werden.",
+    ),
+    "compressionUnsupported": MessageLookupByLibrary.simpleMessage(
+      "Videoformat oder Codec nicht unterstützt.",
     ),
     "darkTheme": MessageLookupByLibrary.simpleMessage("dunkles design"),
     "darkThemeDescription": MessageLookupByLibrary.simpleMessage(
@@ -226,7 +236,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "metadataPreservationIncomplete": MessageLookupByLibrary.simpleMessage(
       "einige galeriemetadaten konnten nicht kopiert werden",
     ),
-    "minutesRemaining": m3,
+    "minutesRemaining": m4,
     "myOtherApps": MessageLookupByLibrary.simpleMessage("meine anderen apps"),
     "myWebsite": MessageLookupByLibrary.simpleMessage("meine website"),
     "next": MessageLookupByLibrary.simpleMessage("weiter"),
@@ -316,24 +326,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "original behalten und datum sowie metadaten kopieren",
     ),
     "saveOptionsTitle": MessageLookupByLibrary.simpleMessage("speicherart"),
-    "saveVideos": m4,
+    "saveVideos": m5,
     "saveVideosToAlbum": MessageLookupByLibrary.simpleMessage(
       "videos in album speichern",
     ),
-    "saveVideosToAlbumDescription": m5,
+    "saveVideosToAlbumDescription": m6,
     "saved": MessageLookupByLibrary.simpleMessage("gespeichert"),
-    "savedButOriginalsNotDeleted": m6,
-    "savedVideosAndDeletedOriginals": m7,
-    "savedVideosToGallery": m8,
-    "savedWithWarnings": m9,
-    "secondsRemaining": m10,
+    "savedButOriginalsNotDeleted": m7,
+    "savedVideosAndDeletedOriginals": m8,
+    "savedVideosToGallery": m9,
+    "savedWithWarnings": m10,
+    "secondsRemaining": m11,
     "settings": MessageLookupByLibrary.simpleMessage("einstellungen"),
     "share": MessageLookupByLibrary.simpleMessage("teilen"),
-    "shareAppText": m11,
+    "shareAppText": m12,
     "shareOrSave": MessageLookupByLibrary.simpleMessage(
       "teilen oder speichern unter…",
     ),
-    "shareStatisticsText": m12,
+    "shareStatisticsText": m13,
     "shareWithFriends": MessageLookupByLibrary.simpleMessage(
       "mit freunden teilen",
     ),
@@ -373,13 +383,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "videoPreviewUnavailable": MessageLookupByLibrary.simpleMessage(
       "vorschau nicht verfügbar",
     ),
-    "videoProgress": m13,
-    "videosCompressed": m14,
+    "videoProgress": m14,
+    "videosCompressed": m15,
     "videosCompressedStat": MessageLookupByLibrary.simpleMessage(
       "videos komprimiert",
     ),
     "waiting": MessageLookupByLibrary.simpleMessage("wartet"),
     "xTwitter": MessageLookupByLibrary.simpleMessage("x (twitter)"),
-    "youSavedSize": m15,
+    "youSavedSize": m16,
   };
 }

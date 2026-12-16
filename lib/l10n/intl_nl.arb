@@ -151,6 +151,19 @@
   "compressionComplete": "compressie voltooid",
   "compressionCompleted": "compressie voltooid",
   "compressionFailed": "compressie mislukt",
+  "compressionSpaceRequired": "onvoldoende ruimte. ongeveer {needed} MB nodig, {available} MB beschikbaar.",
+  "@compressionSpaceRequired": {
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionUnsupported": "videoformaat of codec niet ondersteund.",
+  "compressionUnreadable": "kan de video niet lezen.",
   "compressionFailedDescription": "we konden deze video niet comprimeren. probeer het opnieuw of kies een andere video.",
   "alreadyOptimized": "al geoptimaliseerd",
   "alreadyOptimizedDescription": "deze video is al klein. probeer een lagere kwaliteit of kies een andere video.",

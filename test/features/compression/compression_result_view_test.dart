@@ -1,3 +1,4 @@
+import 'package:light_compressor_v2/light_compressor_v2.dart' as light;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +16,85 @@ import 'package:minimo_video/widgets/app_action_button.dart';
 import 'package:minimo_video/widgets/minimo_loader.dart';
 
 void main() {
+  for (final batch in [false, true]) {
+    testWidgets('localized compression failures, batch: $batch', (
+      tester,
+    ) async {
+      final errors = [
+        StateError(
+          'Not enough free storage space: needs about 850 MB, 320 MB available.',
+        ),
+        if (batch) ...[
+          const light.UnsupportedVideoException(),
+          const light.VideoNotFoundException(),
+          StateError('private error'),
+        ],
+      ];
+      final sources = List.generate(
+        errors.length + (batch ? 1 : 0),
+        (i) => PickedVideo(path: '/$i.mp4', name: '$i.mp4', size: 100),
+      );
+      final state = CompressState.initial(sources).copyWith(
+        status: CompressStatus.done,
+        compressionError: errors.last,
+        videoStatuses: [
+          for (final _ in errors) VideoCompressionStatus.failed,
+          if (batch) VideoCompressionStatus.compressed,
+        ],
+        results: [
+          for (final (i, error) in errors.indexed)
+            CompressedVideo(
+              source: sources[i],
+              result: CompressionResult(
+                success: false,
+                failure: VideoCompressorAdapter.failureFor(error),
+              ),
+            ),
+          if (batch)
+            CompressedVideo(
+              source: sources.last,
+              result: const CompressionResult(
+                success: true,
+                originalSize: 100,
+                outputSize: 40,
+                outputPath: '/small.mp4',
+              ),
+            ),
+        ],
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ru'),
+          localizationsDelegates: const [
+            S.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          home: Scaffold(
+            body: CompressionResultView(state: state, onTryAgain: _noop),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text('недостаточно места. нужно около 850 МБ, доступно 320 МБ.'),
+        findsOneWidget,
+      );
+      if (batch) {
+        expect(
+          find.text('формат видео или кодек не поддерживается.'),
+          findsOneWidget,
+        );
+        expect(find.text('не удалось прочитать видео.'), findsOneWidget);
+        expect(
+          find.text('попробуйте ещё раз или выберите другое видео.'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('private error'), findsNothing);
+      }
+    });
+  }
+
   for (final (platform, extension, canCompare) in [
     (TargetPlatform.iOS, 'mp4', true),
     (TargetPlatform.iOS, 'mkv', false),

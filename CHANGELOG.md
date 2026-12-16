@@ -1,3 +1,10 @@
+## [1.3.7]
+
+### Changed
+
+* Show why each video failed to compress on the results screen, including unsupported formats and unreadable files. When storage is low, show how much space is needed and how much is available.
+* Update `light_compressor_v2` to 1.15.0. Android now avoids an extra copy of the source video and releases codec resources after errors and cancellations.
+
 ## [1.3.6]
 
 ### Added

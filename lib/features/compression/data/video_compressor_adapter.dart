@@ -20,6 +20,26 @@ class VideoCompressorAdapter {
 
   VideoCompressorAdapter();
 
+  // The plugin reports storage requirements only in the OnFailure message.
+  static final _spaceError = RegExp(
+    r'Not enough free storage space: needs about (\d+) MB, (\d+) MB available',
+  );
+
+  static CompressionFailure? failureFor(Object error) {
+    if (error is light.UnsupportedVideoException) return UnsupportedVideo();
+    if (error is light.VideoNotFoundException ||
+        error is light.PermissionDeniedException ||
+        error is light.MediaInfoException ||
+        error is PathNotFoundException) {
+      return UnreadableVideo();
+    }
+    if (error is StateError) {
+      final match = _spaceError.firstMatch(error.message);
+      if (match != null) return InsufficientSpace(match[1]!, match[2]!);
+    }
+    return null;
+  }
+
   Future<CompressionResult> compress(
     String inputPath,
     String originalName,

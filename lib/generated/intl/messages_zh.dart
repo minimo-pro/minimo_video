@@ -26,36 +26,39 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(version) => "${version} 新功能";
 
-  static String m3(count) =>
-      "${Intl.plural(count, one: '约剩 1 分钟', other: '约剩 ${count} 分钟')}";
+  static String m3(needed, available) =>
+      "存储空间不足。约需 ${needed} MB，可用 ${available} MB。";
 
   static String m4(count) =>
+      "${Intl.plural(count, one: '约剩 1 分钟', other: '约剩 ${count} 分钟')}";
+
+  static String m5(count) =>
       "${Intl.plural(count, one: '保存 1 个视频', other: '保存 ${count} 个视频')}";
 
-  static String m5(album) => "将压缩后的视频保存到 ${album} 相册，而非最近保存";
+  static String m6(album) => "将压缩后的视频保存到 ${album} 相册，而非最近保存";
 
-  static String m6(error) => "视频已保存，但部分原视频无法删除：${error}";
+  static String m7(error) => "视频已保存，但部分原视频无法删除：${error}";
 
-  static String m7(saved, deleted) => "已保存 ${saved} 个视频，删除 ${deleted} 个原视频";
+  static String m8(saved, deleted) => "已保存 ${saved} 个视频，删除 ${deleted} 个原视频";
 
-  static String m8(count) =>
+  static String m9(count) =>
       "${Intl.plural(count, one: '已将 1 个视频保存到图库', other: '已将 ${count} 个视频保存到图库')}";
 
-  static String m9(error) => "视频已保存，但存在问题：${error}";
+  static String m10(error) => "视频已保存，但存在问题：${error}";
 
-  static String m10(count) =>
+  static String m11(count) =>
       "${Intl.plural(count, one: '约剩 1 秒', other: '约剩 ${count} 秒')}";
 
-  static String m11(url) => "试试 minimo (video)，轻松缩小手机视频：${url}";
+  static String m12(url) => "试试 minimo (video)，轻松缩小手机视频：${url}";
 
-  static String m12(count, size, url) =>
+  static String m13(count, size, url) =>
       "我使用 minimo (video) 的成果 🎬\n已压缩视频：${count}\n已节省空间：${size}\n\n试试 minimo，为手机腾出空间：${url}";
 
-  static String m13(current, total) => "第 ${current} 个，共 ${total} 个视频";
+  static String m14(current, total) => "第 ${current} 个，共 ${total} 个视频";
 
-  static String m14(completed, total) => "已压缩 ${completed}/${total} 个视频";
+  static String m15(completed, total) => "已压缩 ${completed}/${total} 个视频";
 
-  static String m15(size) => "已节省 ${size}";
+  static String m16(size) => "已节省 ${size}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -110,6 +113,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "compressionFailed": MessageLookupByLibrary.simpleMessage("压缩失败"),
     "compressionFailedDescription": MessageLookupByLibrary.simpleMessage(
       "无法压缩此视频。请重试或选择其他视频。",
+    ),
+    "compressionSpaceRequired": m3,
+    "compressionUnreadable": MessageLookupByLibrary.simpleMessage("无法读取视频。"),
+    "compressionUnsupported": MessageLookupByLibrary.simpleMessage(
+      "不支持此视频格式或编解码器。",
     ),
     "darkTheme": MessageLookupByLibrary.simpleMessage("深色主题"),
     "darkThemeDescription": MessageLookupByLibrary.simpleMessage("使用深色外观"),
@@ -177,7 +185,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "metadataPreservationIncomplete": MessageLookupByLibrary.simpleMessage(
       "部分图库元数据无法复制",
     ),
-    "minutesRemaining": m3,
+    "minutesRemaining": m4,
     "myOtherApps": MessageLookupByLibrary.simpleMessage("我的其他应用"),
     "myWebsite": MessageLookupByLibrary.simpleMessage("我的网站"),
     "next": MessageLookupByLibrary.simpleMessage("下一步"),
@@ -243,20 +251,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "保留原视频，并复制其日期和元数据",
     ),
     "saveOptionsTitle": MessageLookupByLibrary.simpleMessage("保存方式"),
-    "saveVideos": m4,
+    "saveVideos": m5,
     "saveVideosToAlbum": MessageLookupByLibrary.simpleMessage("将视频保存到相册"),
-    "saveVideosToAlbumDescription": m5,
+    "saveVideosToAlbumDescription": m6,
     "saved": MessageLookupByLibrary.simpleMessage("已保存"),
-    "savedButOriginalsNotDeleted": m6,
-    "savedVideosAndDeletedOriginals": m7,
-    "savedVideosToGallery": m8,
-    "savedWithWarnings": m9,
-    "secondsRemaining": m10,
+    "savedButOriginalsNotDeleted": m7,
+    "savedVideosAndDeletedOriginals": m8,
+    "savedVideosToGallery": m9,
+    "savedWithWarnings": m10,
+    "secondsRemaining": m11,
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
     "share": MessageLookupByLibrary.simpleMessage("分享"),
-    "shareAppText": m11,
+    "shareAppText": m12,
     "shareOrSave": MessageLookupByLibrary.simpleMessage("分享或保存到…"),
-    "shareStatisticsText": m12,
+    "shareStatisticsText": m13,
     "shareWithFriends": MessageLookupByLibrary.simpleMessage("分享给朋友"),
     "showOverheatWarning": MessageLookupByLibrary.simpleMessage("显示过热警告"),
     "showOverheatWarningDescription": MessageLookupByLibrary.simpleMessage(
@@ -286,11 +294,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "设置目标码率，或由质量预设选择",
     ),
     "videoPreviewUnavailable": MessageLookupByLibrary.simpleMessage("预览不可用"),
-    "videoProgress": m13,
-    "videosCompressed": m14,
+    "videoProgress": m14,
+    "videosCompressed": m15,
     "videosCompressedStat": MessageLookupByLibrary.simpleMessage("已压缩视频"),
     "waiting": MessageLookupByLibrary.simpleMessage("等待中"),
     "xTwitter": MessageLookupByLibrary.simpleMessage("x (twitter)"),
-    "youSavedSize": m15,
+    "youSavedSize": m16,
   };
 }

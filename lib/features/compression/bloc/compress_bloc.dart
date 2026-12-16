@@ -311,9 +311,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
                 )
               : List<VideoCompressionStatus>.of(state.videoStatuses)
           ..[startIndex] = VideoCompressionStatus.waiting;
-    final previousResults = startIndex == 0
-        ? const <CompressedVideo>[]
-        : state.results;
+    final previousResults = state.results.take(startIndex).toList();
     emit(
       state.copyWith(
         status: CompressStatus.processing,
@@ -328,7 +326,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
         isSaved: false,
         isEstimating: false,
         clearSaveNotification: true,
-        clearCompressionError: true,
+        clearCompressionError: startIndex == 0,
       ),
     );
 
@@ -395,7 +393,10 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
           if (kDebugMode) {
             debugPrint('Video compression failed (${i + 1}): $error');
           }
-          result = const CompressionResult(success: false);
+          result = CompressionResult(
+            success: false,
+            failure: VideoCompressorAdapter.failureFor(error),
+          );
           videoStatus = VideoCompressionStatus.failed;
           emit(state.copyWith(compressionError: error));
         }

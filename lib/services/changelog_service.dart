@@ -43,6 +43,60 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.3.7': {
+    Language.en: [
+      'the results screen now explains why a video couldn’t be compressed. if storage is low, it shows how much space you need and how much is available.',
+      'compression uses less temporary storage on Android.',
+    ],
+    Language.ru: [
+      'теперь на экране результатов видно, почему не удалось сжать видео. если не хватает места, покажем, сколько нужно и сколько свободно.',
+      'на Android для сжатия теперь нужно меньше свободного места.',
+    ],
+    Language.es: [
+      'ahora los resultados indican por qué no se pudo comprimir cada vídeo. si falta espacio, verás cuánto necesitas y cuánto hay disponible.',
+      'en Android, la compresión requiere menos espacio temporal.',
+    ],
+    Language.pt: [
+      'agora a tela de resultados explica por que não foi possível compactar cada vídeo. se faltar espaço, você verá quanto precisa e quanto está disponível.',
+      'no Android, a compactação usa menos espaço temporário.',
+    ],
+    Language.de: [
+      'die Ergebnisse zeigen jetzt, warum ein Video nicht komprimiert werden konnte. bei Platzmangel siehst du, wie viel Speicher du brauchst und wie viel frei ist.',
+      'unter Android benötigt die Komprimierung weniger temporären Speicherplatz.',
+    ],
+    Language.fr: [
+      'les résultats indiquent désormais pourquoi la compression de chaque vidéo a échoué. si vous manquez d’espace, vous verrez l’espace nécessaire et l’espace disponible.',
+      'sur Android, la compression utilise moins d’espace de stockage temporaire.',
+    ],
+    Language.zh: [
+      '结果页现在会显示每个视频压缩失败的原因。空间不足时，还会显示所需空间和可用空间。',
+      '在 Android 上，压缩视频时占用的临时存储空间更少了。',
+    ],
+    Language.hi: [
+      'अब नतीजों में दिखेगा कि हर वीडियो का कंप्रेशन क्यों विफल हुआ। जगह कम होने पर दिखेगा कि कितनी जगह चाहिए और कितनी उपलब्ध है।',
+      'Android पर अब वीडियो कंप्रेस करने के लिए कम अस्थायी स्टोरेज चाहिए।',
+    ],
+    Language.nl: [
+      'bij de resultaten zie je nu waarom een video niet kon worden gecomprimeerd. bij ruimtegebrek zie je hoeveel ruimte je nodig hebt en hoeveel er vrij is.',
+      'op Android gebruikt de app minder tijdelijke opslagruimte tijdens het comprimeren.',
+    ],
+    Language.ko: [
+      '이제 결과 화면에서 각 동영상의 압축 실패 원인을 확인할 수 있습니다. 저장 공간이 부족하면 필요한 용량과 남은 용량이 표시됩니다.',
+      'Android에서 압축할 때 사용하는 임시 저장 공간이 줄었습니다.',
+    ],
+    Language.ja: [
+      '結果画面で動画ごとに圧縮できなかった理由を確認できるようになりました。空き容量が足りない場合は、必要な容量と空き容量が表示されます。',
+      'Androidで圧縮時に使う一時保存用の容量が少なくなりました。',
+    ],
+    Language.it: [
+      'ora i risultati indicano perché non è stato possibile comprimere ciascun video. se lo spazio non basta, vedrai quanto ne serve e quanto è disponibile.',
+      'su Android la compressione richiede meno spazio temporaneo.',
+    ],
+    Language.tr: [
+      'artık sonuç ekranında her videonun neden sıkıştırılamadığını görebilirsiniz. alan yetersizse gereken ve kullanılabilir alan gösterilir.',
+      'Android’de sıkıştırma işlemi artık daha az geçici depolama alanı kullanıyor.',
+    ],
+  },
   '1.3.6': {
     Language.en: [
       'on iOS, select videos in Photos and choose “Compress with minimo” from the share menu.',

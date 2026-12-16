@@ -38,6 +38,10 @@ class CompressionResultView extends StatelessWidget {
         : successResults;
     final allFailed = successResults.isEmpty;
     final alreadyOptimized = allFailed && state.compressionError == null;
+    final failureDescription =
+        state.videos.length == 1 && state.results.isNotEmpty
+        ? compressionFailureMessage(strings, state.results.first.result.failure)
+        : strings.compressionFailedDescription;
     final originalSize = state.resultsOriginalSize;
     final compressedSize = state.compressedSize;
     final savedBytes = (originalSize - compressedSize).clamp(0, originalSize);
@@ -93,21 +97,24 @@ class CompressionResultView extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: compact ? 6 : 8),
-                  Text(
-                    allFailed
-                        ? alreadyOptimized
-                              ? strings.alreadyOptimizedDescription
-                              : strings.compressionFailedDescription
-                        : strings.youSavedSize(
-                            Utils.formatSize(savedBytes).toLowerCase(),
-                          ),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: compact ? 16 : 19,
-                      height: compact ? 1.1 : 1,
+                  if (!allFailed ||
+                      alreadyOptimized ||
+                      state.videos.length == 1)
+                    Text(
+                      allFailed
+                          ? alreadyOptimized
+                                ? strings.alreadyOptimizedDescription
+                                : failureDescription
+                          : strings.youSavedSize(
+                              Utils.formatSize(savedBytes).toLowerCase(),
+                            ),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: compact ? 16 : 19,
+                        height: compact ? 1.1 : 1,
+                      ),
                     ),
-                  ),
                   if (!allFailed && state.usedCodecFallback) ...[
                     SizedBox(height: compact ? 4 : 6),
                     Text(

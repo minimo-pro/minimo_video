@@ -28,7 +28,11 @@ void main() {
     });
   }
 
-  for (final (previous, current) in [('1.3.3', '1.3.4'), ('1.3.2', '1.3.3')]) {
+  for (final (previous, current) in [
+    ('1.3.6', '1.3.7'),
+    ('1.3.3', '1.3.4'),
+    ('1.3.2', '1.3.3'),
+  ]) {
     test('bundled $current notes cover every language', () {
       final translations = <String>{};
       for (final language in Language.values) {

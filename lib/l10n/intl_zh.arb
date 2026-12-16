@@ -190,6 +190,19 @@
   "compressionComplete": "压缩完成",
   "compressionCompleted": "压缩已完成",
   "compressionFailed": "压缩失败",
+  "compressionSpaceRequired": "存储空间不足。约需 {needed} MB，可用 {available} MB。",
+  "@compressionSpaceRequired": {
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionUnsupported": "不支持此视频格式或编解码器。",
+  "compressionUnreadable": "无法读取视频。",
   "compressionFailedDescription": "无法压缩此视频。请重试或选择其他视频。",
   "alreadyOptimized": "已优化",
   "alreadyOptimizedDescription": "此视频已经很小。请尝试较低质量或其他视频。",

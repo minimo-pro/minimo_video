@@ -190,6 +190,19 @@
     "compressionComplete": "कंप्रेशन पूरा",
     "compressionCompleted": "कंप्रेशन पूरा हुआ",
     "compressionFailed": "कंप्रेशन असफल",
+    "compressionSpaceRequired": "जगह कम है। लगभग {needed} MB चाहिए, {available} MB उपलब्ध है।",
+    "@compressionSpaceRequired": {
+      "placeholders": {
+        "needed": {
+          "type": "String"
+        },
+        "available": {
+          "type": "String"
+        }
+      }
+    },
+    "compressionUnsupported": "वीडियो फ़ॉर्मैट या कोडेक समर्थित नहीं है।",
+    "compressionUnreadable": "वीडियो पढ़ा नहीं जा सका।",
     "compressionFailedDescription": "यह वीडियो कंप्रेस नहीं हुआ। फिर कोशिश करें या दूसरा चुनें।",
     "alreadyOptimized": "पहले से ऑप्टिमाइज़्ड",
     "alreadyOptimizedDescription": "यह वीडियो पहले से छोटा है। कम क्वालिटी या दूसरा वीडियो चुनें।",

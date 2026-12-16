@@ -26,36 +26,39 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(version) => "${version}の新機能";
 
-  static String m3(count) =>
-      "${Intl.plural(count, one: '残り約1分', other: '残り約${count}分')}";
+  static String m3(needed, available) =>
+      "空き容量が不足しています。約${needed}MB必要ですが、空きは${available}MBです。";
 
   static String m4(count) =>
+      "${Intl.plural(count, one: '残り約1分', other: '残り約${count}分')}";
+
+  static String m5(count) =>
       "${Intl.plural(count, one: '1本の動画を保存', other: '${count}本の動画を保存')}";
 
-  static String m5(album) => "圧縮した動画を最近の項目ではなく${album}アルバムに保存します";
+  static String m6(album) => "圧縮した動画を最近の項目ではなく${album}アルバムに保存します";
 
-  static String m6(error) => "動画は保存されましたが、一部の元動画を削除できませんでした: ${error}";
+  static String m7(error) => "動画は保存されましたが、一部の元動画を削除できませんでした: ${error}";
 
-  static String m7(saved, deleted) => "${saved}本の動画を保存し、${deleted}本の元動画を削除しました";
+  static String m8(saved, deleted) => "${saved}本の動画を保存し、${deleted}本の元動画を削除しました";
 
-  static String m8(count) =>
+  static String m9(count) =>
       "${Intl.plural(count, one: '1本の動画をギャラリーに保存しました', other: '${count}本の動画をギャラリーに保存しました')}";
 
-  static String m9(error) => "問題がある状態で動画を保存しました: ${error}";
+  static String m10(error) => "問題がある状態で動画を保存しました: ${error}";
 
-  static String m10(count) =>
+  static String m11(count) =>
       "${Intl.plural(count, one: '残り約1秒', other: '残り約${count}秒')}";
 
-  static String m11(url) => "スマホの動画を簡単に小さくできるminimo (video)を試してみてください: ${url}";
+  static String m12(url) => "スマホの動画を簡単に小さくできるminimo (video)を試してみてください: ${url}";
 
-  static String m12(count, size, url) =>
+  static String m13(count, size, url) =>
       "minimo (video) での成果 🎬\n圧縮した動画：${count}\n節約した容量：${size}\n\nminimo を試して、スマホの空き容量を増やそう：${url}";
 
-  static String m13(current, total) => "${total}本中${current}本目";
+  static String m14(current, total) => "${total}本中${current}本目";
 
-  static String m14(completed, total) => "${total}本中${completed}本を圧縮";
+  static String m15(completed, total) => "${total}本中${completed}本を圧縮";
 
-  static String m15(size) => "${size}節約しました";
+  static String m16(size) => "${size}節約しました";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -114,6 +117,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "compressionFailed": MessageLookupByLibrary.simpleMessage("圧縮に失敗しました"),
     "compressionFailedDescription": MessageLookupByLibrary.simpleMessage(
       "この動画を圧縮できませんでした。再試行するか別の動画を選択してください。",
+    ),
+    "compressionSpaceRequired": m3,
+    "compressionUnreadable": MessageLookupByLibrary.simpleMessage(
+      "動画を読み込めませんでした。",
+    ),
+    "compressionUnsupported": MessageLookupByLibrary.simpleMessage(
+      "動画形式またはコーデックがサポートされていません。",
     ),
     "darkTheme": MessageLookupByLibrary.simpleMessage("ダークテーマ"),
     "darkThemeDescription": MessageLookupByLibrary.simpleMessage("暗い外観を使用"),
@@ -195,7 +205,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "metadataPreservationIncomplete": MessageLookupByLibrary.simpleMessage(
       "一部のギャラリーメタデータをコピーできませんでした",
     ),
-    "minutesRemaining": m3,
+    "minutesRemaining": m4,
     "myOtherApps": MessageLookupByLibrary.simpleMessage("その他のアプリ"),
     "myWebsite": MessageLookupByLibrary.simpleMessage("私のサイト"),
     "next": MessageLookupByLibrary.simpleMessage("次へ"),
@@ -269,20 +279,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "元の動画を残し、日付とメタデータをコピーします",
     ),
     "saveOptionsTitle": MessageLookupByLibrary.simpleMessage("保存方法"),
-    "saveVideos": m4,
+    "saveVideos": m5,
     "saveVideosToAlbum": MessageLookupByLibrary.simpleMessage("動画をアルバムに保存"),
-    "saveVideosToAlbumDescription": m5,
+    "saveVideosToAlbumDescription": m6,
     "saved": MessageLookupByLibrary.simpleMessage("保存済み"),
-    "savedButOriginalsNotDeleted": m6,
-    "savedVideosAndDeletedOriginals": m7,
-    "savedVideosToGallery": m8,
-    "savedWithWarnings": m9,
-    "secondsRemaining": m10,
+    "savedButOriginalsNotDeleted": m7,
+    "savedVideosAndDeletedOriginals": m8,
+    "savedVideosToGallery": m9,
+    "savedWithWarnings": m10,
+    "secondsRemaining": m11,
     "settings": MessageLookupByLibrary.simpleMessage("設定"),
     "share": MessageLookupByLibrary.simpleMessage("共有"),
-    "shareAppText": m11,
+    "shareAppText": m12,
     "shareOrSave": MessageLookupByLibrary.simpleMessage("共有または保存先…"),
-    "shareStatisticsText": m12,
+    "shareStatisticsText": m13,
     "shareWithFriends": MessageLookupByLibrary.simpleMessage("友達と共有"),
     "showOverheatWarning": MessageLookupByLibrary.simpleMessage("過熱警告を表示"),
     "showOverheatWarningDescription": MessageLookupByLibrary.simpleMessage(
@@ -316,11 +326,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "videoPreviewUnavailable": MessageLookupByLibrary.simpleMessage(
       "プレビューできません",
     ),
-    "videoProgress": m13,
-    "videosCompressed": m14,
+    "videoProgress": m14,
+    "videosCompressed": m15,
     "videosCompressedStat": MessageLookupByLibrary.simpleMessage("圧縮した動画"),
     "waiting": MessageLookupByLibrary.simpleMessage("待機中"),
     "xTwitter": MessageLookupByLibrary.simpleMessage("x (twitter)"),
-    "youSavedSize": m15,
+    "youSavedSize": m16,
   };
 }
