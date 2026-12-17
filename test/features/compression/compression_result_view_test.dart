@@ -10,7 +10,7 @@ import 'package:minimo_video/features/compression/domain/compression_result.dart
 import 'package:minimo_video/features/compression/domain/compression_settings.dart';
 import 'package:minimo_video/features/compression/domain/picked_video.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_result_view.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:minimo_video/widgets/animated_asset_checkbox.dart';
 import 'package:minimo_video/widgets/app_action_button.dart';
 import 'package:minimo_video/widgets/minimo_loader.dart';
@@ -69,7 +69,7 @@ void main() {
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           home: Scaffold(
             body: CompressionResultView(state: state, onTryAgain: _noop),
           ),
@@ -136,7 +136,7 @@ void main() {
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           theme: ThemeData(platform: platform),
           home: Scaffold(
             body: CompressionResultView(state: state, onTryAgain: _noop),
@@ -207,7 +207,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: const Scaffold(
           body: CompressionResultView(state: state, onTryAgain: _noop),
         ),
@@ -261,7 +261,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: BlocProvider.value(
           value: bloc,
           child: const Scaffold(
@@ -391,7 +391,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: const Scaffold(
           body: CompressionResultView(state: state, onTryAgain: _noop),
         ),
@@ -443,7 +443,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: const Scaffold(
           body: CompressionResultView(state: state, onTryAgain: _noop),
         ),
@@ -496,7 +496,7 @@ Widget _resultApp(PickedVideo source, CompressBloc bloc) {
       S.delegate,
       ...GlobalMaterialLocalizations.delegates,
     ],
-    supportedLocales: S.delegate.supportedLocales,
+    supportedLocales: S.supportedLocales,
     home: BlocProvider.value(
       value: bloc,
       child: Scaffold(

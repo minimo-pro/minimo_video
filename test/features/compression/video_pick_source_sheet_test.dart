@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:minimo_video/features/compression/domain/video_pick_source.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/video_pick_source_sheet.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('pick source sheet returns gallery', (tester) async {
@@ -14,7 +14,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
@@ -45,7 +45,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
@@ -78,7 +78,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
@@ -113,7 +113,7 @@ void main() {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(

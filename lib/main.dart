@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'generated/l10n.dart';
+import 'l10n/app_localizations.dart';
 import 'router/app_router.dart';
 import 'services/app_cache_service.dart';
 import 'services/app_settings_service.dart';
@@ -33,7 +33,7 @@ class MainApp extends StatelessWidget {
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         builder: (context, child) {
           // rate_my_app and stupid_simple_sheet still read the legacy Material theme.
           // ignore: deprecated_member_use

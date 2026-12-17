@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../constants/app_icons.dart';
-import '../../../../generated/l10n.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../widgets/app_action_button.dart';
 
 class CompressionBottomActions extends StatelessWidget {

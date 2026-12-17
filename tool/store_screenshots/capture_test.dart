@@ -23,7 +23,7 @@ import 'package:minimo_video/features/compression/domain/picked_video.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_progress_view.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_result_view.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_settings_view.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:minimo_video/theme/app_theme.dart';
 import 'package:minimo_video/widgets/app_action_button.dart';
 import 'package:minimo_video/widgets/bottom_frame.dart';
@@ -231,7 +231,7 @@ void main() {
     await sf.load();
   });
 
-  for (final locale in S.delegate.supportedLocales) {
+  for (final locale in S.supportedLocales) {
     for (final device in _devices) {
       testWidgets('capture ${device.folder}/${locale.languageCode}', (
         tester,
@@ -281,7 +281,10 @@ void main() {
             ),
           ),
           interact: () async {
-            await tester.tap(find.text(S.current.advancedOptions));
+            final strings = S.of(
+              tester.element(find.byType(CompressionSettingsView)),
+            );
+            await tester.tap(find.text(strings.advancedOptions));
             await _settle(tester);
           },
         );
@@ -320,9 +323,12 @@ void main() {
               ),
             ),
             interact: () async {
-              await tester.tap(find.text(S.current.save));
+              final strings = S.of(
+                tester.element(find.byType(CompressionResultView)),
+              );
+              await tester.tap(find.text(strings.save));
               await _settle(tester);
-              await tester.tap(find.text(S.current.replaceOriginal));
+              await tester.tap(find.text(strings.replaceOriginal));
               await _settle(tester);
             },
           );
@@ -429,7 +435,7 @@ Future<void> _shoot(
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           locale: _locale,
           builder: (context, child) => Stack(
             children: [

@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../constants/app_icons.dart';
-import '../../../generated/l10n.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../router/app_router.gr.dart';
 import '../../../services/app_settings_service.dart';
 import '../../../services/app_cache_service.dart';

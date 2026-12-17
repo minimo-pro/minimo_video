@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../constants/app_icons.dart';
-import '../../../../generated/l10n.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../services/app_settings_service.dart';
 import '../../../../services/thermal_service.dart';
 import '../../../../services/utils.dart';

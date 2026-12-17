@@ -23,7 +23,6 @@ dependencies:
   auto_route: ^11.2.0
   auto_route_generator: ^10.7.0
   build_runner: ^2.16.2
-  intl_utils: ^2.8.17
   path_provider: ^2.1.5
   path: ^1.9.1
   reel_text: ^0.5.2
@@ -55,6 +54,7 @@ flutter_launcher_icons:
   adaptive_icon_foreground: "assets/logo/logo.png"
 
 flutter:
+  generate: true
   uses-material-design: true
 
   assets:
@@ -66,5 +66,3 @@ flutter:
     - family: Pangolin
       fonts:
         - asset: assets/fonts/Pangolin-Regular.ttf
-flutter_intl:
-  enabled: true

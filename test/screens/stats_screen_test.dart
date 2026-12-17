@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:minimo_video/screens/stats_screen.dart';
 import 'package:minimo_video/widgets/bottom_frame.dart';
 import 'package:minimo_video/widgets/app_action_button.dart';
@@ -122,6 +122,6 @@ Widget _app(String locale, {Widget home = const StatsScreen()}) => MaterialApp(
     S.delegate,
     ...GlobalMaterialLocalizations.delegates,
   ],
-  supportedLocales: S.delegate.supportedLocales,
+  supportedLocales: S.supportedLocales,
   home: home,
 );

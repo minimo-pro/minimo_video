@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:minimo_video/screens/info_screen.dart';
 import 'package:minimo_video/theme/app_theme.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -58,7 +58,7 @@ void main() {
       MaterialApp(
         theme: AppTheme.light,
         locale: const Locale('ru'),
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         localizationsDelegates: const [
           S.delegate,
           ...GlobalMaterialLocalizations.delegates,

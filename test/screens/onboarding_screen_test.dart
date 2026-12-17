@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:minimo_video/router/app_router.gr.dart';
 import 'package:minimo_video/screens/onboarding_screen.dart';
 import 'package:minimo_video/services/first_launch_service.dart';
@@ -47,7 +47,7 @@ Widget _app({
       routerConfig: router.config(),
       locale: Locale(locale),
       localizationsDelegates: delegates,
-      supportedLocales: S.delegate.supportedLocales,
+      supportedLocales: S.supportedLocales,
       theme: dark ? AppTheme.dark : AppTheme.light,
       builder: builder,
     );
@@ -55,7 +55,7 @@ Widget _app({
   return MaterialApp(
     locale: Locale(locale),
     localizationsDelegates: delegates,
-    supportedLocales: S.delegate.supportedLocales,
+    supportedLocales: S.supportedLocales,
     theme: dark ? AppTheme.dark : AppTheme.light,
     builder: builder,
     home: const OnboardingScreen(),
@@ -100,7 +100,10 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text('03 / 03'), findsOneWidget);
-    expect(find.text(S.current.getStarted), findsOneWidget);
+    expect(
+      find.text(S.of(tester.element(find.byType(OnboardingScreen))).getStarted),
+      findsOneWidget,
+    );
     await tester.tap(_next);
     await tester.pumpAndSettle();
     expect(find.text('start destination'), findsOneWidget);
@@ -216,13 +219,15 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(_app(router: router, reduceMotion: true));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(S.current.skip));
+    await tester.tap(
+      find.text(S.of(tester.element(find.byType(OnboardingScreen))).skip),
+    );
     await tester.pumpAndSettle();
     expect(find.text('start destination'), findsOneWidget);
     expect(await FirstLaunchService.shouldShowOnboarding(), isFalse);
   });
 
-  for (final locale in S.delegate.supportedLocales) {
+  for (final locale in S.supportedLocales) {
     for (final dark in [false, true]) {
       testWidgets('all steps fit small screen: $locale, dark=$dark', (
         tester,

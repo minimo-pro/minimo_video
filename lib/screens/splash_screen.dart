@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../generated/l10n.dart';
+import '../l10n/app_localizations.dart';
 import '../router/app_router.gr.dart';
 import '../services/first_launch_service.dart';
 import '../theme/app_theme.dart';

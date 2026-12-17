@@ -1,3 +1,10 @@
+## [Unreleased]
+
+### Changed
+
+* Generate translations with Flutter’s built-in `flutter gen-l10n` instead of `intl_utils`. Strings are still read with `S.of(context)`, and all 13 languages stay in `lib/l10n`.
+* Drop the redundant Russian `=1` plural branch. The `one` form already covers that case, so the wording is unchanged.
+
 ## [1.3.7]
 
 ### Changed

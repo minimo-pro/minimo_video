@@ -6,7 +6,7 @@ import 'package:minimo_video/features/compression/bloc/compress_state.dart';
 import 'package:minimo_video/features/compression/domain/picked_video.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_settings_view.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/selected_videos_summary.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:minimo_video/widgets/minimo_loader.dart';
 import 'package:minimo_video/widgets/rolling_counter_text.dart';
 
@@ -107,7 +107,7 @@ Widget _app(
       S.delegate,
       ...GlobalMaterialLocalizations.delegates,
     ],
-    supportedLocales: S.delegate.supportedLocales,
+    supportedLocales: S.supportedLocales,
     home: BlocProvider.value(
       value: bloc,
       child: Scaffold(

@@ -8,7 +8,7 @@ import 'package:upgrader/upgrader.dart';
 
 import '../constants/app_icons.dart';
 import '../features/compression/presentation/widgets/video_pick_source_sheet.dart';
-import '../generated/l10n.dart';
+import '../l10n/app_localizations.dart';
 import '../router/app_router.gr.dart';
 import '../services/app_settings_service.dart';
 import '../services/changelog_service.dart';
