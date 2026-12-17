@@ -1,0 +1,11 @@
+# Class name stays S so call sites keep S.of(context).
+arb-dir: lib/l10n
+template-arb-file: intl_en.arb
+output-dir: lib/l10n
+output-localization-file: app_localizations.dart
+output-class: S
+# S.of(context) returns a non-nullable S.
+nullable-getter: false
+# English stays first and is the fallback for an unsupported device locale.
+preferred-supported-locales:
+  - en

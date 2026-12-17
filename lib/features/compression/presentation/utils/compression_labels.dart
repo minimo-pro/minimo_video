@@ -1,4 +1,4 @@
-import '../../../../generated/l10n.dart';
+import '../../../../l10n/app_localizations.dart';
 
 abstract final class CompressionLabels {
   static String resolution(String? resolution, S strings) {

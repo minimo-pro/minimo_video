@@ -15,8 +15,7 @@ lib/
 ├── services/               # settings, cache, thermal state, first launch
 ├── theme/                  # light/dark colors and ThemeData
 ├── widgets/                # shared controls
-├── l10n/                   # source ARB files
-└── generated/              # generated localization code
+└── l10n/                   # ARB sources and generated localizations
 ```
 
 Native integration lives in:
@@ -74,8 +73,8 @@ from `uname` (for example `iPhone18,4`); Android returns `Build.MODEL`.
 Do not edit these manually:
 
 - `lib/router/app_router.gr.dart`
-- `lib/generated/l10n.dart`
-- `lib/generated/intl/*`
+- `lib/l10n/app_localizations.dart`
+- `lib/l10n/app_localizations_*.dart`
 
 ---
 

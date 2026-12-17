@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../constants/app_icons.dart';
-import '../../../../generated/l10n.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../widgets/minimo_loader.dart';
 
@@ -162,7 +162,10 @@ class _VideoThumb extends StatelessWidget {
                   child: Center(
                     child: MinimoLoader(
                       size: 26 * (width / 58),
-                      semanticsLabel: S.maybeOf(context)?.loadingVideos,
+                      semanticsLabel: Localizations.of<S>(
+                        context,
+                        S,
+                      )?.loadingVideos,
                     ),
                   ),
                 )

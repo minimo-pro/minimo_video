@@ -23,8 +23,8 @@ flutter run
 
 - Keep the change focused. Do not mix unrelated fixes in one pull request.
 - Follow the existing project structure and Dart style.
-- Update both `lib/l10n/intl_en.arb` and `lib/l10n/intl_ru.arb` when changing user-facing text.
-- Do not edit files under `lib/generated/` by hand.
+- Add the same user-facing key to every `lib/l10n/intl_*.arb` file.
+- Do not edit `lib/l10n/app_localizations*.dart` by hand. Run `flutter gen-l10n` after ARB changes.
 - Add or update tests when behavior changes.
 
 Before opening a pull request, run:

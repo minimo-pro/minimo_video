@@ -14,7 +14,7 @@
 - Compare original and compressed videos as aligned overlays with a draggable reveal divider
 - Share compressed files
 - Light/dark system theme
-- English and Russian localization
+- Localization for every locale in `lib/l10n`
 
 ## Product Boundaries
 

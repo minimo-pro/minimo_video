@@ -5,10 +5,8 @@
 Never edit these files manually:
 
 - `lib/router/app_router.gr.dart`
-- `lib/generated/l10n.dart`
-- `lib/generated/intl/messages_all.dart`
-- `lib/generated/intl/messages_en.dart`
-- `lib/generated/intl/messages_ru.dart`
+- `lib/l10n/app_localizations.dart`
+- `lib/l10n/app_localizations_*.dart`
 
 After changing routes:
 
@@ -16,10 +14,10 @@ After changing routes:
 dart run build_runner build
 ```
 
-After changing either ARB file:
+After changing an ARB file:
 
 ```bash
-dart run intl_utils:generate
+flutter gen-l10n
 ```
 
 Commit generated output together with its source change.
@@ -46,7 +44,7 @@ Commit generated output together with its source change.
 - Reuse `AppTheme`, `CompressionUiColors`, and shared controls.
 - Support both system themes.
 - Respect reduced-motion settings for nonessential animation.
-- User-visible text belongs in both ARB files.
+- User-visible text belongs in every ARB file.
 
 ## Validation
 

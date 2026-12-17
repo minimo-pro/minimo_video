@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../constants/app_icons.dart';
-import '../generated/l10n.dart';
+import '../l10n/app_localizations.dart';
 import '../router/app_router.gr.dart';
 import '../services/changelog_service.dart';
 import '../services/first_launch_service.dart';

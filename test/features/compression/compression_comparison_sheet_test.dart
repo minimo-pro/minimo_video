@@ -4,7 +4,7 @@ import 'package:minimo_video/features/compression/bloc/compress_state.dart';
 import 'package:minimo_video/features/compression/domain/compression_result.dart';
 import 'package:minimo_video/features/compression/domain/picked_video.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_comparison_sheet.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:video_player/video_player.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
@@ -37,7 +37,7 @@ void main() {
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           home: const Scaffold(
             body: CompressionComparisonSheet(results: [_result]),
           ),
@@ -125,7 +125,7 @@ void main() {
             S.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: S.supportedLocales,
           home: Scaffold(
             body: CompressionComparisonSheet(
               results: [

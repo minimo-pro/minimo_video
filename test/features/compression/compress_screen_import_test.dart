@@ -12,7 +12,7 @@ import 'package:minimo_video/features/compression/presentation/compress_screen.d
 import 'package:minimo_video/features/compression/presentation/widgets/compression_settings_view.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_mode_switch.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/video_loading_view.dart';
-import 'package:minimo_video/generated/l10n.dart';
+import 'package:minimo_video/l10n/app_localizations.dart';
 import 'package:minimo_video/services/app_settings_service.dart';
 import 'package:minimo_video/services/screen_awake_service.dart';
 import 'package:minimo_video/theme/app_theme.dart';
@@ -331,7 +331,7 @@ Future<void> _pumpScreen(WidgetTester tester) {
         S.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      supportedLocales: S.delegate.supportedLocales,
+      supportedLocales: S.supportedLocales,
       initialRoute: '/compress',
       routes: {
         '/': (_) => const Scaffold(body: Text('start screen')),

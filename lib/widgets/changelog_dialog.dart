@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../generated/l10n.dart';
+import '../l10n/app_localizations.dart';
 import '../services/changelog_service.dart';
 import '../theme/app_theme.dart';
 import 'app_action_button.dart';
