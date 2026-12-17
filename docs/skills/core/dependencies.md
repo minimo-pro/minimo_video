@@ -48,7 +48,7 @@ The iOS project uses Flutter's Swift Package Manager integration. Do not add Coc
 
 - Dart: `^3.12.0`
 - Android min SDK: 24
-- Android build: Gradle 9.3.1, AGP 9.1.1, Kotlin 2.4.0
+- Android build: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20
 - iOS deployment target: 15.0
 
 ---
