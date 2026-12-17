@@ -281,7 +281,9 @@ void main() {
             ),
           ),
           interact: () async {
-            final strings = S.of(tester.element(find.byType(MaterialApp)));
+            final strings = S.of(
+              tester.element(find.byType(CompressionSettingsView)),
+            );
             await tester.tap(find.text(strings.advancedOptions));
             await _settle(tester);
           },
@@ -321,7 +323,9 @@ void main() {
               ),
             ),
             interact: () async {
-              final strings = S.of(tester.element(find.byType(MaterialApp)));
+              final strings = S.of(
+                tester.element(find.byType(CompressionResultView)),
+              );
               await tester.tap(find.text(strings.save));
               await _settle(tester);
               await tester.tap(find.text(strings.replaceOriginal));
