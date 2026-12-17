@@ -49,6 +49,21 @@ void main() {
     });
   }
 
+  test('bundled 1.3.7 notes are platform-neutral in every language', () {
+    for (final language in Language.values) {
+      final changes = unseenChanges(
+        lastSeen: '1.3.6',
+        current: '1.3.7',
+        language: language,
+      );
+      expect(changes, hasLength(2));
+      expect(
+        changes.join(' '),
+        isNot(matches(RegExp(r'Android|iOS|iPhone', caseSensitive: false))),
+      );
+    }
+  });
+
   test('bundled 1.2.0 import and onboarding notes cover every language', () {
     final translations = <String>{};
     for (final language in Language.values) {
