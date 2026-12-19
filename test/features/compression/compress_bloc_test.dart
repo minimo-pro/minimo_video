@@ -12,7 +12,9 @@ import 'package:minimo_video/features/compression/domain/compression_result.dart
 import 'package:minimo_video/features/compression/domain/compression_settings.dart';
 import 'package:minimo_video/features/compression/domain/picked_video.dart';
 import 'package:minimo_video/services/app_settings_service.dart';
+import 'package:minimo_video/services/app_stats_service.dart';
 import 'package:minimo_video/services/screen_awake_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _FailingCompressor extends VideoCompressorAdapter {
   String message = 'encoder failed';
@@ -792,6 +794,48 @@ void main() {
     expect(done.results, hasLength(2));
     expect(done.results.first, same(firstRun.results.first));
     expect(done.results[1].result.failure, isA<InsufficientSpace>());
+  });
+
+  test('a batch resumed during finalization records statistics once', () async {
+    SharedPreferences.setMockInitialValues({});
+    final gate = Completer<void>();
+    final background = _BackgroundService()
+      ..grant.complete(false)
+      ..finishGate = gate;
+    final bloc = CompressBloc(
+      initialVideos: const [
+        PickedVideo(path: '/ok-one.mp4', name: 'one.mp4', size: 100),
+        PickedVideo(path: '/ok-two.mp4', name: 'two.mp4', size: 100),
+      ],
+      videoCompressorAdapter: _MixedCompressor(),
+      backgroundCompressionService: background,
+    );
+    addTearDown(() async {
+      if (!gate.isCompleted) gate.complete();
+      if (!bloc.isClosed) await bloc.close();
+    });
+
+    bloc.add(const CompressStarted());
+    while (background.completions.isEmpty) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(bloc.state.successResults, hasLength(2));
+    bloc.add(const CompressBackgrounded());
+    while (background.completions.length < 2) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    gate.complete();
+
+    final done = bloc.stream.firstWhere(
+      (state) => state.status == CompressStatus.done,
+    );
+    bloc.add(const CompressForegroundResumed());
+    expect((await done).successResults, hasLength(2));
+    await bloc.close();
+
+    final stats = await AppStatsService.load();
+    expect(stats.compressedVideos, 2);
+    expect(stats.savedBytes, 120);
   });
 
   test('iOS background recovery retries only the interrupted video', () async {

@@ -435,17 +435,13 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
         );
       }
 
-      if (state.successResults.isNotEmpty) {
-        await AppStatsService.recordCompressions(
-          videoCount: state.successResults.length,
-          savedBytes: state.resultsOriginalSize - state.compressedSize,
-        ).onError((_, _) {});
-      }
       await _setScreenAwake(false);
       await _finishBackground(
         success: !videoStatuses.contains(VideoCompressionStatus.failed),
       );
       if (_cancelRequested || runId != _compressionRunId) return;
+      final videoCount = state.successResults.length;
+      final savedBytes = state.resultsOriginalSize - state.compressedSize;
       emit(
         state.copyWith(
           status: CompressStatus.done,
@@ -453,6 +449,14 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
           elapsed: elapsed(),
         ),
       );
+      // Record only after this run reaches done. A run interrupted during
+      // finalization can be retried with the same successful results.
+      if (videoCount > 0) {
+        await AppStatsService.recordCompressions(
+          videoCount: videoCount,
+          savedBytes: savedBytes,
+        ).onError((_, _) {});
+      }
     } finally {
       if (runId == _compressionRunId && state.status != CompressStatus.done) {
         await _setScreenAwake(false);
