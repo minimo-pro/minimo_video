@@ -87,7 +87,10 @@ class VideoCompressorAdapter {
         throw StateError('Invalid size or duration');
       }
       // Reserve 5% for container overhead and encoder variance, then AAC audio.
-      final bitrate = limit * 8 * 0.95 / duration / 1000 - 0.128;
+      final audioReserveMbps = settings.audioMode == CompressionAudioMode.stereo
+          ? 0.128
+          : 0.0;
+      final bitrate = limit * 8 * 0.95 / duration / 1000 - audioReserveMbps;
       if (bitrate <= 0) throw TargetSizeUnreachable();
       settings = settings.copyWith(
         videoBitrateMbps: bitrate.clamp(0.1, 20.0),
@@ -104,14 +107,21 @@ class VideoCompressorAdapter {
       originalName,
       addKompressoPrefix: addKompressoPrefix,
     );
+    // Reserve the second half of this video's progress for a possible retry.
     final first = await _compress(
       inputPath,
       outputPath,
       settings,
       cancelGeneration,
-      onProgress: onProgress,
+      onProgress: limit == null || onProgress == null
+          ? onProgress
+          : (value) => onProgress(value / 2),
     );
-    if (limit == null || first.success) return first;
+    if (limit == null) return first;
+    if (first.success) {
+      onProgress?.call(1);
+      return first;
+    }
     if (first.outputSize == 0) throw StateError('Empty output');
     // Retry once using the actual overshoot of this encoder.
     final retry = await _compress(
@@ -123,7 +133,9 @@ class VideoCompressorAdapter {
                 .clamp(0.1, 20.0),
       ),
       cancelGeneration,
-      onProgress: onProgress,
+      onProgress: onProgress == null
+          ? null
+          : (value) => onProgress(0.5 + value / 2),
     );
     if (!retry.success) throw TargetSizeUnreachable();
     return retry;

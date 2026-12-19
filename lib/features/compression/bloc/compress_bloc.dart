@@ -116,7 +116,9 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     if (state.status != CompressStatus.ready) return;
     final runId = ++_estimateRunId;
     final settings = state.settings;
-    emit(state.copyWith(isEstimating: true));
+    if (settings.targetBytes == null) {
+      emit(state.copyWith(isEstimating: true));
+    }
     final estimate = await _videoCompressorAdapter.estimateCompressedSize(
       state.videos.map((video) => video.path),
       settings,
@@ -125,7 +127,9 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     if (_closing || runId != _estimateRunId) return;
     emit(
       state.copyWith(
-        estimatedSize: estimate.bytes,
+        estimatedSize: state.settings.targetBytes == null
+            ? estimate.bytes
+            : state.targetTotal,
         hdrVideoPaths: {...state.hdrVideoPaths, ...estimate.hdrPaths},
         clearEstimatedSize: true,
         isEstimating: false,
@@ -252,9 +256,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     Emitter<CompressState> emit,
   ) {
     if (event.settings.targetBytes != null) {
-      // The per-file limit is known immediately, even while typing.
-      _estimateDebounce?.cancel();
-      _estimateRunId++;
+      // Keep pending metadata discovery alive for HDR warnings.
       final next = state.copyWith(
         settings: event.settings,
         isEstimating: false,

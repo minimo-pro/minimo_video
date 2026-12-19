@@ -32,6 +32,20 @@ void main() {
     final input = File('${root.path}/input.mp4');
     final output = File('${root.path}/output.mp4');
     final rates = <double>[];
+    final progress = <double>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const channel = EventChannel('compression/stream');
+    messenger.setMockStreamHandler(
+      channel,
+      MockStreamHandler.inline(
+        onListen: (_, events) {
+          events.success(50.0);
+          events.success(100.0);
+        },
+      ),
+    );
+    addTearDown(() => messenger.setMockStreamHandler(channel, null));
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(compressorChannel, (call) async {
           if (call.method == 'getMediaInfo') return {'durationMs': 4000};
@@ -52,11 +66,27 @@ void main() {
     );
     expect(rates, isEmpty);
     await input.writeAsBytes(List.filled(1000000, 0));
-    final result = await adapter.compress(input.path, 'v.mp4', settings);
+    final result = await adapter.compress(
+      input.path,
+      'v.mp4',
+      settings,
+      onProgress: progress.add,
+    );
     expect(result.success, isTrue);
     expect(result.outputSize, 940000);
     expect(rates.length, 2);
     expect(rates.last, lessThan(rates.first));
+    expect(progress, [0.25, 0.5, 0.75, 1.0]);
+
+    progress.clear();
+    await adapter.compress(
+      input.path,
+      'next.mp4',
+      settings.copyWith(audioMode: CompressionAudioMode.remove),
+      onProgress: progress.add,
+    );
+    expect(rates.last - rates.first, closeTo(0.128, 1e-9));
+    expect(progress, [0.25, 0.5, 1.0]);
   });
 
   test('removes both oversize attempts and reports the unmet limit', () async {
