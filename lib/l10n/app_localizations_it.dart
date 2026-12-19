@@ -247,7 +247,16 @@ class SIt extends S {
   String get targetSize => 'dimensione';
 
   @override
-  String get perVideo => 'per video';
+  String get perVideo => 'limite per video';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'salteremo $count video su $total perché rientrano già nel limite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'tutti i video rientrano già nel limite. riducilo per comprimerli.';
 
   @override
   String get smallerTarget => 'scegli una dimensione inferiore';

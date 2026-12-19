@@ -533,8 +533,20 @@ abstract class S {
   /// No description provided for @perVideo.
   ///
   /// In en, this message translates to:
-  /// **'per video'**
+  /// **'limit per video'**
   String get perVideo;
+
+  /// No description provided for @skipWithinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'we’ll skip {count} of {total} videos already within the limit.'**
+  String skipWithinLimit(int count, int total);
+
+  /// No description provided for @allWithinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'all videos are already within the limit. enter a smaller size to compress them.'**
+  String get allWithinLimit;
 
   /// No description provided for @smallerTarget.
   ///

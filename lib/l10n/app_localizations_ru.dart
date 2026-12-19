@@ -245,7 +245,16 @@ class SRu extends S {
   String get targetSize => 'до размера';
 
   @override
-  String get perVideo => 'на каждое видео';
+  String get perVideo => 'лимит на каждое видео';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'уже в пределах лимита — $count из $total видео. сожмём только остальные.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'все видео уже укладываются в лимит. для сжатия уменьшите его.';
 
   @override
   String get smallerTarget => 'укажите размер меньше исходного';

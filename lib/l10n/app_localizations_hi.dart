@@ -244,7 +244,16 @@ class SHi extends S {
   String get targetSize => 'फ़ाइल का आकार';
 
   @override
-  String get perVideo => 'हर वीडियो के लिए';
+  String get perVideo => 'हर वीडियो की सीमा';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '$total में से $count वीडियो पहले से सीमा के अंदर हैं। इन्हें छोड़ दिया जाएगा।';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'सभी वीडियो पहले से सीमा के अंदर हैं। कंप्रेस करने के लिए सीमा घटाएँ।';
 
   @override
   String get smallerTarget => 'छोटा आकार चुनें';

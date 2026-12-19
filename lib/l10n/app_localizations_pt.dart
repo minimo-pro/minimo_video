@@ -247,7 +247,16 @@ class SPt extends S {
   String get targetSize => 'tamanho alvo';
 
   @override
-  String get perVideo => 'por vídeo';
+  String get perVideo => 'limite por vídeo';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'vamos pular $count de $total vídeos que já estão dentro do limite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'todos os vídeos já estão dentro do limite. reduza o limite para compactá-los.';
 
   @override
   String get smallerTarget => 'escolha um tamanho menor';

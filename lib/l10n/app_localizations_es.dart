@@ -246,7 +246,16 @@ class SEs extends S {
   String get targetSize => 'tamaño final';
 
   @override
-  String get perVideo => 'por vídeo';
+  String get perVideo => 'límite por vídeo';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'omitiremos $count de $total vídeos que ya cumplen el límite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'todos los vídeos cumplen el límite. redúcelo para comprimirlos.';
 
   @override
   String get smallerTarget => 'elige un tamaño menor';

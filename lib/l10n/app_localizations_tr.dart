@@ -246,7 +246,16 @@ class STr extends S {
   String get targetSize => 'hedef boyut';
 
   @override
-  String get perVideo => 'video başına';
+  String get perVideo => 'video başına sınır';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '$total videodan zaten sınır içinde olan $count tanesi atlanacak.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'tüm videolar zaten sınır içinde. sıkıştırmak için sınırı düşür.';
 
   @override
   String get smallerTarget => 'daha küçük bir boyut girin';

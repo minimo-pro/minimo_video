@@ -231,7 +231,15 @@ class SZh extends S {
   String get targetSize => '目标大小';
 
   @override
-  String get perVideo => '每个视频';
+  String get perVideo => '每个视频的大小上限';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '共 $total 个视频，将跳过已符合大小限制的 $count 个。';
+  }
+
+  @override
+  String get allWithinLimit => '所有视频都已符合大小限制。请调低上限以进行压缩。';
 
   @override
   String get smallerTarget => '请输入更小的大小';

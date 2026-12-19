@@ -246,7 +246,16 @@ class SNl extends S {
   String get targetSize => 'doelgrootte';
 
   @override
-  String get perVideo => 'per video';
+  String get perVideo => 'limiet per video';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'we slaan $count van de $total video’s over die al binnen de limiet vallen.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'alle video’s vallen al binnen de limiet. verlaag de limiet om ze te comprimeren.';
 
   @override
   String get smallerTarget => 'kies een kleiner formaat';

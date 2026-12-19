@@ -246,7 +246,16 @@ class SFr extends S {
   String get targetSize => 'taille cible';
 
   @override
-  String get perVideo => 'par vidéo';
+  String get perVideo => 'limite par vidéo';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'vidéos ignorées car déjà dans la limite : $count sur $total.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'toutes les vidéos respectent déjà la limite. réduisez-la pour les compresser.';
 
   @override
   String get smallerTarget => 'indiquez une taille inférieure';

@@ -117,7 +117,19 @@
   "overheatWarning": "compression can slow down if your device gets hot",
   "iosBackgroundCompressionWarning": "keep minimo open during compression. if you leave, the current video restarts when you return",
   "targetSize": "target size",
-  "perVideo": "per video",
+  "perVideo": "limit per video",
+  "skipWithinLimit": "we’ll skip {count} of {total} videos already within the limit.",
+  "@skipWithinLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allWithinLimit": "all videos are already within the limit. enter a smaller size to compress them.",
   "smallerTarget": "enter a smaller size",
   "targetUnreachable": "couldn’t fit this video within the limit. try a larger size.",
   "positiveTarget": "enter a positive size",

@@ -20,7 +20,6 @@ class TargetSizeCard extends StatefulWidget {
 
 class _TargetSizeCardState extends State<TargetSizeCard> {
   static const mb = CompressionSettings.bytesPerMb;
-  static const choices = [10, 25, 50, 100];
   final _focus = FocusNode();
   late final _controller = TextEditingController(text: _initialValue());
 
@@ -72,10 +71,22 @@ class _TargetSizeCardState extends State<TargetSizeCard> {
     final target = widget.state.settings.targetBytes;
     final active = target != null;
     final ink = active ? colors.onPrimary : colors.onSurface;
-    final invalid =
-        active &&
-        widget.state.videos.isNotEmpty &&
-        !widget.state.canTarget(target);
+    final videos = widget.state.videos;
+    final withinLimit = target == null || target == 0
+        ? 0
+        : videos.where((video) => video.size <= target).length;
+    final allFit = videos.isNotEmpty && withinLimit == videos.length;
+    final hint = switch (target) {
+      null => null,
+      0 => strings.positiveTarget,
+      _ when allFit && videos.length == 1 => strings.smallerTarget,
+      _ when allFit => strings.allWithinLimit,
+      _ when withinLimit > 0 => strings.skipWithinLimit(
+        withinLimit,
+        videos.length,
+      ),
+      _ => null,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -170,45 +181,17 @@ class _TargetSizeCardState extends State<TargetSizeCard> {
             ),
           ),
         ),
-        if (invalid)
+        if (hint != null)
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              target == 0 ? strings.positiveTarget : strings.smallerTarget,
-              style: TextStyle(color: colors.error),
+              hint,
+              style: TextStyle(
+                color: target == 0 || allFit
+                    ? colors.error
+                    : colors.onSurfaceVariant,
+              ),
             ),
-          ),
-        if (active)
-          Row(
-            children: [
-              for (final n in choices)
-                Expanded(
-                  child: TextButton(
-                    onPressed: !widget.state.canTarget(n * mb)
-                        ? null
-                        : () {
-                            _focus.unfocus();
-                            _controller.text = '$n';
-                            _select('$n');
-                          },
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      visualDensity: widget.compact
-                          ? VisualDensity.compact
-                          : VisualDensity.standard,
-                      foregroundColor: target == n * mb
-                          ? colors.primary
-                          : colors.onSurface,
-                    ),
-                    child: FittedBox(
-                      child: Text(
-                        '$n MB',
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
           ),
       ],
     );

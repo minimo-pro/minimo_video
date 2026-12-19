@@ -57,12 +57,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(bloc.state.settings.targetBytes, 10 * mb);
-    expect(
-      tester
-          .widget<TextButton>(find.widgetWithText(TextButton, '25 MB'))
-          .onPressed,
-      isNull,
-    );
+    expect(find.text('25 MB'), findsNothing);
     tester.view.viewInsets = const FakeViewPadding(bottom: 420);
     for (final text in ['25', '26', '0', '']) {
       await tester.enterText(input, text);
@@ -77,12 +72,38 @@ void main() {
     expect(enabled(), isTrue);
     tester.view.resetViewInsets();
     await tester.pump(const Duration(milliseconds: 200));
-    await tester.ensureVisible(find.text('10 MB'));
-    await tester.tap(find.text('10 MB'));
-    await tester.pump();
-    expect(bloc.state.targetTotal, 10 * mb);
-    await tester.pump(const Duration(milliseconds: 200));
   });
+
+  testWidgets(
+    'batch limit explains skipped videos and disables only when all fit',
+    (tester) async {
+      final bloc = CompressBloc();
+      addTearDown(bloc.close);
+      const mb = CompressionSettings.bytesPerMb;
+      for (final (limit, skipped) in [(5, 0), (15, 1), (25, 2), (60, 3)]) {
+        final state = CompressState.initial(const [
+          PickedVideo(path: '/a', name: 'a', size: 10 * mb),
+          PickedVideo(path: '/b', name: 'b', size: 25 * mb),
+          PickedVideo(path: '/c', name: 'c', size: 50 * mb),
+        ], settings: CompressionSettings(targetBytes: limit * mb));
+        await tester.pumpWidget(_app(state, bloc));
+        expect(find.text('limit per video'), findsOneWidget);
+        expect(find.text('enter a smaller size'), findsNothing);
+        expect(
+          find.textContaining('we’ll skip $skipped of 3'),
+          skipped > 0 && skipped < 3 ? findsOneWidget : findsNothing,
+        );
+        expect(
+          find.textContaining('all videos are already within'),
+          skipped == 3 ? findsOneWidget : findsNothing,
+        );
+        final actions = tester.widget<CompressionBottomActions>(
+          find.byType(CompressionBottomActions),
+        );
+        expect(actions.onCompress != null, skipped < 3);
+      }
+    },
+  );
 
   testWidgets('does not show an optimistic size before the first estimate', (
     tester,

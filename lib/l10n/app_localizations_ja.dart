@@ -235,7 +235,15 @@ class SJa extends S {
   String get targetSize => '目標サイズ';
 
   @override
-  String get perVideo => '動画ごと';
+  String get perVideo => '動画ごとの上限';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '$total本のうち、すでに上限以下の$count本はスキップします。';
+  }
+
+  @override
+  String get allWithinLimit => 'すべての動画がすでに上限以下です。圧縮するには上限を下げてください。';
 
   @override
   String get smallerTarget => '元のサイズより小さい値を入力してください';

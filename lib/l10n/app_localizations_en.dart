@@ -245,7 +245,16 @@ class SEn extends S {
   String get targetSize => 'target size';
 
   @override
-  String get perVideo => 'per video';
+  String get perVideo => 'limit per video';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'we’ll skip $count of $total videos already within the limit.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'all videos are already within the limit. enter a smaller size to compress them.';
 
   @override
   String get smallerTarget => 'enter a smaller size';
