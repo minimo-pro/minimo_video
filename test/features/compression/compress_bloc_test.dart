@@ -395,22 +395,30 @@ class _UnavailableAfterDeleteFileAdapter extends _SavingFileAdapter {
 
 class _FakeScreenAwakeService extends ScreenAwakeService {
   final calls = <bool>[];
+  final disabling = Completer<void>();
+  Completer<void>? disableGate;
 
   @override
   Future<void> setEnabled(bool enabled) async {
     calls.add(enabled);
+    if (!enabled) {
+      if (!disabling.isCompleted) disabling.complete();
+      await disableGate?.future;
+    }
   }
 }
 
 class _BackgroundService extends BackgroundCompressionService {
-  Completer<void>? finishGate;
+  int starts = 0;
   final grant = Completer<bool>();
   VoidCallback? cancel;
   final updates = <double>[];
   final completions = <bool>[];
+  final firstFinish = Completer<void>();
 
   @override
   Future<bool> start({required VoidCallback onCancel}) {
+    starts++;
     cancel = onCancel;
     return grant.future;
   }
@@ -423,7 +431,7 @@ class _BackgroundService extends BackgroundCompressionService {
   @override
   Future<void> finish({required bool success}) async {
     completions.add(success);
-    await finishGate?.future;
+    if (!firstFinish.isCompleted) firstFinish.complete();
   }
 }
 
@@ -456,8 +464,8 @@ void main() {
         (state) => state.status == CompressStatus.done,
       );
       expect(compressor.calls, 2);
-      expect(background.completions, [true]);
       await bloc.close();
+      expect(background.completions, [true]);
     },
   );
 
@@ -763,11 +771,69 @@ void main() {
     },
   );
 
+  test(
+    'statistics finish before releasing the grant or starting another batch',
+    () async {
+      final background = _BackgroundService()..grant.complete(true);
+      final write = Completer<void>();
+      final bloc = CompressBloc(
+        initialVideos: const [
+          PickedVideo(path: '/ok.mp4', name: 'ok.mp4', size: 100),
+        ],
+        videoCompressorAdapter: _MixedCompressor(),
+        backgroundCompressionService: background,
+        recordCompressions: ({required videoCount, required savedBytes}) =>
+            write.future,
+      );
+      addTearDown(() async {
+        if (!write.isCompleted) write.complete();
+        await bloc.close();
+      });
+      bloc.add(const CompressStarted());
+      await bloc.stream.firstWhere((s) => s.status == CompressStatus.done);
+      final next = bloc.stream.firstWhere(
+        (s) => s.status == CompressStatus.processing,
+      );
+      bloc.add(const CompressStarted());
+      await Future<void>.delayed(Duration.zero);
+      expect(background.completions, isEmpty);
+      expect(background.starts, 1);
+      write.complete();
+      await next;
+      expect(background.completions.first, isTrue);
+      expect(background.starts, 2);
+    },
+  );
+
+  test(
+    'closing during a statistics write waits and releases the grant once even on write failure',
+    () async {
+      final background = _BackgroundService()..grant.complete(true);
+      final write = Completer<void>();
+      final bloc = CompressBloc(
+        initialVideos: const [
+          PickedVideo(path: '/ok.mp4', name: 'ok.mp4', size: 100),
+        ],
+        videoCompressorAdapter: _MixedCompressor(),
+        backgroundCompressionService: background,
+        recordCompressions: ({required videoCount, required savedBytes}) =>
+            write.future,
+      );
+      bloc.add(const CompressStarted());
+      await bloc.stream.firstWhere((s) => s.status == CompressStatus.done);
+      final closing = bloc.close();
+      await Future<void>.delayed(Duration.zero);
+      expect(background.completions, isEmpty);
+      write.completeError(StateError('write failed'));
+      await closing;
+      expect(background.completions, [true]);
+    },
+  );
+
   test('restarting during finalization replaces the last failure', () async {
     final gate = Completer<void>();
-    final background = _BackgroundService()
-      ..grant.complete(false)
-      ..finishGate = gate;
+    final awake = _FakeScreenAwakeService()..disableGate = gate;
+    final background = _BackgroundService()..grant.complete(false);
     final compressor = _FailingCompressor();
     final bloc = CompressBloc(
       initialVideos: const [
@@ -776,16 +842,19 @@ void main() {
       ],
       videoCompressorAdapter: compressor,
       backgroundCompressionService: background,
+      screenAwakeService: awake,
     );
-    addTearDown(bloc.close);
+    addTearDown(() async {
+      if (!gate.isCompleted) gate.complete();
+      await bloc.close();
+    });
     bloc.add(const CompressStarted());
     final firstRun = await bloc.stream.firstWhere((s) => s.results.length == 2);
+    await awake.disabling.future;
     compressor.message =
         'Not enough free storage space: needs about 850 MB, 320 MB available.';
     bloc.add(const CompressBackgrounded());
-    while (background.completions.length < 2) {
-      await Future<void>.delayed(Duration.zero);
-    }
+    await background.firstFinish.future;
     gate.complete();
     bloc.add(const CompressForegroundResumed());
     final done = await bloc.stream.firstWhere(
@@ -799,9 +868,8 @@ void main() {
   test('a batch resumed during finalization records statistics once', () async {
     SharedPreferences.setMockInitialValues({});
     final gate = Completer<void>();
-    final background = _BackgroundService()
-      ..grant.complete(false)
-      ..finishGate = gate;
+    final awake = _FakeScreenAwakeService()..disableGate = gate;
+    final background = _BackgroundService()..grant.complete(false);
     final bloc = CompressBloc(
       initialVideos: const [
         PickedVideo(path: '/ok-one.mp4', name: 'one.mp4', size: 100),
@@ -809,6 +877,7 @@ void main() {
       ],
       videoCompressorAdapter: _MixedCompressor(),
       backgroundCompressionService: background,
+      screenAwakeService: awake,
     );
     addTearDown(() async {
       if (!gate.isCompleted) gate.complete();
@@ -816,14 +885,10 @@ void main() {
     });
 
     bloc.add(const CompressStarted());
-    while (background.completions.isEmpty) {
-      await Future<void>.delayed(Duration.zero);
-    }
+    await awake.disabling.future;
     expect(bloc.state.successResults, hasLength(2));
     bloc.add(const CompressBackgrounded());
-    while (background.completions.length < 2) {
-      await Future<void>.delayed(Duration.zero);
-    }
+    await background.firstFinish.future;
     gate.complete();
 
     final done = bloc.stream.firstWhere(
