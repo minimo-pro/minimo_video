@@ -16,12 +16,17 @@ import '../../../services/background_compression_service.dart';
 import 'compress_event.dart';
 import 'compress_state.dart';
 
+typedef RecordCompressions =
+    Future<void> Function({required int videoCount, required int savedBytes});
+
 class CompressBloc extends Bloc<CompressEvent, CompressState> {
   final VideoFileAdapter _videoFileAdapter;
   final VideoCompressorAdapter _videoCompressorAdapter;
   final AppSettingsService _appSettings;
   final ScreenAwakeService _screenAwakeService;
   final BackgroundCompressionService _backgroundCompression;
+  final RecordCompressions _recordCompressions;
+  Future<void>? _finalization;
   Future<bool>? _backgroundStart;
   bool _backgroundActive = false;
   bool _closing = false;
@@ -47,6 +52,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     AppSettingsService? appSettings,
     ScreenAwakeService? screenAwakeService,
     BackgroundCompressionService? backgroundCompressionService,
+    this._recordCompressions = AppStatsService.recordCompressions,
   }) : _videoFileAdapter = videoFileAdapter ?? VideoFileAdapter(),
        _videoCompressorAdapter =
            videoCompressorAdapter ?? VideoCompressorAdapter(),
@@ -283,17 +289,22 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     if (state.status == CompressStatus.processing) {
       await _videoCompressorAdapter.cancelCompression();
     }
-    await _finishBackground(success: false);
+    await (_finalization ?? _finishBackground(success: false));
     await Future.wait(_fileOperations.toList());
     await _setScreenAwake(false);
     await super.close();
     await AppCacheService.removeFiles(_sessionFiles);
   }
 
-  Future<void> _onStarted(CompressStarted event, Emitter<CompressState> emit) {
-    if (state.status == CompressStatus.processing) return Future.value();
+  Future<void> _onStarted(
+    CompressStarted event,
+    Emitter<CompressState> emit,
+  ) async {
+    // The previous run still owns the background token until its write finishes.
+    if (_finalization != null) await _finalization;
+    if (_closing || state.status == CompressStatus.processing) return;
     if (state.settings.targetBytes != null && state.targetTotal == null) {
-      return Future.value();
+      return;
     }
     _savedOutputPaths.clear();
     _replacementSourceIdentifiers.clear();
@@ -456,17 +467,10 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
         );
       }
 
-      if (state.successResults.isNotEmpty) {
-        await AppStatsService.recordCompressions(
-          videoCount: state.successResults.length,
-          savedBytes: state.resultsOriginalSize - state.compressedSize,
-        ).onError((_, _) {});
-      }
       await _setScreenAwake(false);
-      await _finishBackground(
-        success: !videoStatuses.contains(VideoCompressionStatus.failed),
-      );
       if (_cancelRequested || runId != _compressionRunId) return;
+      final videoCount = state.successResults.length;
+      final savedBytes = state.resultsOriginalSize - state.compressedSize;
       emit(
         state.copyWith(
           status: CompressStatus.done,
@@ -474,7 +478,14 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
           elapsed: elapsed(),
         ),
       );
+      _finalization = _finalizeBatch(
+        videoCount: videoCount,
+        savedBytes: savedBytes,
+        success: !videoStatuses.contains(VideoCompressionStatus.failed),
+      );
+      await _finalization;
     } finally {
+      if (runId == _compressionRunId) _finalization = null;
       if (runId == _compressionRunId && state.status != CompressStatus.done) {
         await _setScreenAwake(false);
         await _finishBackground(success: false);
@@ -483,11 +494,29 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     }
   }
 
+  Future<void> _finalizeBatch({
+    required int videoCount,
+    required int savedBytes,
+    required bool success,
+  }) async {
+    try {
+      if (videoCount > 0) {
+        await _recordCompressions(
+          videoCount: videoCount,
+          savedBytes: savedBytes,
+        ).onError((_, _) {});
+      }
+    } finally {
+      await _finishBackground(success: success);
+    }
+  }
+
   Future<void> _finishBackground({required bool success}) async {
     final start = _backgroundStart;
     if (start == null) return;
     await start;
     await _backgroundCompression.finish(success: success);
+    if (identical(start, _backgroundStart)) _backgroundStart = null;
   }
 
   Future<void> _onForegroundResumed(
