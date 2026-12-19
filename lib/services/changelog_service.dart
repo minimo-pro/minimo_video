@@ -43,6 +43,43 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.4.0': {
+    Language.en: [
+      'set a size limit for each video in simple mode. enter a value in MB or choose a preset.',
+    ],
+    Language.ru: [
+      'теперь в простом режиме можно задать размер для каждого видео. введите лимит в МБ или выберите готовое значение.',
+    ],
+    Language.es: [
+      'en el modo simple puedes fijar un límite por vídeo. introduce un valor en MB o elige uno de los valores sugeridos.',
+    ],
+    Language.pt: [
+      'no modo simples, defina um limite para cada vídeo. digite um valor em MB ou escolha uma das opções.',
+    ],
+    Language.de: [
+      'im einfachen Modus kannst du für jedes Video eine Größenbegrenzung festlegen. gib einen Wert in MB ein oder wähle eine Vorgabe.',
+    ],
+    Language.fr: [
+      'en mode simple, fixez une taille maximale par vidéo. saisissez une valeur en Mo ou choisissez une taille proposée.',
+    ],
+    Language.zh: ['在简单模式下，可以为每个视频设置大小上限。输入大小（MB）或选择预设值。'],
+    Language.hi: [
+      'सरल मोड में हर वीडियो के लिए आकार की सीमा तय करें। MB में मान दर्ज करें या दिए गए विकल्पों में से चुनें।',
+    ],
+    Language.nl: [
+      'stel in de eenvoudige modus een maximumgrootte per video in. vul een waarde in MB in of kies een van de opties.',
+    ],
+    Language.ko: [
+      '간단 모드에서 동영상별 최대 용량을 설정할 수 있어요. MB 단위로 입력하거나 미리 설정된 값을 선택하세요.',
+    ],
+    Language.ja: ['シンプルモードで動画ごとのサイズ上限を設定できます。MB 単位で入力するか、候補から選んでください。'],
+    Language.it: [
+      'in modalità semplice puoi impostare un limite per ogni video. inserisci un valore in MB o scegli una delle opzioni.',
+    ],
+    Language.tr: [
+      'basit modda her video için boyut sınırı belirleyebilirsin. MB cinsinden bir değer gir veya hazır seçeneklerden birini seç.',
+    ],
+  },
   '1.3.7': {
     Language.en: [
       'the results screen now explains why a video couldn’t be compressed. if storage is low, it shows how much space you need and how much is available.',
@@ -283,9 +320,13 @@ const Changelog _changelog = {
     Language.es: ['se redujo el uso de memoria al importar vídeos grandes.'],
     Language.pt: ['reduzimos o uso de memória ao importar vídeos grandes.'],
     Language.de: ['der import großer videos benötigt jetzt weniger speicher.'],
-    Language.fr: ['l’importation de vidéos volumineuses utilise moins de mémoire.'],
+    Language.fr: [
+      'l’importation de vidéos volumineuses utilise moins de mémoire.',
+    ],
     Language.zh: ['减少了导入大体积视频时的内存占用。'],
-    Language.hi: ['बड़े वीडियो इंपोर्ट करते समय मेमोरी का इस्तेमाल कम किया गया।'],
+    Language.hi: [
+      'बड़े वीडियो इंपोर्ट करते समय मेमोरी का इस्तेमाल कम किया गया।',
+    ],
     Language.nl: ['het importeren van grote video’s gebruikt minder geheugen.'],
     Language.ko: ['대용량 동영상을 가져올 때 메모리 사용량을 줄였습니다.'],
     Language.ja: ['大容量の動画を読み込む際のメモリ使用量を減らしました。'],
@@ -326,18 +367,12 @@ const Changelog _changelog = {
     ],
   },
   '1.3.0': {
-    Language.en: [
-      'compression now preserves HDR where supported.',
-    ],
+    Language.en: ['compression now preserves HDR where supported.'],
     Language.ru: [
       'при сжатии теперь сохраняется HDR, если это поддерживается.',
     ],
-    Language.es: [
-      'la compresión ahora conserva el HDR cuando es compatible.',
-    ],
-    Language.pt: [
-      'a compressão agora preserva o HDR quando há suporte.',
-    ],
+    Language.es: ['la compresión ahora conserva el HDR cuando es compatible.'],
+    Language.pt: ['a compressão agora preserva o HDR quando há suporte.'],
     Language.de: [
       'bei der komprimierung bleibt HDR jetzt erhalten, sofern unterstützt.',
     ],
@@ -353,9 +388,7 @@ const Changelog _changelog = {
     ],
     Language.ko: ['지원되는 경우 동영상 압축 시 HDR이 유지됩니다.'],
     Language.ja: ['対応している場合は、動画の圧縮時に HDR を保持できます。'],
-    Language.it: [
-      'la compressione ora mantiene l’HDR dove supportato.',
-    ],
+    Language.it: ['la compressione ora mantiene l’HDR dove supportato.'],
     Language.tr: [
       'desteklendiğinde video sıkıştırma sırasında HDR artık korunuyor.',
     ],

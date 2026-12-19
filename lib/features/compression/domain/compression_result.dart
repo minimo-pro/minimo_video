@@ -9,6 +9,8 @@ class InsufficientSpace extends CompressionFailure {
   InsufficientSpace(this.neededMb, this.availableMb);
 }
 
+class TargetSizeUnreachable extends CompressionFailure implements Exception {}
+
 class UnsupportedVideo extends CompressionFailure {}
 
 class UnreadableVideo extends CompressionFailure {}

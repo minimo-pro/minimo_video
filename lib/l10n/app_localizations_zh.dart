@@ -228,6 +228,21 @@ class SZh extends S {
       '压缩时请保持 minimo 打开。如果离开，返回时当前视频将重新开始';
 
   @override
+  String get targetSize => '目标大小';
+
+  @override
+  String get perVideo => '每个视频';
+
+  @override
+  String get smallerTarget => '请输入更小的大小';
+
+  @override
+  String get targetUnreachable => '无法压缩到指定大小，请调高大小上限。';
+
+  @override
+  String get positiveTarget => '请输入大于零的值';
+
+  @override
   String get quality => '质量';
 
   @override

@@ -113,6 +113,18 @@ class CompressState {
     return progress.clamp(0.0, 1.0);
   }
 
+  bool canTarget(int bytes) =>
+      bytes > 0 && videos.any((video) => video.size > bytes);
+
+  int? get targetTotal {
+    final limit = settings.targetBytes;
+    if (limit == null || !canTarget(limit)) return null;
+    return videos.fold<int>(
+      0,
+      (sum, video) => sum + video.size.clamp(0, limit),
+    );
+  }
+
   int get totalOriginalSize {
     return videos.fold<int>(0, (sum, video) => sum + video.size);
   }

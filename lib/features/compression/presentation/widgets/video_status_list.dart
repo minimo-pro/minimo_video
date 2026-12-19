@@ -10,6 +10,7 @@ String compressionFailureMessage(S strings, CompressionFailure? failure) {
   return switch (failure) {
     InsufficientSpace(:final neededMb, :final availableMb) =>
       strings.compressionSpaceRequired(neededMb, availableMb),
+    TargetSizeUnreachable() => strings.targetUnreachable,
     UnsupportedVideo() => strings.compressionUnsupported,
     UnreadableVideo() => strings.compressionUnreadable,
     null => strings.compressionFailedDescription,

@@ -244,6 +244,22 @@ class SPt extends S {
       'mantenha o minimo aberto durante a compressão. se sair, o vídeo atual reiniciará quando você voltar';
 
   @override
+  String get targetSize => 'tamanho alvo';
+
+  @override
+  String get perVideo => 'por vídeo';
+
+  @override
+  String get smallerTarget => 'escolha um tamanho menor';
+
+  @override
+  String get targetUnreachable =>
+      'não foi possível atingir o limite. escolha um tamanho maior.';
+
+  @override
+  String get positiveTarget => 'insira um tamanho positivo';
+
+  @override
   String get quality => 'qualidade';
 
   @override

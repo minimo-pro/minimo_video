@@ -42,119 +42,122 @@ class SelectedVideosSummary extends StatelessWidget {
 
     return Column(
       children: [
-        SelectedVideosPreview(
-          selectedCount: selectedCount,
-          thumbnailPaths: thumbnailPaths,
-          hdrFlags: hdrFlags,
-          scale: compact ? 0.82 : 1,
-        ),
-        SizedBox(height: compact ? 0 : 4),
-        SizedBox(
+        Row(
           key: sizeRowKey,
-          width: double.infinity,
-          child: Row(
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: FittedBox(
+          children: [
+            Flexible(
+              flex: 3,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Padding(
+                  padding: EdgeInsets.only(right: selectedCount > 1 ? 26 : 0),
+                  child: SelectedVideosPreview(
+                    selectedCount: selectedCount,
+                    thumbnailPaths: thumbnailPaths,
+                    hdrFlags: hdrFlags,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              flex: 7,
+              child: Column(
+                children: [
+                  FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
-                      Utils.formatSize(originalSize).toLowerCase(),
-                      maxLines: 1,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: compact ? 23 : 28,
-                        height: 1,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          Utils.formatSize(originalSize).toLowerCase(),
+                          style: TextStyle(fontSize: compact ? 22 : 26),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: SvgPicture.asset(
+                            AppIcons.arrowForward,
+                            width: 22,
+                            height: 18,
+                            colorFilter: ColorFilter.mode(
+                              Theme.of(context).colorScheme.onSurface,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
+                        Align(
+                          heightFactor: 0.75,
+                          child: AnimatedOpacity(
+                            opacity: isEstimating ? 0.45 : 1,
+                            duration: const Duration(milliseconds: 180),
+                            child: showSavings
+                                ? RollingCounterText(
+                                    value: estimatedSize,
+                                    formatter: (value) => Utils.formatSize(
+                                      value.toInt(),
+                                    ).toLowerCase(),
+                                    style: TextStyle(
+                                      color: CompressionUiColors.red,
+                                      fontSize: compact ? 22 : 26,
+                                    ),
+                                  )
+                                : const Text(
+                                    '…',
+                                    style: TextStyle(
+                                      color: CompressionUiColors.red,
+                                      fontSize: 24,
+                                    ),
+                                  ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ),
-              SizedBox(width: compact ? 10 : 13),
-              SizedBox(
-                width: compact ? 24 : 29,
-                height: compact ? 20 : 24,
-                child: SvgPicture.asset(
-                  AppIcons.arrowForward,
-                  width: compact ? 24 : 29,
-                  height: compact ? 20 : 24,
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(context).colorScheme.onSurface,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
-              SizedBox(width: compact ? 10 : 13),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: AnimatedOpacity(
-                      opacity: isEstimating ? 0.45 : 1,
-                      duration: const Duration(milliseconds: 180),
-                      child: showSavings
-                          ? RollingCounterText(
-                              value: estimatedSize,
-                              formatter: (value) =>
-                                  Utils.formatSize(value.toInt()).toLowerCase(),
-                              style: TextStyle(
+
+                  if (!showSavings)
+                    const SizedBox(height: 22)
+                  else if (savingsPercent == 0)
+                    Text(
+                      strings.noSavingsHint,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: CompressionUiColors.red,
+                        fontSize: 15,
+                      ),
+                    )
+                  else
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Align(
+                            heightFactor: 0.8,
+                            child: RollingCounterText(
+                              value: savingsPercent,
+                              formatter: (value) => '${value.toInt()}%',
+                              style: const TextStyle(
                                 color: CompressionUiColors.red,
-                                fontSize: compact ? 23 : 28,
-                                height: 1,
-                              ),
-                            )
-                          : Text(
-                              '…',
-                              style: TextStyle(
-                                color: CompressionUiColors.red,
-                                fontSize: compact ? 23 : 28,
-                                height: 1,
+                                fontSize: 20,
                               ),
                             ),
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            strings.smaller,
+                            style: const TextStyle(
+                              color: CompressionUiColors.red,
+                              fontSize: 17,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-        SizedBox(height: compact ? 10 : 18),
-        if (!showSavings)
-          SizedBox(height: compact ? 35 : 43)
-        else if (savingsPercent == 0)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Text(
-              strings.noSavingsHint,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: CompressionUiColors.red,
-                fontSize: compact ? 16 : 18,
-                height: 1.2,
-              ),
-            ),
-          )
-        else ...[
-          RollingCounterText(
-            value: savingsPercent,
-            formatter: (value) => '${value.toInt()}%',
-            style: TextStyle(
-              color: CompressionUiColors.red,
-              fontSize: compact ? 22 : 27,
-              height: 0.9,
-            ),
-          ),
-          Text(
-            strings.smaller,
-            style: TextStyle(
-              color: CompressionUiColors.red,
-              fontSize: compact ? 16 : 19,
-              height: 1.15,
-            ),
-          ),
-        ],
         if (showHdrHint)
           Padding(
             padding: EdgeInsets.fromLTRB(24, compact ? 8 : 12, 24, 0),

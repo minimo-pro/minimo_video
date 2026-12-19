@@ -3,7 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:minimo_video/features/compression/bloc/compress_bloc.dart';
 import 'package:minimo_video/features/compression/bloc/compress_state.dart';
+import 'package:minimo_video/features/compression/data/video_compressor_adapter.dart';
+import 'package:minimo_video/features/compression/domain/compression_settings.dart';
 import 'package:minimo_video/features/compression/domain/picked_video.dart';
+import 'package:minimo_video/features/compression/presentation/widgets/compression_bottom_actions.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/compression_settings_view.dart';
 import 'package:minimo_video/features/compression/presentation/widgets/selected_videos_summary.dart';
 import 'package:minimo_video/l10n/app_localizations.dart';
@@ -11,6 +14,76 @@ import 'package:minimo_video/widgets/minimo_loader.dart';
 import 'package:minimo_video/widgets/rolling_counter_text.dart';
 
 void main() {
+  testWidgets('inline limit validates each input against the original', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(640, 1040);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    const mb = 1024 * 1024;
+    final bloc = CompressBloc(
+      videoCompressorAdapter: _PreviewAdapter(),
+      initialVideos: const [PickedVideo(path: '/v', name: 'v', size: 25 * mb)],
+    );
+    addTearDown(bloc.close);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          S.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: S.supportedLocales,
+        home: BlocProvider.value(
+          value: bloc,
+          child: Scaffold(
+            body: BlocBuilder<CompressBloc, CompressState>(
+              builder: (_, state) =>
+                  CompressionSettingsView(state: state, onAddVideos: null),
+            ),
+          ),
+        ),
+      ),
+    );
+    final input = find.byType(TextField);
+    bool enabled() =>
+        tester
+            .widget<CompressionBottomActions>(
+              find.byType(CompressionBottomActions),
+            )
+            .onCompress !=
+        null;
+    await tester.tap(input);
+    await tester.pump();
+    await tester.pump();
+    expect(bloc.state.settings.targetBytes, 10 * mb);
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, '25 MB'))
+          .onPressed,
+      isNull,
+    );
+    tester.view.viewInsets = const FakeViewPadding(bottom: 420);
+    for (final text in ['25', '26', '0', '']) {
+      await tester.enterText(input, text);
+      await tester.pump();
+      await tester.pump();
+      expect(enabled(), isFalse);
+    }
+    await tester.enterText(input, '24,5');
+    await tester.pump();
+    await tester.pump();
+    expect(bloc.state.targetTotal, 24.5 * mb);
+    expect(enabled(), isTrue);
+    tester.view.resetViewInsets();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.ensureVisible(find.text('10 MB'));
+    await tester.tap(find.text('10 MB'));
+    await tester.pump();
+    expect(bloc.state.targetTotal, 10 * mb);
+    await tester.pump(const Duration(milliseconds: 200));
+  });
+
   testWidgets('does not show an optimistic size before the first estimate', (
     tester,
   ) async {
@@ -115,4 +188,16 @@ Widget _app(
       ),
     ),
   );
+}
+
+class _PreviewAdapter extends VideoCompressorAdapter {
+  @override
+  Future<String?> createThumbnail(String inputPath) async => null;
+
+  @override
+  Future<({int? bytes, Set<String> hdrPaths})> estimateCompressedSize(
+    Iterable<String> inputPaths,
+    CompressionSettings settings, {
+    bool Function()? isCancelled,
+  }) async => (bytes: 10 * 1024 * 1024, hdrPaths: <String>{});
 }

@@ -243,6 +243,22 @@ class STr extends S {
       'sıkıştırma sırasında minimo\'yu açık tut. ayrılırsan geri döndüğünde mevcut video yeniden başlar';
 
   @override
+  String get targetSize => 'hedef boyut';
+
+  @override
+  String get perVideo => 'video başına';
+
+  @override
+  String get smallerTarget => 'daha küçük bir boyut girin';
+
+  @override
+  String get targetUnreachable =>
+      'video sınıra sığmadı. daha büyük bir boyut seçin.';
+
+  @override
+  String get positiveTarget => 'pozitif bir değer girin';
+
+  @override
   String get quality => 'kalite';
 
   @override

@@ -32,12 +32,12 @@ class SimpleQualityCard extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           width: double.infinity,
-          constraints: BoxConstraints(minHeight: compact ? 58 : 69),
+          constraints: BoxConstraints(minHeight: compact ? 53 : 60),
           padding: EdgeInsets.fromLTRB(
             10,
-            compact ? 7 : 8,
+            compact ? 5 : 6,
             14,
-            compact ? 7 : 8,
+            compact ? 5 : 6,
           ),
           decoration: BoxDecoration(
             color: selected
@@ -62,11 +62,11 @@ class SimpleQualityCard extends StatelessWidget {
                         color: selected
                             ? CompressionUiColors.white
                             : Theme.of(context).colorScheme.onSurface,
-                        fontSize: compact ? 25 : 30,
+                        fontSize: compact ? 22 : 25,
                         height: 0.85,
                       ),
                     ),
-                    SizedBox(height: compact ? 6 : 8),
+                    SizedBox(height: compact ? 4 : 5),
                     Text(
                       subtitle,
                       maxLines: 1,
@@ -75,7 +75,7 @@ class SimpleQualityCard extends StatelessWidget {
                         color: selected
                             ? CompressionUiColors.white
                             : Theme.of(context).colorScheme.onSurface,
-                        fontSize: compact ? 13 : 15,
+                        fontSize: compact ? 13 : 14,
                         height: 1,
                       ),
                     ),

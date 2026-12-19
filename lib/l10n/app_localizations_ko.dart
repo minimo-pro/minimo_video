@@ -234,6 +234,21 @@ class SKo extends S {
       '압축 중에는 minimo를 열어 두세요. 나갔다가 돌아오면 현재 동영상이 다시 시작됩니다';
 
   @override
+  String get targetSize => '목표 크기';
+
+  @override
+  String get perVideo => '각 동영상';
+
+  @override
+  String get smallerTarget => '원본보다 작은 크기를 입력하세요';
+
+  @override
+  String get targetUnreachable => '지정한 용량에 맞출 수 없습니다. 더 큰 크기를 선택하세요.';
+
+  @override
+  String get positiveTarget => '0보다 큰 값을 입력하세요';
+
+  @override
   String get quality => '화질';
 
   @override

@@ -241,6 +241,22 @@ class SHi extends S {
       'कंप्रेशन के दौरान minimo खुला रखें। बाहर जाने पर वर्तमान वीडियो फिर शुरू होगा';
 
   @override
+  String get targetSize => 'फ़ाइल का आकार';
+
+  @override
+  String get perVideo => 'हर वीडियो के लिए';
+
+  @override
+  String get smallerTarget => 'छोटा आकार चुनें';
+
+  @override
+  String get targetUnreachable =>
+      'वीडियो इस सीमा में नहीं आ सका। बड़ा आकार चुनें।';
+
+  @override
+  String get positiveTarget => 'शून्य से बड़ा आकार दर्ज करें';
+
+  @override
   String get quality => 'क्वालिटी';
 
   @override

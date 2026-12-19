@@ -242,6 +242,22 @@ class SRu extends S {
       'не сворачивайте minimo во время сжатия. иначе текущий ролик начнёт сжиматься заново после возвращения';
 
   @override
+  String get targetSize => 'до размера';
+
+  @override
+  String get perVideo => 'на каждое видео';
+
+  @override
+  String get smallerTarget => 'укажите размер меньше исходного';
+
+  @override
+  String get targetUnreachable =>
+      'не удалось уложиться в лимит. укажите размер побольше.';
+
+  @override
+  String get positiveTarget => 'укажите размер больше нуля';
+
+  @override
   String get quality => 'качество';
 
   @override
@@ -322,8 +338,7 @@ class SRu extends S {
   String get qualityPresetDescription => 'сохраняет больше деталей';
 
   @override
-  String get balancedPresetDescription =>
-      'меньше размер без сильной потери качества';
+  String get balancedPresetDescription => 'баланс размера и качества';
 
   @override
   String get smallerPresetDescription => 'делает файл минимального размера';

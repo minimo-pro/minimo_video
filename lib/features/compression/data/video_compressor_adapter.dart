@@ -26,6 +26,7 @@ class VideoCompressorAdapter {
   );
 
   static CompressionFailure? failureFor(Object error) {
+    if (error is TargetSizeUnreachable) return error;
     if (error is light.UnsupportedVideoException) return UnsupportedVideo();
     if (error is light.VideoNotFoundException ||
         error is light.PermissionDeniedException ||
@@ -74,17 +75,58 @@ class VideoCompressorAdapter {
     if (cancelGeneration != _cancelGeneration) {
       throw StateError('Video compression cancelled');
     }
+    final limit = settings.targetBytes;
+    if (limit != null) {
+      final original = await File(inputPath).length();
+      if (original <= limit) {
+        return CompressionResult(success: false, originalSize: original);
+      }
+      final info = await _compressor.getMediaInfo(inputPath);
+      final duration = info.duration?.inMilliseconds ?? 0;
+      if (duration <= 0 || limit <= 0) {
+        throw StateError('Invalid size or duration');
+      }
+      // Reserve 5% for container overhead and encoder variance, then AAC audio.
+      final bitrate = limit * 8 * 0.95 / duration / 1000 - 0.128;
+      if (bitrate <= 0) throw TargetSizeUnreachable();
+      settings = settings.copyWith(
+        videoBitrateMbps: bitrate.clamp(0.1, 20.0),
+        resolution: switch (bitrate) {
+          < 0.6 => '640:360',
+          < 1.4 => '854:480',
+          < 3.5 => '1280:720',
+          < 8 => '1920:1080',
+          _ => null,
+        },
+      );
+    }
     final outputPath = await _createOutputPath(
       originalName,
       addKompressoPrefix: addKompressoPrefix,
     );
-    return _compress(
+    final first = await _compress(
       inputPath,
       outputPath,
       settings,
       cancelGeneration,
       onProgress: onProgress,
     );
+    if (limit == null || first.success) return first;
+    if (first.outputSize == 0) throw StateError('Empty output');
+    // Retry once using the actual overshoot of this encoder.
+    final retry = await _compress(
+      inputPath,
+      outputPath,
+      settings.copyWith(
+        videoBitrateMbps:
+            (settings.videoBitrateMbps! * limit / first.outputSize! * 0.9)
+                .clamp(0.1, 20.0),
+      ),
+      cancelGeneration,
+      onProgress: onProgress,
+    );
+    if (!retry.success) throw TargetSizeUnreachable();
+    return retry;
   }
 
   Future<void> cancelCompression() async {
@@ -165,7 +207,10 @@ class VideoCompressorAdapter {
       final originalSize = await File(inputPath).length();
       final outputFile = File(result.destinationPath);
       final outputSize = await outputFile.length();
-      final success = isUsefulCompression(originalSize, outputSize);
+      final limit = settings.targetBytes;
+      final success = limit == null
+          ? isUsefulCompression(originalSize, outputSize)
+          : outputSize > 0 && outputSize <= limit;
       final savedFile = success
           ? await _moveToOutputPath(outputFile, outputPath)
           : null;
@@ -213,6 +258,11 @@ class VideoCompressorAdapter {
         }
         if (total == null) continue;
         try {
+          final limit = settings.targetBytes;
+          if (limit != null) {
+            total += (await File(inputPath).length()).clamp(0, limit);
+            continue;
+          }
           final plan = encodePlan(
             settings,
             outputWidth: media.outputWidth,

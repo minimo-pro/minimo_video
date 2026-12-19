@@ -264,6 +264,7 @@ class _ProgressSizeComparison extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final estimatedSize =
+        state.targetTotal ??
         state.estimatedSize ??
         CompressionEstimate.compressedSize(
           originalSize: state.totalOriginalSize,

@@ -87,7 +87,9 @@ Top and system back actions ask for confirmation when successful outputs have no
 
 `CompressionBottomActions` places an outlined icon-only plus button and the filled Compress button in the same bottom row. During initial or add-more import, settings remain interactive while add is disabled, back requires confirmation, and Compress shows a spinner plus batch progress. When import completes, selected videos, thumbnails, and estimates refresh without resetting settings.
 
-High, Medium, and Low are the primary UX. Advanced mode exposes
+[Preview the per-video size limit](target-size.png)
+
+The ready summary places the thumbnail stack and count beside the size pair and savings. Simple mode offers High, Medium, Low and an inline target size field. Selecting a target reveals 10/25/50/100 MB shortcuts. Empty, zero and non-reducing limits disable compression. The summary totals the per-video limits capped at original sizes. Switching to Advanced clears the target. Advanced mode exposes
 resolution, video bitrate, frame rate, H.264/HEVC codec, and audio controls.
 Bitrate uses a hand-drawn horizontal slider for 1–20 Mbps values in 0.5 Mbps steps, a plain
 circular thumb, selection haptics, and a quick automatic-mode button.

@@ -1,4 +1,6 @@
 class CompressionSettings {
+  static const bytesPerMb = 1024 * 1024;
+  final int? targetBytes;
   final double crf;
   final String? resolution;
   final CompressionAudioMode audioMode;
@@ -7,6 +9,7 @@ class CompressionSettings {
   final CompressionCodec codec;
 
   const CompressionSettings({
+    this.targetBytes,
     this.crf = 28,
     this.resolution = '1280:720',
     this.audioMode = CompressionAudioMode.stereo,
@@ -16,6 +19,7 @@ class CompressionSettings {
   });
 
   CompressionSettings copyWith({
+    Object? targetBytes = _unset,
     double? crf,
     Object? resolution = _unset,
     CompressionAudioMode? audioMode,
@@ -24,6 +28,9 @@ class CompressionSettings {
     CompressionCodec? codec,
   }) {
     return CompressionSettings(
+      targetBytes: targetBytes == _unset
+          ? this.targetBytes
+          : targetBytes as int?,
       crf: crf ?? this.crf,
       resolution: resolution == _unset
           ? this.resolution

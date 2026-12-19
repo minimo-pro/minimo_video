@@ -251,6 +251,22 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     CompressSettingsChanged event,
     Emitter<CompressState> emit,
   ) {
+    if (event.settings.targetBytes != null) {
+      // The per-file limit is known immediately, even while typing.
+      _estimateDebounce?.cancel();
+      _estimateRunId++;
+      final next = state.copyWith(
+        settings: event.settings,
+        isEstimating: false,
+      );
+      emit(
+        next.copyWith(
+          estimatedSize: next.targetTotal,
+          clearEstimatedSize: true,
+        ),
+      );
+      return;
+    }
     emit(state.copyWith(settings: event.settings, isEstimating: true));
     _requestEstimate();
   }
@@ -274,6 +290,9 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
 
   Future<void> _onStarted(CompressStarted event, Emitter<CompressState> emit) {
     if (state.status == CompressStatus.processing) return Future.value();
+    if (state.settings.targetBytes != null && state.targetTotal == null) {
+      return Future.value();
+    }
     _savedOutputPaths.clear();
     _replacementSourceIdentifiers.clear();
     _deletedSourceIdentifiers.clear();

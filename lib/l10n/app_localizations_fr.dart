@@ -243,6 +243,22 @@ class SFr extends S {
       'gardez minimo ouvert pendant la compression. si vous quittez l\'app, la vidéo en cours redémarrera à votre retour';
 
   @override
+  String get targetSize => 'taille cible';
+
+  @override
+  String get perVideo => 'par vidéo';
+
+  @override
+  String get smallerTarget => 'indiquez une taille inférieure';
+
+  @override
+  String get targetUnreachable =>
+      'impossible de respecter la limite. choisissez une taille plus grande.';
+
+  @override
+  String get positiveTarget => 'indiquez une taille positive';
+
+  @override
   String get quality => 'qualité';
 
   @override

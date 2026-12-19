@@ -232,6 +232,21 @@ class SJa extends S {
       '圧縮中はminimoを開いたままにしてください。移動すると戻ったときに現在の動画が最初から始まります';
 
   @override
+  String get targetSize => '目標サイズ';
+
+  @override
+  String get perVideo => '動画ごと';
+
+  @override
+  String get smallerTarget => '元のサイズより小さい値を入力してください';
+
+  @override
+  String get targetUnreachable => '指定したサイズに収まりませんでした。上限を大きくしてください。';
+
+  @override
+  String get positiveTarget => '0より大きい値を入力してください';
+
+  @override
   String get quality => '画質';
 
   @override

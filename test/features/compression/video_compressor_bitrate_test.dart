@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:minimo_video/features/compression/data/video_compressor_adapter.dart';
+import 'package:minimo_video/features/compression/domain/compression_result.dart';
 import 'package:minimo_video/features/compression/domain/compression_settings.dart';
 
 void main() {
@@ -24,6 +25,69 @@ void main() {
           .setMockMethodCallHandler(channel, null);
     }
     await root.delete(recursive: true);
+  });
+
+  test('size limit skips small files and retries oversized outputs', () async {
+    const settings = CompressionSettings(targetBytes: 950000);
+    final input = File('${root.path}/input.mp4');
+    final output = File('${root.path}/output.mp4');
+    final rates = <double>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(compressorChannel, (call) async {
+          if (call.method == 'getMediaInfo') return {'durationMs': 4000};
+          if (call.method == 'startCompression') {
+            rates.add(call.arguments['videoBitrateInMbps'] as double);
+            await output.writeAsBytes(
+              List.filled(rates.length == 1 ? 960000 : 940000, 0),
+            );
+            return jsonEncode({'onSuccess': output.path});
+          }
+          return null;
+        });
+    final adapter = VideoCompressorAdapter();
+    await input.writeAsBytes([1]);
+    expect(
+      (await adapter.compress(input.path, 'v.mp4', settings)).success,
+      isFalse,
+    );
+    expect(rates, isEmpty);
+    await input.writeAsBytes(List.filled(1000000, 0));
+    final result = await adapter.compress(input.path, 'v.mp4', settings);
+    expect(result.success, isTrue);
+    expect(result.outputSize, 940000);
+    expect(rates.length, 2);
+    expect(rates.last, lessThan(rates.first));
+  });
+
+  test('removes both oversize attempts and reports the unmet limit', () async {
+    final input = await File(
+      '${root.path}/input.mp4',
+    ).writeAsBytes(List.filled(500000, 0));
+    final output = File('${root.path}/encoded.mp4');
+    var attempts = 0;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(compressorChannel, (call) async {
+          if (call.method == 'getMediaInfo') return {'durationMs': 2000};
+          if (call.method == 'startCompression') {
+            expect(output.existsSync(), isFalse);
+            attempts++;
+            await output.writeAsBytes(List.filled(300001, 0));
+            return jsonEncode({'onSuccess': output.path});
+          }
+          return null;
+        });
+    final adapter = VideoCompressorAdapter();
+    await expectLater(
+      adapter.compress(
+        input.path,
+        'v.mp4',
+        const CompressionSettings(targetBytes: 300000),
+      ),
+      throwsA(isA<TargetSizeUnreachable>()),
+    );
+    expect(attempts, 2);
+    expect(output.existsSync(), isFalse);
+    expect(input.lengthSync(), 500000);
   });
 
   for (final (platform, bitrate, outputIsHdr) in [
