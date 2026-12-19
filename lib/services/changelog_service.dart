@@ -46,38 +46,55 @@ const Changelog _changelog = {
   '1.4.0': {
     Language.en: [
       'set a size limit for each video in simple mode. enter a value in MB or choose a preset.',
+      'resuming compression on iOS no longer counts videos and saved space twice. thanks to @OpenDeernet for the fix!',
     ],
     Language.ru: [
       'теперь в простом режиме можно задать размер для каждого видео. введите лимит в МБ или выберите готовое значение.',
+      'после возобновления сжатия на iOS статистика больше не учитывает видео и сэкономленное место дважды. спасибо @OpenDeernet за исправление!',
     ],
     Language.es: [
       'en el modo simple puedes fijar un límite por vídeo. introduce un valor en MB o elige uno de los valores sugeridos.',
+      'al reanudar la compresión en iOS, los vídeos y el espacio ahorrado ya no se cuentan dos veces. ¡gracias a @OpenDeernet por la corrección!',
     ],
     Language.pt: [
       'no modo simples, defina um limite para cada vídeo. digite um valor em MB ou escolha uma das opções.',
+      'ao retomar a compactação no iOS, os vídeos e o espaço economizado não são mais contados em dobro. agradecemos a @OpenDeernet pela correção!',
     ],
     Language.de: [
       'im einfachen Modus kannst du für jedes Video eine Größenbegrenzung festlegen. gib einen Wert in MB ein oder wähle eine Vorgabe.',
+      'beim Fortsetzen der Komprimierung unter iOS werden Videos und eingesparter Speicherplatz nicht mehr doppelt gezählt. danke an @OpenDeernet für die Korrektur!',
     ],
     Language.fr: [
       'en mode simple, fixez une taille maximale par vidéo. saisissez une valeur en Mo ou choisissez une taille proposée.',
+      'quand la compression reprend sur iOS, les vidéos et l’espace économisé ne sont plus comptés deux fois. merci à @OpenDeernet pour la correction !',
     ],
-    Language.zh: ['在简单模式下，可以为每个视频设置大小上限。输入大小（MB）或选择预设值。'],
+    Language.zh: [
+      '在简单模式下，可以为每个视频设置大小上限。输入大小（MB）或选择预设值。',
+      '在 iOS 上恢复压缩后，视频数量和节省的空间不会再重复统计。感谢 @OpenDeernet 修复此问题！',
+    ],
     Language.hi: [
       'सरल मोड में हर वीडियो के लिए आकार की सीमा तय करें। MB में मान दर्ज करें या दिए गए विकल्पों में से चुनें।',
+      'iOS पर कंप्रेशन फिर से शुरू करने पर वीडियो की संख्या और बची हुई जगह अब दो बार नहीं गिनी जातीं। इस सुधार के लिए @OpenDeernet का धन्यवाद!',
     ],
     Language.nl: [
       'stel in de eenvoudige modus een maximumgrootte per video in. vul een waarde in MB in of kies een van de opties.',
+      'als je de compressie op iOS hervat, worden video’s en bespaarde ruimte niet meer dubbel geteld. bedankt @OpenDeernet voor de oplossing!',
     ],
     Language.ko: [
       '간단 모드에서 동영상별 최대 용량을 설정할 수 있어요. MB 단위로 입력하거나 미리 설정된 값을 선택하세요.',
+      'iOS에서 압축을 재개해도 동영상 수와 절약한 공간이 중복 집계되지 않아요. 수정해 주신 @OpenDeernet 님께 감사드립니다!',
     ],
-    Language.ja: ['シンプルモードで動画ごとのサイズ上限を設定できます。MB 単位で入力するか、候補から選んでください。'],
+    Language.ja: [
+      'シンプルモードで動画ごとのサイズ上限を設定できます。MB 単位で入力するか、候補から選んでください。',
+      'iOS で圧縮を再開した際に、動画の本数と節約できた容量が二重に集計される問題を修正しました。修正にご協力いただいた @OpenDeernet さん、ありがとうございます！',
+    ],
     Language.it: [
       'in modalità semplice puoi impostare un limite per ogni video. inserisci un valore in MB o scegli una delle opzioni.',
+      'quando riprendi la compressione su iOS, i video e lo spazio risparmiato non vengono più conteggiati due volte. grazie a @OpenDeernet per la correzione!',
     ],
     Language.tr: [
       'basit modda her video için boyut sınırı belirleyebilirsin. MB cinsinden bir değer gir veya hazır seçeneklerden birini seç.',
+      'iOS’ta sıkıştırmaya devam ettiğinde video sayısı ve kazanılan alan artık iki kez sayılmıyor. düzeltme için teşekkürler @OpenDeernet!',
     ],
   },
   '1.3.7': {
