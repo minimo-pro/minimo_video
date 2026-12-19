@@ -74,7 +74,7 @@ class _ResultHdrCompressor extends VideoCompressorAdapter {
       CompressionResult(success: false, sourceIsHdr: inputPath.contains('hdr'));
 }
 
-class _QueuedEstimatingCompressor extends VideoCompressorAdapter {
+class _QueuedEstimatingCompressor extends _ControlledCompressor {
   final firstStarted = Completer<void>();
   final releaseFirst = Completer<void>();
   final releaseUncancelled = Completer<void>();
@@ -1234,6 +1234,38 @@ void main() {
       expect(ready.isEstimating, isFalse);
     },
   );
+
+  test('early cancellation restores HDR discovery with a new limit', () async {
+    final compressor = _QueuedEstimatingCompressor();
+    final bloc = CompressBloc(
+      initialVideos: const [
+        PickedVideo(path: '/hdr.mp4', name: 'hdr.mp4', size: 100),
+      ],
+      videoCompressorAdapter: compressor,
+    );
+    addTearDown(() async {
+      if (!compressor.releaseFirst.isCompleted) {
+        compressor.releaseFirst.complete();
+      }
+      compressor.unblock();
+      compressor.completer.complete(const CompressionResult(success: false));
+      await bloc.close();
+    });
+    await compressor.firstStarted.future;
+    bloc.add(const CompressStarted());
+    await bloc.stream.firstWhere((s) => s.status == CompressStatus.processing);
+    bloc.add(const CompressCancelled());
+    await bloc.stream.firstWhere((s) => s.status == CompressStatus.ready);
+    bloc.add(
+      const CompressSettingsChanged(CompressionSettings(targetBytes: 40)),
+    );
+    await bloc.stream.firstWhere((s) => s.settings.targetBytes == 40);
+    final discovered = bloc.stream.firstWhere((s) => s.hasHdrVideos);
+    compressor.releaseFirst.complete();
+    final ready = await discovered.timeout(const Duration(seconds: 2));
+    expect(ready.estimatedSize, 40);
+    expect(compressor.calls, 2);
+  });
 
   test('marks HDR videos from the size estimate', () async {
     final bloc = CompressBloc(

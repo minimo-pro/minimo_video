@@ -89,36 +89,43 @@ void main() {
     expect(progress, [0.25, 0.5, 1.0]);
   });
 
-  test('removes both oversize attempts and reports the unmet limit', () async {
-    final input = await File(
-      '${root.path}/input.mp4',
-    ).writeAsBytes(List.filled(500000, 0));
-    final output = File('${root.path}/encoded.mp4');
-    var attempts = 0;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(compressorChannel, (call) async {
-          if (call.method == 'getMediaInfo') return {'durationMs': 2000};
-          if (call.method == 'startCompression') {
-            expect(output.existsSync(), isFalse);
-            attempts++;
-            await output.writeAsBytes(List.filled(300001, 0));
-            return jsonEncode({'onSuccess': output.path});
-          }
-          return null;
-        });
-    final adapter = VideoCompressorAdapter();
-    await expectLater(
-      adapter.compress(
-        input.path,
-        'v.mp4',
-        const CompressionSettings(targetBytes: 300000),
-      ),
-      throwsA(isA<TargetSizeUnreachable>()),
+  for (final (durationMs, expectedAttempts) in [(2000, 2), (12000, 1)]) {
+    test(
+      'unmet limit cleans up after $expectedAttempts attempts at ${durationMs}ms',
+      () async {
+        final input = await File(
+          '${root.path}/input.mp4',
+        ).writeAsBytes(List.filled(500000, 0));
+        final output = File('${root.path}/encoded.mp4');
+        var attempts = 0;
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(compressorChannel, (call) async {
+              if (call.method == 'getMediaInfo') {
+                return {'durationMs': durationMs};
+              }
+              if (call.method == 'startCompression') {
+                expect(output.existsSync(), isFalse);
+                attempts++;
+                await output.writeAsBytes(List.filled(300001, 0));
+                return jsonEncode({'onSuccess': output.path});
+              }
+              return null;
+            });
+        final adapter = VideoCompressorAdapter();
+        await expectLater(
+          adapter.compress(
+            input.path,
+            'v.mp4',
+            const CompressionSettings(targetBytes: 300000),
+          ),
+          throwsA(isA<TargetSizeUnreachable>()),
+        );
+        expect(attempts, expectedAttempts);
+        expect(output.existsSync(), isFalse);
+        expect(input.lengthSync(), 500000);
+      },
     );
-    expect(attempts, 2);
-    expect(output.existsSync(), isFalse);
-    expect(input.lengthSync(), 500000);
-  });
+  }
 
   for (final (platform, bitrate, outputIsHdr) in [
     (TargetPlatform.iOS, 1.5, true),

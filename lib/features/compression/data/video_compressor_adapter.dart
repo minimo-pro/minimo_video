@@ -124,14 +124,16 @@ class VideoCompressorAdapter {
     }
     if (first.outputSize == 0) throw StateError('Empty output');
     // Retry once using the actual overshoot of this encoder.
+    final firstBitrate = settings.videoBitrateMbps!;
+    final retryBitrate = (firstBitrate * limit / first.outputSize! * 0.9).clamp(
+      0.1,
+      20.0,
+    );
+    if (retryBitrate >= firstBitrate) throw TargetSizeUnreachable();
     final retry = await _compress(
       inputPath,
       outputPath,
-      settings.copyWith(
-        videoBitrateMbps:
-            (settings.videoBitrateMbps! * limit / first.outputSize! * 0.9)
-                .clamp(0.1, 20.0),
-      ),
+      settings.copyWith(videoBitrateMbps: retryBitrate),
       cancelGeneration,
       onProgress: onProgress == null
           ? null

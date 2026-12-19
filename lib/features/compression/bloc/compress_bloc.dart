@@ -39,6 +39,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
   bool _screenAwakeEnabled = false;
   int _compressionRunId = 0;
   int _estimateRunId = 0;
+  bool _estimatePending = true;
   Timer? _estimateDebounce;
   final _savedOutputPaths = <String>{};
   final _replacementSourceIdentifiers = <String>{};
@@ -107,6 +108,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
   }
 
   void _requestEstimate() {
+    _estimatePending = true;
     _estimateRunId++;
     _estimateDebounce?.cancel();
     _estimateDebounce = Timer(
@@ -131,6 +133,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
       isCancelled: () => runId != _estimateRunId,
     );
     if (_closing || runId != _estimateRunId) return;
+    _estimatePending = false;
     emit(
       state.copyWith(
         estimatedSize: state.settings.targetBytes == null
@@ -627,6 +630,8 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
         clearCompressionError: true,
       ),
     );
+    // Starting compression invalidates any unfinished HDR discovery.
+    if (!_closing && _estimatePending) _requestEstimate();
   }
 
   Future<void> _onResultsSaved(
