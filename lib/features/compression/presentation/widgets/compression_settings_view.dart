@@ -25,6 +25,7 @@ import 'compression_bottom_actions.dart';
 import 'compression_mode_switch.dart';
 import 'selected_videos_summary.dart';
 import 'simple_quality_card.dart';
+import 'target_size_card.dart';
 
 class CompressionSettingsView extends StatefulWidget {
   final CompressState state;
@@ -105,15 +106,21 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
       originalSize: state.totalOriginalSize,
       settings: state.settings,
     );
-    final initialEstimatePending =
-        state.isEstimating && state.estimatedSize == null;
-    final estimatedSize =
-        state.estimatedSize ??
-        (initialEstimatePending ? state.totalOriginalSize : localEstimate);
+    final targeting = state.settings.targetBytes != null;
+    final targetTotal = state.targetTotal;
+    final initialEstimatePending = targeting
+        ? targetTotal == null
+        : state.isEstimating && state.estimatedSize == null;
+    final estimatedSize = targeting
+        ? targetTotal ?? state.totalOriginalSize
+        : state.estimatedSize ??
+              (initialEstimatePending
+                  ? state.totalOriginalSize
+                  : localEstimate);
     final savingsPercent = state.totalOriginalSize == 0
         ? 0
         : ((1 - estimatedSize / state.totalOriginalSize) * 100)
-              .clamp(0, 99)
+              .clamp(targetTotal == null ? 0 : 1, 99)
               .round();
     final initialImport = widget.isImporting && state.videos.isEmpty;
 
@@ -122,8 +129,8 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final compact = constraints.maxHeight < 640;
-              final summaryMinHeight = compact ? 185.0 : 200.0;
+              final compact = constraints.maxHeight < 510;
+              final summaryMinHeight = compact ? 62.0 : 90.0;
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -165,26 +172,40 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
                                       ],
                                     ),
                                   )
-                                : SelectedVideosSummary(
-                                    sizeRowKey: _sizeRowKey,
-                                    selectedCount: state.videos.length,
-                                    thumbnailPaths: state.thumbnailPaths,
-                                    hdrFlags: state.hdrFlags,
-                                    showHdrHint: state.hasHdrVideos,
-                                    originalSize: state.totalOriginalSize,
-                                    estimatedSize: estimatedSize,
-                                    savingsPercent: savingsPercent,
-                                    isEstimating: state.isEstimating,
-                                    showSavings: !initialEstimatePending,
-                                    compact: compact,
+                                : Center(
+                                    child: SelectedVideosSummary(
+                                      sizeRowKey: _sizeRowKey,
+                                      selectedCount: state.videos.length,
+                                      thumbnailPaths: state.thumbnailPaths,
+                                      hdrFlags: state.hdrFlags,
+                                      showHdrHint: state.hasHdrVideos,
+                                      originalSize: state.totalOriginalSize,
+                                      estimatedSize: estimatedSize,
+                                      savingsPercent: savingsPercent,
+                                      isEstimating:
+                                          !targeting && state.isEstimating,
+                                      showSavings: !initialEstimatePending,
+                                      compact: compact,
+                                    ),
                                   ),
                           ),
-                          SizedBox(height: compact ? 14 : 22),
+                          SizedBox(height: compact ? 6 : 16),
                           CompressionModeSwitch(
                             value: _mode,
-                            onChanged: (value) => setState(() => _mode = value),
+                            onChanged: (value) {
+                              if (value == _mode) return;
+                              FocusScope.of(context).unfocus();
+                              if (targeting) {
+                                context.read<CompressBloc>().add(
+                                  CompressSettingsChanged(
+                                    state.settings.copyWith(targetBytes: null),
+                                  ),
+                                );
+                              }
+                              setState(() => _mode = value);
+                            },
                           ),
-                          SizedBox(height: compact ? 14 : 24),
+                          SizedBox(height: compact ? 6 : 16),
                           SpringTabContent(
                             value: _mode,
                             child: _mode == CompressionOptionsMode.simple
@@ -228,7 +249,7 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
                                 originalSize: state.totalOriginalSize,
                                 estimatedSize: estimatedSize,
                                 savingsPercent: savingsPercent,
-                                isEstimating: state.isEstimating,
+                                isEstimating: !targeting && state.isEstimating,
                                 showSavings: !initialEstimatePending,
                               ),
                             ),
@@ -248,7 +269,9 @@ class _CompressionSettingsViewState extends State<CompressionSettingsView> {
           importProgress: widget.importProgress,
           onCompress:
               widget.isImporting ||
-                  (!initialEstimatePending && savingsPercent == 0)
+                  (targeting
+                      ? targetTotal == null
+                      : !initialEstimatePending && savingsPercent == 0)
               ? null
               : () => context.read<CompressBloc>().add(const CompressStarted()),
         ),
@@ -402,7 +425,9 @@ class _SimpleCompressionOptions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = S.of(context);
-    final selectedQuality = state.settings.simpleQuality;
+    final selectedQuality = state.settings.targetBytes == null
+        ? state.settings.simpleQuality
+        : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -411,11 +436,11 @@ class _SimpleCompressionOptions extends StatelessWidget {
           strings.quality,
           style: TextStyle(
             color: Theme.of(context).colorScheme.onSurface,
-            fontSize: compact ? 24 : 29,
+            fontSize: compact ? 21 : 24,
             height: 1,
           ),
         ),
-        SizedBox(height: compact ? 17 : 31),
+        SizedBox(height: compact ? 8 : 12),
         SimpleQualityCard(
           selected: selectedQuality == SimpleCompressionQuality.high,
           quality: SimpleCompressionQuality.high,
@@ -424,7 +449,7 @@ class _SimpleCompressionOptions extends StatelessWidget {
           onSelected: _onSelected(context),
           compact: compact,
         ),
-        SizedBox(height: compact ? 12 : 21),
+        SizedBox(height: compact ? 6 : 11),
         SimpleQualityCard(
           selected: selectedQuality == SimpleCompressionQuality.medium,
           quality: SimpleCompressionQuality.medium,
@@ -433,7 +458,7 @@ class _SimpleCompressionOptions extends StatelessWidget {
           onSelected: _onSelected(context),
           compact: compact,
         ),
-        SizedBox(height: compact ? 12 : 21),
+        SizedBox(height: compact ? 6 : 11),
         SimpleQualityCard(
           selected: selectedQuality == SimpleCompressionQuality.low,
           quality: SimpleCompressionQuality.low,
@@ -442,6 +467,8 @@ class _SimpleCompressionOptions extends StatelessWidget {
           onSelected: _onSelected(context),
           compact: compact,
         ),
+        SizedBox(height: compact ? 6 : 11),
+        TargetSizeCard(state: state, compact: compact),
       ],
     );
   }

@@ -30,6 +30,10 @@ output size ≤ 90% of original size
 
 Otherwise output is deleted and shown as skipped/already optimized. This avoids keeping a lossy re-encode for negligible space savings.
 
+### Explicit size limit
+
+An explicit per-video target overrides the 10% savings rule. Files already within the limit are skipped. The encoder reserves 5% for overhead plus 128 kbps for audio. An oversized result is discarded and retried once at a lower bitrate. A second overshoot fails that file. MB follows the existing display convention of 1,048,576 bytes.
+
 ## Sequential Batch Processing
 
 Videos are compressed one at a time. This keeps memory, thermal load, cancellation, and progress semantics predictable on mobile devices.

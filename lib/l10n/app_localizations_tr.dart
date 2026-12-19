@@ -243,6 +243,31 @@ class STr extends S {
       'sıkıştırma sırasında minimo\'yu açık tut. ayrılırsan geri döndüğünde mevcut video yeniden başlar';
 
   @override
+  String get targetSize => 'hedef boyut';
+
+  @override
+  String get perVideo => 'video başına sınır';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return '$total videodan zaten sınır içinde olan $count tanesi atlanacak.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'tüm videolar zaten sınır içinde. sıkıştırmak için sınırı düşür.';
+
+  @override
+  String get smallerTarget => 'daha küçük bir boyut girin';
+
+  @override
+  String get targetUnreachable =>
+      'video sınıra sığmadı. daha büyük bir boyut seçin.';
+
+  @override
+  String get positiveTarget => 'pozitif bir değer girin';
+
+  @override
   String get quality => 'kalite';
 
   @override

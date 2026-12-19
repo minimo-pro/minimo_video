@@ -244,6 +244,31 @@ class SIt extends S {
       'mantieni minimo aperto durante la compressione. se esci, il video corrente ripartirà quando torni';
 
   @override
+  String get targetSize => 'dimensione';
+
+  @override
+  String get perVideo => 'limite per video';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'salteremo $count video su $total perché rientrano già nel limite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'tutti i video rientrano già nel limite. riducilo per comprimerli.';
+
+  @override
+  String get smallerTarget => 'scegli una dimensione inferiore';
+
+  @override
+  String get targetUnreachable =>
+      'impossibile rispettare il limite. scegli una dimensione maggiore.';
+
+  @override
+  String get positiveTarget => 'inserisci un valore positivo';
+
+  @override
   String get quality => 'qualità';
 
   @override

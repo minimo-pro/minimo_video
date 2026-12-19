@@ -243,6 +243,31 @@ class SNl extends S {
       'houd minimo open tijdens de compressie. als je de app verlaat, start de huidige video opnieuw wanneer je terugkomt';
 
   @override
+  String get targetSize => 'doelgrootte';
+
+  @override
+  String get perVideo => 'limiet per video';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'we slaan $count van de $total video’s over die al binnen de limiet vallen.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'alle video’s vallen al binnen de limiet. verlaag de limiet om ze te comprimeren.';
+
+  @override
+  String get smallerTarget => 'kies een kleiner formaat';
+
+  @override
+  String get targetUnreachable =>
+      'de video past niet binnen de limiet. kies een groter formaat.';
+
+  @override
+  String get positiveTarget => 'voer een positieve waarde in';
+
+  @override
   String get quality => 'kwaliteit';
 
   @override

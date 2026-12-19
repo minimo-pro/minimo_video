@@ -1,7 +1,15 @@
 ## [Unreleased]
 
+## [1.4.0]
+
+### Added
+
+* Set a maximum size per video in simple mode. Enter a size in MB or choose 10, 25, 50, or 100 MB. Videos already within the limit are skipped.
+* Retry once if the compressed file exceeds the limit. If it still exceeds the limit, show a message suggesting a larger size.
+
 ### Changed
 
+* Show thumbnails, video count, estimated size and savings together in a compact summary. Smaller preset cards leave room for the size field on the same screen.
 * Generate translations with Flutter’s built-in `flutter gen-l10n` instead of `intl_utils`. Strings are still read with `S.of(context)`, and all 13 languages stay in `lib/l10n`.
 * Drop the redundant Russian `=1` plural branch. The `one` form already covers that case, so the wording is unchanged.
 

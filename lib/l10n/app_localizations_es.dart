@@ -243,6 +243,31 @@ class SEs extends S {
       'mantén minimo abierto durante la compresión. si sales, el video actual se reiniciará al volver';
 
   @override
+  String get targetSize => 'tamaño final';
+
+  @override
+  String get perVideo => 'límite por vídeo';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'omitiremos $count de $total vídeos que ya cumplen el límite.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'todos los vídeos cumplen el límite. redúcelo para comprimirlos.';
+
+  @override
+  String get smallerTarget => 'elige un tamaño menor';
+
+  @override
+  String get targetUnreachable =>
+      'no se pudo alcanzar el límite. elige un tamaño mayor.';
+
+  @override
+  String get positiveTarget => 'introduce un tamaño positivo';
+
+  @override
   String get quality => 'calidad';
 
   @override

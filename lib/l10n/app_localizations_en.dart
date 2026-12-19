@@ -242,6 +242,31 @@ class SEn extends S {
       'keep minimo open during compression. if you leave, the current video restarts when you return';
 
   @override
+  String get targetSize => 'target size';
+
+  @override
+  String get perVideo => 'limit per video';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'we’ll skip $count of $total videos already within the limit.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'all videos are already within the limit. enter a smaller size to compress them.';
+
+  @override
+  String get smallerTarget => 'enter a smaller size';
+
+  @override
+  String get targetUnreachable =>
+      'couldn’t fit this video within the limit. try a larger size.';
+
+  @override
+  String get positiveTarget => 'enter a positive size';
+
+  @override
   String get quality => 'quality';
 
   @override

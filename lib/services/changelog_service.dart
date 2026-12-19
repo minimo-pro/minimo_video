@@ -43,6 +43,60 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.4.0': {
+    Language.en: [
+      'set a size limit for each video in simple mode. enter a value in MB or choose a preset.',
+      'resuming compression no longer counts videos and saved space twice. thanks to @OpenDeernet for the fix!',
+    ],
+    Language.ru: [
+      'теперь в простом режиме можно задать размер для каждого видео. введите лимит в МБ или выберите готовое значение.',
+      'после возобновления сжатия статистика больше не учитывает видео и сэкономленное место дважды. спасибо @OpenDeernet за исправление!',
+    ],
+    Language.es: [
+      'en el modo simple puedes fijar un límite por vídeo. introduce un valor en MB o elige uno de los valores sugeridos.',
+      'al reanudar la compresión, los vídeos y el espacio ahorrado ya no se cuentan dos veces. ¡gracias a @OpenDeernet por la corrección!',
+    ],
+    Language.pt: [
+      'no modo simples, defina um limite para cada vídeo. digite um valor em MB ou escolha uma das opções.',
+      'ao retomar a compactação, os vídeos e o espaço economizado não são mais contados em dobro. agradecemos a @OpenDeernet pela correção!',
+    ],
+    Language.de: [
+      'im einfachen Modus kannst du für jedes Video eine Größenbegrenzung festlegen. gib einen Wert in MB ein oder wähle eine Vorgabe.',
+      'beim Fortsetzen der Komprimierung werden Videos und eingesparter Speicherplatz nicht mehr doppelt gezählt. danke an @OpenDeernet für die Korrektur!',
+    ],
+    Language.fr: [
+      'en mode simple, fixez une taille maximale par vidéo. saisissez une valeur en Mo ou choisissez une taille proposée.',
+      'quand la compression reprend, les vidéos et l’espace économisé ne sont plus comptés deux fois. merci à @OpenDeernet pour la correction !',
+    ],
+    Language.zh: [
+      '在简单模式下，可以为每个视频设置大小上限。输入大小（MB）或选择预设值。',
+      '恢复压缩后，视频数量和节省的空间不会再重复统计。感谢 @OpenDeernet 修复此问题！',
+    ],
+    Language.hi: [
+      'सरल मोड में हर वीडियो के लिए आकार की सीमा तय करें। MB में मान दर्ज करें या दिए गए विकल्पों में से चुनें।',
+      'कंप्रेशन फिर से शुरू करने पर वीडियो की संख्या और बची हुई जगह अब दो बार नहीं गिनी जातीं। इस सुधार के लिए @OpenDeernet का धन्यवाद!',
+    ],
+    Language.nl: [
+      'stel in de eenvoudige modus een maximumgrootte per video in. vul een waarde in MB in of kies een van de opties.',
+      'als je de compressie hervat, worden video’s en bespaarde ruimte niet meer dubbel geteld. bedankt @OpenDeernet voor de oplossing!',
+    ],
+    Language.ko: [
+      '간단 모드에서 동영상별 최대 용량을 설정할 수 있어요. MB 단위로 입력하거나 미리 설정된 값을 선택하세요.',
+      '압축을 재개해도 동영상 수와 절약한 공간이 중복 집계되지 않아요. 수정해 주신 @OpenDeernet 님께 감사드립니다!',
+    ],
+    Language.ja: [
+      'シンプルモードで動画ごとのサイズ上限を設定できます。MB 単位で入力するか、候補から選んでください。',
+      '圧縮を再開した際に、動画の本数と節約できた容量が二重に集計される問題を修正しました。修正にご協力いただいた @OpenDeernet さん、ありがとうございます！',
+    ],
+    Language.it: [
+      'in modalità semplice puoi impostare un limite per ogni video. inserisci un valore in MB o scegli una delle opzioni.',
+      'quando riprendi la compressione, i video e lo spazio risparmiato non vengono più conteggiati due volte. grazie a @OpenDeernet per la correzione!',
+    ],
+    Language.tr: [
+      'basit modda her video için boyut sınırı belirleyebilirsin. MB cinsinden bir değer gir veya hazır seçeneklerden birini seç.',
+      'sıkıştırmaya devam ettiğinde video sayısı ve kazanılan alan artık iki kez sayılmıyor. düzeltme için teşekkürler @OpenDeernet!',
+    ],
+  },
   '1.3.7': {
     Language.en: [
       'the results screen now explains why a video couldn’t be compressed. if storage is low, it shows how much space you need and how much is available.',
@@ -283,9 +337,13 @@ const Changelog _changelog = {
     Language.es: ['se redujo el uso de memoria al importar vídeos grandes.'],
     Language.pt: ['reduzimos o uso de memória ao importar vídeos grandes.'],
     Language.de: ['der import großer videos benötigt jetzt weniger speicher.'],
-    Language.fr: ['l’importation de vidéos volumineuses utilise moins de mémoire.'],
+    Language.fr: [
+      'l’importation de vidéos volumineuses utilise moins de mémoire.',
+    ],
     Language.zh: ['减少了导入大体积视频时的内存占用。'],
-    Language.hi: ['बड़े वीडियो इंपोर्ट करते समय मेमोरी का इस्तेमाल कम किया गया।'],
+    Language.hi: [
+      'बड़े वीडियो इंपोर्ट करते समय मेमोरी का इस्तेमाल कम किया गया।',
+    ],
     Language.nl: ['het importeren van grote video’s gebruikt minder geheugen.'],
     Language.ko: ['대용량 동영상을 가져올 때 메모리 사용량을 줄였습니다.'],
     Language.ja: ['大容量の動画を読み込む際のメモリ使用量を減らしました。'],
@@ -326,18 +384,12 @@ const Changelog _changelog = {
     ],
   },
   '1.3.0': {
-    Language.en: [
-      'compression now preserves HDR where supported.',
-    ],
+    Language.en: ['compression now preserves HDR where supported.'],
     Language.ru: [
       'при сжатии теперь сохраняется HDR, если это поддерживается.',
     ],
-    Language.es: [
-      'la compresión ahora conserva el HDR cuando es compatible.',
-    ],
-    Language.pt: [
-      'a compressão agora preserva o HDR quando há suporte.',
-    ],
+    Language.es: ['la compresión ahora conserva el HDR cuando es compatible.'],
+    Language.pt: ['a compressão agora preserva o HDR quando há suporte.'],
     Language.de: [
       'bei der komprimierung bleibt HDR jetzt erhalten, sofern unterstützt.',
     ],
@@ -353,9 +405,7 @@ const Changelog _changelog = {
     ],
     Language.ko: ['지원되는 경우 동영상 압축 시 HDR이 유지됩니다.'],
     Language.ja: ['対応している場合は、動画の圧縮時に HDR を保持できます。'],
-    Language.it: [
-      'la compressione ora mantiene l’HDR dove supportato.',
-    ],
+    Language.it: ['la compressione ora mantiene l’HDR dove supportato.'],
     Language.tr: [
       'desteklendiğinde video sıkıştırma sırasında HDR artık korunuyor.',
     ],

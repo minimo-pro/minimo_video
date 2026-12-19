@@ -524,6 +524,48 @@ abstract class S {
   /// **'keep minimo open during compression. if you leave, the current video restarts when you return'**
   String get iosBackgroundCompressionWarning;
 
+  /// No description provided for @targetSize.
+  ///
+  /// In en, this message translates to:
+  /// **'target size'**
+  String get targetSize;
+
+  /// No description provided for @perVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'limit per video'**
+  String get perVideo;
+
+  /// No description provided for @skipWithinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'we’ll skip {count} of {total} videos already within the limit.'**
+  String skipWithinLimit(int count, int total);
+
+  /// No description provided for @allWithinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'all videos are already within the limit. enter a smaller size to compress them.'**
+  String get allWithinLimit;
+
+  /// No description provided for @smallerTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'enter a smaller size'**
+  String get smallerTarget;
+
+  /// No description provided for @targetUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'couldn’t fit this video within the limit. try a larger size.'**
+  String get targetUnreachable;
+
+  /// No description provided for @positiveTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'enter a positive size'**
+  String get positiveTarget;
+
   /// No description provided for @quality.
   ///
   /// In en, this message translates to:

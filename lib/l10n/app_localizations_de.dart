@@ -244,6 +244,31 @@ class SDe extends S {
       'minimo während der komprimierung geöffnet lassen. beim verlassen startet das aktuelle video nach der rückkehr neu';
 
   @override
+  String get targetSize => 'zielgröße';
+
+  @override
+  String get perVideo => 'Limit pro Video';
+
+  @override
+  String skipWithinLimit(int count, int total) {
+    return 'wir überspringen $count von $total Videos, die das Limit bereits einhalten.';
+  }
+
+  @override
+  String get allWithinLimit =>
+      'alle Videos liegen bereits im Limit. wähle zum Komprimieren ein kleineres Limit.';
+
+  @override
+  String get smallerTarget => 'kleinere Größe wählen';
+
+  @override
+  String get targetUnreachable =>
+      'das Video ist zu groß für dieses Limit. wähle eine größere Zielgröße.';
+
+  @override
+  String get positiveTarget => 'Größe über null eingeben';
+
+  @override
   String get quality => 'qualität';
 
   @override
