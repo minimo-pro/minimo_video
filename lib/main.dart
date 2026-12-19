@@ -35,6 +35,8 @@ class MainApp extends StatelessWidget {
         ],
         supportedLocales: S.supportedLocales,
         builder: (context, child) {
+          // TODO: Remove the bridge once rate_my_app and stupid_simple_sheet use material_ui.
+          // ignore: deprecated_member_use
           return MaterialUiCompatibilityBridge(child: child!);
         },
         routerConfig: _appRouter.config(),
