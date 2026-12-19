@@ -45,6 +45,7 @@ void main() {
         expect(changes, hasLength(2));
         if (current == '1.4.0') {
           expect(changes.last, contains('@OpenDeernet'));
+          expect(changes.last, isNot(contains('iOS')));
         }
         expect(changes.every((change) => change.isNotEmpty), isTrue);
         translations.add(changes.join('\n'));
