@@ -101,7 +101,7 @@
   "saveBesideOriginal": "neben original speichern",
   "saveBesideOriginalDescription": "original behalten und datum sowie metadaten kopieren",
   "replaceOriginal": "original ersetzen",
-  "replaceOriginalDescription": "das komprimierte video wird gespeichert; danach bittet Fotos um bestätigung zum löschen des originals",
+  "replaceOriginalDescription": "behält das Aufnahmedatum und unterstützte Metadaten bei. Fotos fragt vor dem Löschen des Originals nach",
   "preventScreenSleep": "bildschirm aktiv halten",
   "preventScreenSleepDescription": "verhindert den ruhezustand des bildschirms, während videos geladen oder komprimiert werden",
   "clearCache": "cache leeren",

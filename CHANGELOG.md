@@ -4,11 +4,13 @@
 
 ### Added
 
-* Set a maximum size per video in simple mode. Enter a size in MB or choose 10, 25, 50, or 100 MB. Videos already within the limit are skipped.
+* Set a maximum size per video in simple mode. Enter a size in MB. Videos already within the limit are skipped.
 * Retry once if the compressed file exceeds the limit. If it still exceeds the limit, show a message suggesting a larger size.
+* Remember the last quality preset across sessions and shared imports. Explicit Shortcuts presets apply only to that session. On iOS, remember the choice between Save as new and Save beside original when metadata is available ([#86](https://github.com/minimo-pro/minimo_video/issues/86)).
 
 ### Changed
 
+* Clarify that Replace original preserves the capture date and supported Photos metadata. Each replacement still requires explicit selection and deletion confirmation.
 * Show thumbnails, video count, estimated size and savings together in a compact summary. Smaller preset cards leave room for the size field on the same screen.
 * Generate translations with Flutter’s built-in `flutter gen-l10n` instead of `intl_utils`. Strings are still read with `S.of(context)`, and all 13 languages stay in `lib/l10n`.
 * Drop the redundant Russian `=1` plural branch. The `one` form already covers that case, so the wording is unchanged.

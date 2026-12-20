@@ -187,7 +187,7 @@ class SRu extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'сжатое видео сохранится, затем Фото попросит подтвердить удаление оригинала';
+      'сохраняет дату съёмки и доступные метаданные. «Фото» запросит подтверждение удаления оригинала';
 
   @override
   String get preventScreenSleep => 'не выключать экран';

@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../constants/app_icons.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../services/app_settings_service.dart';
 import '../../../../services/utils.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../widgets/animated_asset_checkbox.dart';
@@ -268,7 +269,21 @@ class CompressionResultView extends StatelessWidget {
               item.source.canDeleteOriginal &&
               item.source.sourceIdentifier != null,
         );
-    var selectedMode = _GallerySaveMode.copy;
+    final settings = AppSettingsService.instance;
+    var selectedMode = metadataAvailable && settings.keepMetadata
+        ? _GallerySaveMode.besideOriginal
+        : _GallerySaveMode.copy;
+
+    Future<void> selectMode(
+      _GallerySaveMode mode,
+      StateSetter setSheetState,
+    ) async {
+      setSheetState(() => selectedMode = mode);
+      if (metadataAvailable && mode != _GallerySaveMode.replaceOriginal) {
+        await settings.setKeepMetadata(mode == _GallerySaveMode.besideOriginal);
+      }
+    }
+
     final mode = await showAppSheet<_GallerySaveMode>(
       context: context,
       heightFraction: 0.62,
@@ -288,9 +303,7 @@ class CompressionResultView extends StatelessWidget {
               opacity: enabled ? 1 : 0.38,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: enabled
-                    ? () => setSheetState(() => selectedMode = mode)
-                    : null,
+                onTap: enabled ? () => selectMode(mode, setSheetState) : null,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Row(

@@ -182,7 +182,7 @@ class SKo extends S {
 
   @override
   String get replaceOriginalDescription =>
-      '압축된 동영상을 저장한 다음 사진 앱에서 원본 삭제 확인을 요청합니다';
+      '원본의 촬영 날짜와 지원되는 메타데이터를 유지합니다. 원본을 삭제하기 전에 사진 앱에서 확인을 요청합니다';
 
   @override
   String get preventScreenSleep => '화면 켜기';

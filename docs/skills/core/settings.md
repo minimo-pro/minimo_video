@@ -7,7 +7,8 @@ Settings use `shared_preferences` through `AppSettingsService`.
 | `add_kompresso_prefix` | `bool` | `true` | Prefix output filenames with `minimo_` |
 | `show_overheat_warning` | `bool` | `true` | Show thermal warning during compression |
 | `save_videos_to_album` | `bool` | `false` | Save into gallery album `Minimo` |
-| `delete_originals_after_saving` | `bool` | `false` | Preselect deletable originals in the save sheet |
+| `compression_quality` | `String` | `medium` | Last simple preset selected in the app |
+| `keep_metadata` | `bool` | `false` | Preselect Save beside original when metadata is available on iOS |
 | `prevent_screen_sleep` | `bool` | `true` | Keep the screen awake during video import and compression |
 | `language_code` | `String?` | system | Override locale with a supported language code |
 | `dark_theme` | `bool?` | system | Override system theme after user selection |
@@ -40,13 +41,13 @@ by session cleanup; failed removals are retried by full cache cleanup.
 
 ## Compression Settings
 
-Compression choices are session state, not persistent preferences:
+Selecting a preset saves its name. New sessions restore the corresponding
+quality and resolution. Manual overrides and target size stay session-only.
 
-| Field | Default |
-|---|---|
-| `crf` | `28` (internal preset selector) |
-| `resolution` | `1280:720` |
-| `audioMode` | stereo |
+The iOS save sheet remembers taps on Save as new and Save beside original.
+Replace original always requires an explicit selection and leaves the saved
+preference unchanged. When metadata is unavailable the sheet opens on Save
+as new without clearing the preference.
 
 ---
 

@@ -158,7 +158,11 @@ class SceneDelegate: FlutterSceneDelegate, PHPickerViewControllerDelegate, UIDoc
             videos.append(["path": output.path, "name": name, "size": (try? output.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0, "canPreserveMetadata": false, "canDeleteOriginal": false])
           }
           SharedVideoInbox.remove(directory)
-          DispatchQueue.main.async { result(["preset": request.preset, "files": videos]) }
+          DispatchQueue.main.async {
+            var payload: [String: Any] = ["files": videos]
+            if request.source == "shortcut" { payload["preset"] = request.preset }
+            result(payload)
+          }
         } catch {
           self.removeImportedVideos(videos)
           SharedVideoInbox.remove(directory)

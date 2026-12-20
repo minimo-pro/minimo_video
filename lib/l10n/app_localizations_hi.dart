@@ -187,7 +187,7 @@ class SHi extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'कंप्रेस्ड वीडियो सेव होगा, फिर फ़ोटो मूल वीडियो हटाने की पुष्टि मांगेगा';
+      'मूल वीडियो की तारीख और समर्थित मेटाडेटा बनाए रखता है। मूल वीडियो हटाने से पहले फ़ोटो ऐप पुष्टि मांगेगा';
 
   @override
   String get preventScreenSleep => 'स्क्रीन चालू रखें';

@@ -187,7 +187,7 @@ class SEn extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'the compressed video will be saved, then Photos will ask to confirm deleting the original';
+      'keeps the original video\'s date and supported metadata. Photos asks before deleting the original';
 
   @override
   String get preventScreenSleep => 'keep screen awake';

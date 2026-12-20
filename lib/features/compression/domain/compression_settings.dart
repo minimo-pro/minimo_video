@@ -18,6 +18,19 @@ class CompressionSettings {
     this.codec = CompressionCodec.h264,
   });
 
+  factory CompressionSettings.fromQuality(SimpleCompressionQuality quality) =>
+      switch (quality) {
+        SimpleCompressionQuality.high => const CompressionSettings(
+          crf: 22,
+          resolution: null,
+        ),
+        SimpleCompressionQuality.medium => const CompressionSettings(),
+        SimpleCompressionQuality.low => const CompressionSettings(
+          crf: 34,
+          resolution: '854:480',
+        ),
+      };
+
   CompressionSettings copyWith({
     Object? targetBytes = _unset,
     double? crf,

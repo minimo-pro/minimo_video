@@ -188,7 +188,7 @@ class SFr extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'la vidéo compressée sera enregistrée, puis Photos demandera de confirmer la suppression de l\'original';
+      'conserve la date et les métadonnées prises en charge. Photos demandera confirmation avant de supprimer l’original';
 
   @override
   String get preventScreenSleep => 'garder l\'écran allumé';

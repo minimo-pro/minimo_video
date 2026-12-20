@@ -188,7 +188,7 @@ class SEs extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'el video comprimido se guardará y luego Fotos pedirá confirmar la eliminación del original';
+      'conserva la fecha y los metadatos compatibles del original. Fotos pedirá confirmación antes de eliminarlo';
 
   @override
   String get preventScreenSleep => 'mantener la pantalla encendida';

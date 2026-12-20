@@ -134,7 +134,7 @@ class MainActivity : FlutterActivity() {
                 } else {
                     val videos = importedExternalVideos.values.toList()
                     importedExternalVideos.clear()
-                    result.success(mapOf("preset" to "medium", "files" to videos))
+                    result.success(mapOf("files" to videos))
                 }
             }
         }.start()

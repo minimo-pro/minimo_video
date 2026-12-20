@@ -101,7 +101,7 @@
   "saveBesideOriginal": "orijinalin yanına kaydet",
   "saveBesideOriginalDescription": "orijinali koru, tarihini ve meta verilerini kopyala",
   "replaceOriginal": "orijinali değiştir",
-  "replaceOriginalDescription": "sıkıştırılmış video kaydedilir, ardından Fotoğraflar orijinalin silinmesini onaylamanızı ister",
+  "replaceOriginalDescription": "orijinal videonun tarihini ve desteklenen meta verilerini korur. Fotoğraflar, orijinali silmeden önce onay ister",
   "preventScreenSleep": "ekranı açık tut",
   "preventScreenSleepDescription": "videolar yüklenirken veya sıkıştırılırken ekranın uykuya geçmesini engeller",
   "clearCache": "önbelleği temizle",

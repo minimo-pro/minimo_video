@@ -19,13 +19,17 @@ import 'package:minimo_video/theme/app_theme.dart';
 import 'package:minimo_video/widgets/app_action_button.dart';
 import 'package:minimo_video/widgets/minimo_loader.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('minimo_video/videos');
   late ScreenAwakeService previousScreenAwake;
   late _RecordingScreenAwakeService screenAwake;
 
-  setUp(() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await AppSettingsService.instance.load();
     previousScreenAwake = ScreenAwakeService.instance;
     screenAwake = _RecordingScreenAwakeService();
     ScreenAwakeService.instance = screenAwake;

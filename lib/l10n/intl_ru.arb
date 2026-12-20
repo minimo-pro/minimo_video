@@ -99,7 +99,7 @@
   "saveBesideOriginal": "сохранить рядом с оригиналом",
   "saveBesideOriginalDescription": "оставить оригинал и перенести его дату и метаданные",
   "replaceOriginal": "заменить оригинал",
-  "replaceOriginalDescription": "сжатое видео сохранится, затем Фото попросит подтвердить удаление оригинала",
+  "replaceOriginalDescription": "сохраняет дату съёмки и доступные метаданные. «Фото» запросит подтверждение удаления оригинала",
   "preventScreenSleep": "не выключать экран",
   "preventScreenSleepDescription": "не даёт экрану уснуть, пока видео загружаются или сжимаются",
   "clearCache": "очистка кеша",

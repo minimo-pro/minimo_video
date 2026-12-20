@@ -71,7 +71,7 @@
   "saveBesideOriginal": "salvar ao lado do original",
   "saveBesideOriginalDescription": "manter o original e copiar a data e os metadados dele",
   "replaceOriginal": "substituir o original",
-  "replaceOriginalDescription": "o vídeo comprimido será salvo; depois, o Fotos pedirá para confirmar a exclusão do original",
+  "replaceOriginalDescription": "mantém a data e os metadados compatíveis do original. O Fotos pedirá confirmação antes de apagá-lo",
   "preventScreenSleep": "manter a tela ligada",
   "preventScreenSleepDescription": "impede que a tela desligue enquanto os vídeos são carregados ou comprimidos",
   "clearCache": "limpar cache",

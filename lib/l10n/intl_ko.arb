@@ -101,7 +101,7 @@
     "saveBesideOriginal": "원본 옆에 저장",
     "saveBesideOriginalDescription": "원본을 유지하고 날짜와 메타데이터를 복사합니다",
     "replaceOriginal": "원본 교체",
-    "replaceOriginalDescription": "압축된 동영상을 저장한 다음 사진 앱에서 원본 삭제 확인을 요청합니다",
+    "replaceOriginalDescription": "원본의 촬영 날짜와 지원되는 메타데이터를 유지합니다. 원본을 삭제하기 전에 사진 앱에서 확인을 요청합니다",
     "preventScreenSleep": "화면 켜기",
     "preventScreenSleepDescription": "동영상 불러오기 또는 압축 중 화면이 꺼지지 않게 합니다",
     "clearCache": "캐시 지우기",

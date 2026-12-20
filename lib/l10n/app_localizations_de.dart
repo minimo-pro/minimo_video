@@ -189,7 +189,7 @@ class SDe extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'das komprimierte video wird gespeichert; danach bittet Fotos um bestätigung zum löschen des originals';
+      'behält das Aufnahmedatum und unterstützte Metadaten bei. Fotos fragt vor dem Löschen des Originals nach';
 
   @override
   String get preventScreenSleep => 'bildschirm aktiv halten';

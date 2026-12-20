@@ -188,7 +188,7 @@ class SPt extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'o vídeo comprimido será salvo; depois, o Fotos pedirá para confirmar a exclusão do original';
+      'mantém a data e os metadados compatíveis do original. O Fotos pedirá confirmação antes de apagá-lo';
 
   @override
   String get preventScreenSleep => 'manter a tela ligada';

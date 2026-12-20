@@ -188,7 +188,7 @@ class SNl extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'de gecomprimeerde video wordt opgeslagen; daarna vraagt Foto\'s om verwijdering van het origineel te bevestigen';
+      'behoudt de opnamedatum en ondersteunde metadata. Foto’s vraagt om bevestiging voordat het origineel wordt verwijderd';
 
   @override
   String get preventScreenSleep => 'scherm ingeschakeld houden';

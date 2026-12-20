@@ -188,7 +188,7 @@ class SIt extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'il video compresso verrà salvato, poi Foto chiederà di confermare l\'eliminazione dell\'originale';
+      'mantiene la data e i metadati supportati. Foto chiederà conferma prima di eliminare l’originale';
 
   @override
   String get preventScreenSleep => 'mantieni lo schermo acceso';

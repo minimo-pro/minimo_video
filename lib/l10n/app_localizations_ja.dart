@@ -180,7 +180,8 @@ class SJa extends S {
   String get replaceOriginal => '元の動画を置き換え';
 
   @override
-  String get replaceOriginalDescription => '圧縮済み動画を保存した後、写真アプリが元の動画の削除確認を求めます';
+  String get replaceOriginalDescription =>
+      '元の動画の撮影日と対応するメタデータを保持します。元の動画を削除する前に「写真」で確認を求められます';
 
   @override
   String get preventScreenSleep => '画面をオンのままにする';

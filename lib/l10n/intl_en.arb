@@ -99,7 +99,7 @@
   "saveBesideOriginal": "save beside original",
   "saveBesideOriginalDescription": "keep the original and copy its gallery date and metadata",
   "replaceOriginal": "replace original",
-  "replaceOriginalDescription": "the compressed video will be saved, then Photos will ask to confirm deleting the original",
+  "replaceOriginalDescription": "keeps the original video's date and supported metadata. Photos asks before deleting the original",
   "preventScreenSleep": "keep screen awake",
   "preventScreenSleepDescription": "prevents the screen from sleeping while videos are loading or compressing",
   "clearCache": "clear cache",

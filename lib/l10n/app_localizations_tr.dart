@@ -189,7 +189,7 @@ class STr extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'sıkıştırılmış video kaydedilir, ardından Fotoğraflar orijinalin silinmesini onaylamanızı ister';
+      'orijinal videonun tarihini ve desteklenen meta verilerini korur. Fotoğraflar, orijinali silmeden önce onay ister';
 
   @override
   String get preventScreenSleep => 'ekranı açık tut';
