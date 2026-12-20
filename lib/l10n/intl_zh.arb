@@ -101,7 +101,7 @@
   "saveBesideOriginal": "保存在原视频旁",
   "saveBesideOriginalDescription": "保留原视频，并复制其日期和元数据",
   "replaceOriginal": "替换原视频",
-  "replaceOriginalDescription": "保留原视频的拍摄日期和支持的元数据。删除原视频前，“照片”会要求确认",
+  "replaceOriginalDescription": "尽可能保留原视频的拍摄日期和元数据。删除原视频前，“照片”会要求确认",
   "preventScreenSleep": "保持屏幕亮起",
   "preventScreenSleepDescription": "在加载或压缩视频时防止屏幕休眠",
   "clearCache": "清除缓存",

@@ -176,7 +176,7 @@ class SZh extends S {
   String get replaceOriginal => '替换原视频';
 
   @override
-  String get replaceOriginalDescription => '保留原视频的拍摄日期和支持的元数据。删除原视频前，“照片”会要求确认';
+  String get replaceOriginalDescription => '尽可能保留原视频的拍摄日期和元数据。删除原视频前，“照片”会要求确认';
 
   @override
   String get preventScreenSleep => '保持屏幕亮起';

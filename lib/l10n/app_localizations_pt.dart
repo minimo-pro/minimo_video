@@ -188,7 +188,7 @@ class SPt extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'mantém a data e os metadados compatíveis do original. O Fotos pedirá confirmação antes de apagá-lo';
+      'copia a data da gravação e os metadados quando possível. O Fotos pedirá confirmação antes de apagar o original';
 
   @override
   String get preventScreenSleep => 'manter a tela ligada';

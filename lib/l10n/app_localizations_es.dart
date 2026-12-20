@@ -188,7 +188,7 @@ class SEs extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'conserva la fecha y los metadatos compatibles del original. Fotos pedirá confirmación antes de eliminarlo';
+      'copia la fecha de grabación y los metadatos cuando es posible. Fotos pedirá confirmación antes de eliminar el original';
 
   @override
   String get preventScreenSleep => 'mantener la pantalla encendida';

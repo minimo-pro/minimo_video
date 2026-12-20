@@ -182,7 +182,7 @@ class SKo extends S {
 
   @override
   String get replaceOriginalDescription =>
-      '원본의 촬영 날짜와 지원되는 메타데이터를 유지합니다. 원본을 삭제하기 전에 사진 앱에서 확인을 요청합니다';
+      '가능한 경우 촬영 날짜와 메타데이터를 복사합니다. 원본을 삭제하기 전에 사진 앱에서 확인을 요청합니다';
 
   @override
   String get preventScreenSleep => '화면 켜기';

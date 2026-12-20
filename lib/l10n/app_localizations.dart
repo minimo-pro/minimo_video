@@ -425,7 +425,7 @@ abstract class S {
   /// No description provided for @replaceOriginalDescription.
   ///
   /// In en, this message translates to:
-  /// **'keeps the original video\'s date and supported metadata. Photos asks before deleting the original'**
+  /// **'copies the recording date and metadata when possible. Photos asks before deleting the original'**
   String get replaceOriginalDescription;
 
   /// No description provided for @preventScreenSleep.

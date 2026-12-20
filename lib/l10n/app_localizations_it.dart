@@ -188,7 +188,7 @@ class SIt extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'mantiene la data e i metadati supportati. Foto chiederà conferma prima di eliminare l’originale';
+      'copia la data di registrazione e i metadati quando possibile. Foto chiederà conferma prima di eliminare l’originale';
 
   @override
   String get preventScreenSleep => 'mantieni lo schermo acceso';

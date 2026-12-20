@@ -188,7 +188,7 @@ class SFr extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'conserve la date et les métadonnées prises en charge. Photos demandera confirmation avant de supprimer l’original';
+      'copie si possible la date de prise de vue et les métadonnées. Photos demandera confirmation avant de supprimer l’original';
 
   @override
   String get preventScreenSleep => 'garder l\'écran allumé';

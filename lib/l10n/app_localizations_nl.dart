@@ -188,7 +188,7 @@ class SNl extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'behoudt de opnamedatum en ondersteunde metadata. Foto’s vraagt om bevestiging voordat het origineel wordt verwijderd';
+      'kopieert waar mogelijk de opnamedatum en metadata. Foto’s vraagt om bevestiging voordat het origineel wordt verwijderd';
 
   @override
   String get preventScreenSleep => 'scherm ingeschakeld houden';

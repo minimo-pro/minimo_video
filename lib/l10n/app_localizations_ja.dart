@@ -181,7 +181,7 @@ class SJa extends S {
 
   @override
   String get replaceOriginalDescription =>
-      '元の動画の撮影日と対応するメタデータを保持します。元の動画を削除する前に「写真」で確認を求められます';
+      '可能な範囲で撮影日とメタデータを引き継ぎます。元の動画を削除する前に「写真」で確認を求められます';
 
   @override
   String get preventScreenSleep => '画面をオンのままにする';

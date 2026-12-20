@@ -189,7 +189,7 @@ class SDe extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'behält das Aufnahmedatum und unterstützte Metadaten bei. Fotos fragt vor dem Löschen des Originals nach';
+      'übernimmt nach Möglichkeit das Aufnahmedatum und die Metadaten. Fotos fragt vor dem Löschen des Originals nach';
 
   @override
   String get preventScreenSleep => 'bildschirm aktiv halten';

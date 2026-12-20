@@ -71,7 +71,7 @@
   "saveBesideOriginal": "guardar junto al original",
   "saveBesideOriginalDescription": "conservar el original y copiar su fecha y metadatos",
   "replaceOriginal": "reemplazar el original",
-  "replaceOriginalDescription": "conserva la fecha y los metadatos compatibles del original. Fotos pedirá confirmación antes de eliminarlo",
+  "replaceOriginalDescription": "copia la fecha de grabación y los metadatos cuando es posible. Fotos pedirá confirmación antes de eliminar el original",
   "preventScreenSleep": "mantener la pantalla encendida",
   "preventScreenSleepDescription": "evita que la pantalla se apague mientras se cargan o comprimen videos",
   "clearCache": "borrar caché",

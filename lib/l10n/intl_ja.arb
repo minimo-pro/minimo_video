@@ -101,7 +101,7 @@
     "saveBesideOriginal": "元の動画の横に保存",
     "saveBesideOriginalDescription": "元の動画を残し、日付とメタデータをコピーします",
     "replaceOriginal": "元の動画を置き換え",
-    "replaceOriginalDescription": "元の動画の撮影日と対応するメタデータを保持します。元の動画を削除する前に「写真」で確認を求められます",
+    "replaceOriginalDescription": "可能な範囲で撮影日とメタデータを引き継ぎます。元の動画を削除する前に「写真」で確認を求められます",
     "preventScreenSleep": "画面をオンのままにする",
     "preventScreenSleepDescription": "動画の読み込みまたは圧縮中に画面がスリープしないようにします",
     "clearCache": "キャッシュを消去",

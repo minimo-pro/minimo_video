@@ -101,7 +101,7 @@
   "saveBesideOriginal": "enregistrer avec l'original",
   "saveBesideOriginalDescription": "conserver l'original et copier sa date et ses métadonnées",
   "replaceOriginal": "remplacer l'original",
-  "replaceOriginalDescription": "conserve la date et les métadonnées prises en charge. Photos demandera confirmation avant de supprimer l’original",
+  "replaceOriginalDescription": "copie si possible la date de prise de vue et les métadonnées. Photos demandera confirmation avant de supprimer l’original",
   "preventScreenSleep": "garder l'écran allumé",
   "preventScreenSleepDescription": "empêche l'écran de s'éteindre pendant le chargement ou la compression",
   "clearCache": "vider le cache",
