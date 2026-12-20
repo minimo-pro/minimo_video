@@ -87,7 +87,7 @@
   "showOverheatWarning": "mostra avviso di surriscaldamento",
   "showOverheatWarningDescription": "mostra un piccolo avviso durante la compressione quando il dispositivo potrebbe rallentare",
   "saveVideosToAlbum": "salva i video in un album",
-  "saveVideosToAlbumDescription": "salva i video compressi nell'album {album} invece che tra gli elementi recenti",
+  "saveVideosToAlbumDescription": "aggiunge automaticamente i video compressi all’album {album}",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {

@@ -163,7 +163,7 @@ class SFr extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'enregistre les vidéos compressées dans l\'album $album plutôt que dans les ajouts récents';
+    return 'ajoute automatiquement les vidéos compressées à l’album $album';
   }
 
   @override

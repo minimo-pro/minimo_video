@@ -87,7 +87,7 @@
   "showOverheatWarning": "aşırı ısınma uyarısını göster",
   "showOverheatWarningDescription": "cihaz yavaşlayabileceğinde sıkıştırma sırasında küçük bir bildirim gösterir",
   "saveVideosToAlbum": "videoları albüme kaydet",
-  "saveVideosToAlbumDescription": "sıkıştırılmış videoları son kaydedilenler yerine {album} albümüne kaydeder",
+  "saveVideosToAlbumDescription": "sıkıştırılmış videoları otomatik olarak {album} albümüne ekler",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {

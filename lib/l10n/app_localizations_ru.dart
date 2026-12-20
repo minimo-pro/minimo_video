@@ -162,7 +162,7 @@ class SRu extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'сохраняет сжатые видео в альбом $album вместо недавних сохранений';
+    return 'автоматически добавляет сжатые видео в альбом $album';
   }
 
   @override

@@ -158,7 +158,7 @@ class SJa extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return '圧縮した動画を最近の項目ではなく$albumアルバムに保存します';
+    return '圧縮した動画を自動的に$albumアルバムに追加します';
   }
 
   @override

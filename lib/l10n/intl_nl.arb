@@ -63,7 +63,7 @@
   "showOverheatWarning": "waarschuwing voor oververhitting tonen",
   "showOverheatWarningDescription": "toont tijdens compressie een kleine melding wanneer het apparaat mogelijk trager wordt",
   "saveVideosToAlbum": "video's opslaan in album",
-  "saveVideosToAlbumDescription": "slaat gecomprimeerde video's op in het album {album} in plaats van bij recent opgeslagen items",
+  "saveVideosToAlbumDescription": "voegt gecomprimeerde video's automatisch toe aan het album {album}",
   "@saveVideosToAlbumDescription": {"placeholders": {"album": {"type": "String"}}},
   "saveOptionsTitle": "manier van opslaan",
   "saveAsNew": "opslaan als nieuw",

@@ -162,7 +162,7 @@ class SHi extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'कंप्रेस्ड वीडियो को $album एल्बम में सेव करता है';
+    return 'कंप्रेस किए गए वीडियो अपने आप $album एल्बम में जोड़ता है';
   }
 
   @override

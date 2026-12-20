@@ -85,7 +85,7 @@
   "showOverheatWarning": "show overheat warning",
   "showOverheatWarningDescription": "shows a small banner during compression when the device may slow down",
   "saveVideosToAlbum": "save videos to album",
-  "saveVideosToAlbumDescription": "saves compressed videos to the {album} album instead of recently saved",
+  "saveVideosToAlbumDescription": "automatically adds compressed videos to the {album} album",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {

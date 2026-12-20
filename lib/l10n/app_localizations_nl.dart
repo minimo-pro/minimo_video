@@ -163,7 +163,7 @@ class SNl extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'slaat gecomprimeerde video\'s op in het album $album in plaats van bij recent opgeslagen items';
+    return 'voegt gecomprimeerde video\'s automatisch toe aan het album $album';
   }
 
   @override

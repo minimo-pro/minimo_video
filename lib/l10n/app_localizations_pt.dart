@@ -163,7 +163,7 @@ class SPt extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'salva os vídeos comprimidos no álbum $album em vez dos itens recentes';
+    return 'adiciona automaticamente os vídeos comprimidos ao álbum $album';
   }
 
   @override

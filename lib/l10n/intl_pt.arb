@@ -63,7 +63,7 @@
   "showOverheatWarning": "mostrar aviso de superaquecimento",
   "showOverheatWarningDescription": "mostra um pequeno aviso durante a compressão quando o dispositivo pode ficar mais lento",
   "saveVideosToAlbum": "salvar vídeos em um álbum",
-  "saveVideosToAlbumDescription": "salva os vídeos comprimidos no álbum {album} em vez dos itens recentes",
+  "saveVideosToAlbumDescription": "adiciona automaticamente os vídeos comprimidos ao álbum {album}",
   "@saveVideosToAlbumDescription": {"placeholders": {"album": {"type": "String"}}},
   "saveOptionsTitle": "como salvar",
   "saveAsNew": "salvar como novo",

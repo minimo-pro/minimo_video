@@ -164,7 +164,7 @@ class STr extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'sıkıştırılmış videoları son kaydedilenler yerine $album albümüne kaydeder';
+    return 'sıkıştırılmış videoları otomatik olarak $album albümüne ekler';
   }
 
   @override

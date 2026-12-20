@@ -85,7 +85,7 @@
   "showOverheatWarning": "показывать предупреждение о перегреве",
   "showOverheatWarningDescription": "показывает небольшой баннер во время сжатия, когда устройство может замедлиться",
   "saveVideosToAlbum": "сохранять видео в альбом",
-  "saveVideosToAlbumDescription": "сохраняет сжатые видео в альбом {album} вместо недавних сохранений",
+  "saveVideosToAlbumDescription": "автоматически добавляет сжатые видео в альбом {album}",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {

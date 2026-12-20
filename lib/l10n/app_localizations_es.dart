@@ -163,7 +163,7 @@ class SEs extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'guarda los videos comprimidos en el álbum $album en vez de elementos recientes';
+    return 'añade automáticamente los videos comprimidos al álbum $album';
   }
 
   @override

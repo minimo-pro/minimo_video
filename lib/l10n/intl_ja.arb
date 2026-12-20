@@ -87,7 +87,7 @@
     "showOverheatWarning": "過熱警告を表示",
     "showOverheatWarningDescription": "デバイスが遅くなる可能性があるときに小さなバナーを表示します",
     "saveVideosToAlbum": "動画をアルバムに保存",
-    "saveVideosToAlbumDescription": "圧縮した動画を最近の項目ではなく{album}アルバムに保存します",
+    "saveVideosToAlbumDescription": "圧縮した動画を自動的に{album}アルバムに追加します",
     "@saveVideosToAlbumDescription": {
         "placeholders": {
             "album": {

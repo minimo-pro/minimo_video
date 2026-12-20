@@ -87,7 +87,7 @@
     "showOverheatWarning": "과열 경고 표시",
     "showOverheatWarningDescription": "기기가 느려질 수 있을 때 압축 중 작은 배너를 표시합니다",
     "saveVideosToAlbum": "동영상을 앨범에 저장",
-    "saveVideosToAlbumDescription": "압축한 동영상을 최근 저장 항목 대신 {album} 앨범에 저장합니다",
+    "saveVideosToAlbumDescription": "압축한 동영상을 {album} 앨범에 자동으로 추가합니다",
     "@saveVideosToAlbumDescription": {
         "placeholders": {
             "album": {

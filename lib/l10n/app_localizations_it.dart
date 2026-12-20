@@ -163,7 +163,7 @@ class SIt extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'salva i video compressi nell\'album $album invece che tra gli elementi recenti';
+    return 'aggiunge automaticamente i video compressi all’album $album';
   }
 
   @override

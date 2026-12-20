@@ -87,7 +87,7 @@
   "showOverheatWarning": "afficher l'avertissement de surchauffe",
   "showOverheatWarningDescription": "affiche une petite alerte pendant la compression si l'appareil risque de ralentir",
   "saveVideosToAlbum": "enregistrer dans un album",
-  "saveVideosToAlbumDescription": "enregistre les vidéos compressées dans l'album {album} plutôt que dans les ajouts récents",
+  "saveVideosToAlbumDescription": "ajoute automatiquement les vidéos compressées à l’album {album}",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {

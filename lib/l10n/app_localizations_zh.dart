@@ -154,7 +154,7 @@ class SZh extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return '将压缩后的视频保存到 $album 相册，而非最近保存';
+    return '自动将压缩后的视频添加到 $album 相册';
   }
 
   @override

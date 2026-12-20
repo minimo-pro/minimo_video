@@ -159,7 +159,7 @@ class SKo extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return '압축한 동영상을 최근 저장 항목 대신 $album 앨범에 저장합니다';
+    return '압축한 동영상을 $album 앨범에 자동으로 추가합니다';
   }
 
   @override

@@ -162,7 +162,7 @@ class SEn extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'saves compressed videos to the $album album instead of recently saved';
+    return 'automatically adds compressed videos to the $album album';
   }
 
   @override

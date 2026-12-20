@@ -87,7 +87,7 @@
   "showOverheatWarning": "显示过热警告",
   "showOverheatWarningDescription": "设备可能因发热变慢时，在压缩期间显示小提示",
   "saveVideosToAlbum": "将视频保存到相册",
-  "saveVideosToAlbumDescription": "将压缩后的视频保存到 {album} 相册，而非最近保存",
+  "saveVideosToAlbumDescription": "自动将压缩后的视频添加到 {album} 相册",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {
