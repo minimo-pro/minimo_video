@@ -164,7 +164,7 @@ class STr extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'sıkıştırılmış videoları son kaydedilenler yerine $album albümüne kaydeder';
+    return 'sıkıştırılmış videoları otomatik olarak $album albümüne ekler';
   }
 
   @override
@@ -189,7 +189,7 @@ class STr extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'sıkıştırılmış video kaydedilir, ardından Fotoğraflar orijinalin silinmesini onaylamanızı ister';
+      'çekim tarihini ve meta verileri mümkün olduğunda kopyalar. Fotoğraflar, orijinali silmeden önce onay ister';
 
   @override
   String get preventScreenSleep => 'ekranı açık tut';

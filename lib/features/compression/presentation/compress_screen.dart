@@ -36,13 +36,13 @@ import 'widgets/video_pick_source_sheet.dart';
 class CompressScreen extends StatelessWidget {
   final List<PickedVideo> initialVideos;
   final VideoPickSource? initialPickSource;
-  final CompressionSettings initialSettings;
+  final CompressionSettings? initialSettings;
 
   const CompressScreen({
     super.key,
     this.initialVideos = const [],
     this.initialPickSource,
-    this.initialSettings = const CompressionSettings(),
+    this.initialSettings,
   });
 
   @override

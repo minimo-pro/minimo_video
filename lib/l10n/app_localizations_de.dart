@@ -164,7 +164,7 @@ class SDe extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'speichert komprimierte videos im album $album statt unter den zuletzt gespeicherten';
+    return 'fügt komprimierte Videos automatisch zum Album $album hinzu';
   }
 
   @override
@@ -189,7 +189,7 @@ class SDe extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'das komprimierte video wird gespeichert; danach bittet Fotos um bestätigung zum löschen des originals';
+      'übernimmt nach Möglichkeit das Aufnahmedatum und die Metadaten. Fotos fragt vor dem Löschen des Originals nach';
 
   @override
   String get preventScreenSleep => 'bildschirm aktiv halten';

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../features/compression/data/video_file_adapter.dart';
 import '../features/compression/domain/compression_settings.dart';
 import '../features/compression/domain/picked_video.dart';
+import 'app_settings_service.dart';
 
 class ExternalVideoImport {
   final List<PickedVideo> videos;
@@ -35,14 +36,12 @@ class ExternalVideoImportService {
     }
     final files = payload?['files'] as List<dynamic>? ?? const [];
     if (files.isEmpty) return null;
-    final settings = switch (payload?['preset']) {
-      'high' => const CompressionSettings(crf: 22, resolution: null),
-      'low' => const CompressionSettings(crf: 34, resolution: '854:480'),
-      _ => const CompressionSettings(),
-    };
+    final quality =
+        SimpleCompressionQuality.values.asNameMap()[payload?['preset']] ??
+        AppSettingsService.instance.compressionQuality;
     return ExternalVideoImport(
       videos: VideoFileAdapter.mapPlatformFiles(files),
-      settings: settings,
+      settings: CompressionSettings.fromQuality(quality),
     );
   }
 }

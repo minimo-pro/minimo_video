@@ -159,7 +159,7 @@ class SKo extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return '압축한 동영상을 최근 저장 항목 대신 $album 앨범에 저장합니다';
+    return '압축한 동영상을 $album 앨범에 자동으로 추가합니다';
   }
 
   @override
@@ -182,7 +182,7 @@ class SKo extends S {
 
   @override
   String get replaceOriginalDescription =>
-      '압축된 동영상을 저장한 다음 사진 앱에서 원본 삭제 확인을 요청합니다';
+      '가능한 경우 촬영 날짜와 메타데이터를 복사합니다. 원본을 삭제하기 전에 사진 앱에서 확인을 요청합니다';
 
   @override
   String get preventScreenSleep => '화면 켜기';

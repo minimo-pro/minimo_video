@@ -87,7 +87,7 @@
     "showOverheatWarning": "과열 경고 표시",
     "showOverheatWarningDescription": "기기가 느려질 수 있을 때 압축 중 작은 배너를 표시합니다",
     "saveVideosToAlbum": "동영상을 앨범에 저장",
-    "saveVideosToAlbumDescription": "압축한 동영상을 최근 저장 항목 대신 {album} 앨범에 저장합니다",
+    "saveVideosToAlbumDescription": "압축한 동영상을 {album} 앨범에 자동으로 추가합니다",
     "@saveVideosToAlbumDescription": {
         "placeholders": {
             "album": {
@@ -101,7 +101,7 @@
     "saveBesideOriginal": "원본 옆에 저장",
     "saveBesideOriginalDescription": "원본을 유지하고 날짜와 메타데이터를 복사합니다",
     "replaceOriginal": "원본 교체",
-    "replaceOriginalDescription": "압축된 동영상을 저장한 다음 사진 앱에서 원본 삭제 확인을 요청합니다",
+    "replaceOriginalDescription": "가능한 경우 촬영 날짜와 메타데이터를 복사합니다. 원본을 삭제하기 전에 사진 앱에서 확인을 요청합니다",
     "preventScreenSleep": "화면 켜기",
     "preventScreenSleepDescription": "동영상 불러오기 또는 압축 중 화면이 꺼지지 않게 합니다",
     "clearCache": "캐시 지우기",

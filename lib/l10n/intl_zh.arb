@@ -87,7 +87,7 @@
   "showOverheatWarning": "显示过热警告",
   "showOverheatWarningDescription": "设备可能因发热变慢时，在压缩期间显示小提示",
   "saveVideosToAlbum": "将视频保存到相册",
-  "saveVideosToAlbumDescription": "将压缩后的视频保存到 {album} 相册，而非最近保存",
+  "saveVideosToAlbumDescription": "自动将压缩后的视频添加到 {album} 相册",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -101,7 +101,7 @@
   "saveBesideOriginal": "保存在原视频旁",
   "saveBesideOriginalDescription": "保留原视频，并复制其日期和元数据",
   "replaceOriginal": "替换原视频",
-  "replaceOriginalDescription": "压缩后的视频将先保存，然后图库会要求确认删除原视频",
+  "replaceOriginalDescription": "尽可能保留原视频的拍摄日期和元数据。删除原视频前，“照片”会要求确认",
   "preventScreenSleep": "保持屏幕亮起",
   "preventScreenSleepDescription": "在加载或压缩视频时防止屏幕休眠",
   "clearCache": "清除缓存",

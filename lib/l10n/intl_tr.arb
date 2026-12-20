@@ -87,7 +87,7 @@
   "showOverheatWarning": "aşırı ısınma uyarısını göster",
   "showOverheatWarningDescription": "cihaz yavaşlayabileceğinde sıkıştırma sırasında küçük bir bildirim gösterir",
   "saveVideosToAlbum": "videoları albüme kaydet",
-  "saveVideosToAlbumDescription": "sıkıştırılmış videoları son kaydedilenler yerine {album} albümüne kaydeder",
+  "saveVideosToAlbumDescription": "sıkıştırılmış videoları otomatik olarak {album} albümüne ekler",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -101,7 +101,7 @@
   "saveBesideOriginal": "orijinalin yanına kaydet",
   "saveBesideOriginalDescription": "orijinali koru, tarihini ve meta verilerini kopyala",
   "replaceOriginal": "orijinali değiştir",
-  "replaceOriginalDescription": "sıkıştırılmış video kaydedilir, ardından Fotoğraflar orijinalin silinmesini onaylamanızı ister",
+  "replaceOriginalDescription": "çekim tarihini ve meta verileri mümkün olduğunda kopyalar. Fotoğraflar, orijinali silmeden önce onay ister",
   "preventScreenSleep": "ekranı açık tut",
   "preventScreenSleepDescription": "videolar yüklenirken veya sıkıştırılırken ekranın uykuya geçmesini engeller",
   "clearCache": "önbelleği temizle",

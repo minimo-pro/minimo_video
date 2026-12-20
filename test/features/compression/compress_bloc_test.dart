@@ -532,7 +532,15 @@ void main() {
 
     expect(bloc.state.settings.simpleQuality, SimpleCompressionQuality.high);
   });
-  test('quality presets select expected bitrate tier and resolution', () async {
+  test('quality presets survive reload with the matching resolution', () async {
+    SharedPreferences.setMockInitialValues({});
+    final settings = AppSettingsService.instance;
+    await settings.load();
+    addTearDown(() async {
+      SharedPreferences.setMockInitialValues({});
+      await settings.load();
+    });
+    expect(settings.compressionQuality, SimpleCompressionQuality.medium);
     final bloc = CompressBloc(videoCompressorAdapter: _EstimatingCompressor());
 
     for (final (quality, crf, resolution) in [
@@ -546,6 +554,11 @@ void main() {
             state.settings.crf == crf &&
             state.settings.resolution == resolution,
       );
+      await settings.load();
+      final restored = CompressBloc();
+      expect(restored.state.settings.crf, crf);
+      expect(restored.state.settings.resolution, resolution);
+      await restored.close();
     }
 
     await bloc.close();

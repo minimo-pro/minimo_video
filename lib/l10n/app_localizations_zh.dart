@@ -154,7 +154,7 @@ class SZh extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return '将压缩后的视频保存到 $album 相册，而非最近保存';
+    return '自动将压缩后的视频添加到 $album 相册';
   }
 
   @override
@@ -176,7 +176,7 @@ class SZh extends S {
   String get replaceOriginal => '替换原视频';
 
   @override
-  String get replaceOriginalDescription => '压缩后的视频将先保存，然后图库会要求确认删除原视频';
+  String get replaceOriginalDescription => '尽可能保留原视频的拍摄日期和元数据。删除原视频前，“照片”会要求确认';
 
   @override
   String get preventScreenSleep => '保持屏幕亮起';

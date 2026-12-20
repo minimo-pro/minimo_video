@@ -42,7 +42,7 @@ void main() {
           current: current,
           language: language,
         );
-        expect(changes, hasLength(2));
+        expect(changes, hasLength(current == '1.4.0' ? 3 : 2));
         if (current == '1.4.0') {
           expect(changes.last, contains('@OpenDeernet'));
           expect(changes.last, isNot(contains('iOS')));

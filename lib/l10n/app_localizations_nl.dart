@@ -163,7 +163,7 @@ class SNl extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'slaat gecomprimeerde video\'s op in het album $album in plaats van bij recent opgeslagen items';
+    return 'voegt gecomprimeerde video\'s automatisch toe aan het album $album';
   }
 
   @override
@@ -188,7 +188,7 @@ class SNl extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'de gecomprimeerde video wordt opgeslagen; daarna vraagt Foto\'s om verwijdering van het origineel te bevestigen';
+      'kopieert waar mogelijk de opnamedatum en metadata. Foto’s vraagt om bevestiging voordat het origineel wordt verwijderd';
 
   @override
   String get preventScreenSleep => 'scherm ingeschakeld houden';

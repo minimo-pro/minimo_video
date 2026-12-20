@@ -15,6 +15,9 @@ import 'package:minimo_video/widgets/animated_asset_checkbox.dart';
 import 'package:minimo_video/widgets/app_action_button.dart';
 import 'package:minimo_video/widgets/minimo_loader.dart';
 
+import 'package:minimo_video/services/app_settings_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 void main() {
   for (final batch in [false, true]) {
     testWidgets('localized compression failures, batch: $batch', (
@@ -315,6 +318,56 @@ void main() {
       );
     },
   );
+
+  testWidgets('only non-destructive save choices survive reopening', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final settings = AppSettingsService.instance;
+    await settings.load();
+    const source = PickedVideo(
+      path: '/video.mp4',
+      name: 'video.mp4',
+      size: 100,
+      sourceIdentifier: 'photos-id',
+      canPreserveMetadata: true,
+      canDeleteOriginal: true,
+    );
+    final bloc = CompressBloc(videoCompressorAdapter: _NoopCompressor());
+    addTearDown(bloc.close);
+    const file = PickedVideo(path: '/file.mp4', name: 'file.mp4', size: 100);
+    Finder mode(String name) => find.byKey(ValueKey('gallery-save-mode-$name'));
+    for (final (video, expected, choice) in [
+      (source, 'copy', 'besideOriginal'),
+      (file, 'copy', 'copy'),
+      (source, 'besideOriginal', 'replaceOriginal'),
+      (source, 'besideOriginal', 'copy'),
+      (source, 'copy', 'replaceOriginal'),
+      (source, 'copy', 'copy'),
+    ]) {
+      await settings.load();
+      await tester.pumpWidget(_resultApp(video, bloc));
+      await tester.tap(find.text('save'));
+      await tester.pumpAndSettle();
+      bool selected(String name) => tester
+          .widget<AnimatedAssetCheckbox>(
+            find.descendant(
+              of: mode(name),
+              matching: find.byType(AnimatedAssetCheckbox),
+            ),
+          )
+          .value;
+      expect(selected(expected), isTrue);
+      expect(selected('replaceOriginal'), isFalse);
+      await tester.ensureVisible(mode(choice));
+      await tester.pumpAndSettle();
+      await tester.tap(mode(choice));
+      await tester.pumpAndSettle();
+      expect(selected(choice), isTrue);
+      Navigator.of(tester.element(mode(choice))).pop();
+      await tester.pumpAndSettle();
+    }
+  });
 
   testWidgets('full Photos access keeps both metadata save modes enabled', (
     tester,

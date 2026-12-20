@@ -163,7 +163,7 @@ class SPt extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'salva os vídeos comprimidos no álbum $album em vez dos itens recentes';
+    return 'adiciona automaticamente os vídeos comprimidos ao álbum $album';
   }
 
   @override
@@ -188,7 +188,7 @@ class SPt extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'o vídeo comprimido será salvo; depois, o Fotos pedirá para confirmar a exclusão do original';
+      'copia a data da gravação e os metadados quando possível. O Fotos pedirá confirmação antes de apagar o original';
 
   @override
   String get preventScreenSleep => 'manter a tela ligada';

@@ -85,7 +85,7 @@
   "showOverheatWarning": "показывать предупреждение о перегреве",
   "showOverheatWarningDescription": "показывает небольшой баннер во время сжатия, когда устройство может замедлиться",
   "saveVideosToAlbum": "сохранять видео в альбом",
-  "saveVideosToAlbumDescription": "сохраняет сжатые видео в альбом {album} вместо недавних сохранений",
+  "saveVideosToAlbumDescription": "автоматически добавляет сжатые видео в альбом {album}",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -99,7 +99,7 @@
   "saveBesideOriginal": "сохранить рядом с оригиналом",
   "saveBesideOriginalDescription": "оставить оригинал и перенести его дату и метаданные",
   "replaceOriginal": "заменить оригинал",
-  "replaceOriginalDescription": "сжатое видео сохранится, затем Фото попросит подтвердить удаление оригинала",
+  "replaceOriginalDescription": "по возможности переносит дату съёмки и метаданные. «Фото» запросит подтверждение удаления оригинала",
   "preventScreenSleep": "не выключать экран",
   "preventScreenSleepDescription": "не даёт экрану уснуть, пока видео загружаются или сжимаются",
   "clearCache": "очистка кеша",

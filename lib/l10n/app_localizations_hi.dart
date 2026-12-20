@@ -162,7 +162,7 @@ class SHi extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'कंप्रेस्ड वीडियो को $album एल्बम में सेव करता है';
+    return 'कंप्रेस किए गए वीडियो अपने आप $album एल्बम में जोड़ता है';
   }
 
   @override
@@ -187,7 +187,7 @@ class SHi extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'कंप्रेस्ड वीडियो सेव होगा, फिर फ़ोटो मूल वीडियो हटाने की पुष्टि मांगेगा';
+      'जहाँ संभव हो, रिकॉर्डिंग की तारीख और मेटाडेटा कॉपी करता है। मूल वीडियो हटाने से पहले फ़ोटो ऐप पुष्टि मांगेगा';
 
   @override
   String get preventScreenSleep => 'स्क्रीन चालू रखें';

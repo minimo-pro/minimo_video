@@ -383,7 +383,7 @@ abstract class S {
   /// No description provided for @saveVideosToAlbumDescription.
   ///
   /// In en, this message translates to:
-  /// **'saves compressed videos to the {album} album instead of recently saved'**
+  /// **'automatically adds compressed videos to the {album} album'**
   String saveVideosToAlbumDescription(String album);
 
   /// No description provided for @saveOptionsTitle.
@@ -425,7 +425,7 @@ abstract class S {
   /// No description provided for @replaceOriginalDescription.
   ///
   /// In en, this message translates to:
-  /// **'the compressed video will be saved, then Photos will ask to confirm deleting the original'**
+  /// **'copies the recording date and metadata when possible. Photos asks before deleting the original'**
   String get replaceOriginalDescription;
 
   /// No description provided for @preventScreenSleep.

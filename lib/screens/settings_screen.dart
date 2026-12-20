@@ -97,7 +97,6 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-
 class _CacheRow extends StatefulWidget {
   const _CacheRow();
 

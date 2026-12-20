@@ -85,7 +85,7 @@
   "showOverheatWarning": "show overheat warning",
   "showOverheatWarningDescription": "shows a small banner during compression when the device may slow down",
   "saveVideosToAlbum": "save videos to album",
-  "saveVideosToAlbumDescription": "saves compressed videos to the {album} album instead of recently saved",
+  "saveVideosToAlbumDescription": "automatically adds compressed videos to the {album} album",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -99,7 +99,7 @@
   "saveBesideOriginal": "save beside original",
   "saveBesideOriginalDescription": "keep the original and copy its gallery date and metadata",
   "replaceOriginal": "replace original",
-  "replaceOriginalDescription": "the compressed video will be saved, then Photos will ask to confirm deleting the original",
+  "replaceOriginalDescription": "copies the recording date and metadata when possible. Photos asks before deleting the original",
   "preventScreenSleep": "keep screen awake",
   "preventScreenSleepDescription": "prevents the screen from sleeping while videos are loading or compressing",
   "clearCache": "clear cache",

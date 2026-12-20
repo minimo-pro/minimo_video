@@ -45,55 +45,68 @@ typedef Changelog = Map<String, Map<Language, List<String>>>;
 const Changelog _changelog = {
   '1.4.0': {
     Language.en: [
-      'set a size limit for each video in simple mode. enter a value in MB or choose a preset.',
+      'in simple mode, enter a size limit in MB for each video. videos that already fit are skipped.',
+      'minimo remembers your quality preset and, on iOS, whether to keep metadata. you choose each time whether to replace the original.',
       'resuming compression no longer counts videos and saved space twice. thanks to @OpenDeernet for the fix!',
     ],
     Language.ru: [
-      'теперь в простом режиме можно задать размер для каждого видео. введите лимит в МБ или выберите готовое значение.',
+      'в простом режиме задайте лимит в МБ для каждого видео. если видео уже укладывается в лимит, minimo пропустит его.',
+      'minimo запоминает выбранное качество сжатия, а на iOS — ещё и настройку сохранения метаданных. замену оригинала нужно выбирать каждый раз.',
       'после возобновления сжатия статистика больше не учитывает видео и сэкономленное место дважды. спасибо @OpenDeernet за исправление!',
     ],
     Language.es: [
-      'en el modo simple puedes fijar un límite por vídeo. introduce un valor en MB o elige uno de los valores sugeridos.',
+      'en el modo simple, indica un límite en MB por vídeo. se omitirán los vídeos que ya estén dentro del límite.',
+      'minimo recuerda la calidad elegida y, en iOS, si quieres conservar los metadatos. tú decides cada vez si reemplazar el original.',
       'al reanudar la compresión, los vídeos y el espacio ahorrado ya no se cuentan dos veces. ¡gracias a @OpenDeernet por la corrección!',
     ],
     Language.pt: [
-      'no modo simples, defina um limite para cada vídeo. digite um valor em MB ou escolha uma das opções.',
+      'no modo simples, defina um limite em MB por vídeo. vídeos que já estão dentro do limite serão ignorados.',
+      'o minimo lembra a qualidade escolhida e, no iOS, se você quer manter os metadados. você decide a cada vez se quer substituir o original.',
       'ao retomar a compactação, os vídeos e o espaço economizado não são mais contados em dobro. agradecemos a @OpenDeernet pela correção!',
     ],
     Language.de: [
-      'im einfachen Modus kannst du für jedes Video eine Größenbegrenzung festlegen. gib einen Wert in MB ein oder wähle eine Vorgabe.',
+      'lege im einfachen Modus ein Größenlimit in MB pro Video fest. Videos innerhalb des Limits werden übersprungen.',
+      'minimo merkt sich die gewählte Qualität und unter iOS auch, ob du Metadaten behalten möchtest. ob du das Original ersetzt, entscheidest du jedes Mal neu.',
       'beim Fortsetzen der Komprimierung werden Videos und eingesparter Speicherplatz nicht mehr doppelt gezählt. danke an @OpenDeernet für die Korrektur!',
     ],
     Language.fr: [
-      'en mode simple, fixez une taille maximale par vidéo. saisissez une valeur en Mo ou choisissez une taille proposée.',
+      'en mode simple, fixe une taille maximale en Mo par vidéo. les vidéos qui respectent déjà cette limite sont ignorées.',
+      'minimo mémorise la qualité choisie et, sur iOS, ton choix de conserver ou non les métadonnées. tu décides à chaque fois de remplacer ou non l’original.',
       'quand la compression reprend, les vidéos et l’espace économisé ne sont plus comptés deux fois. merci à @OpenDeernet pour la correction !',
     ],
     Language.zh: [
-      '在简单模式下，可以为每个视频设置大小上限。输入大小（MB）或选择预设值。',
+      '在简单模式下，可为每个视频设置大小上限（MB）。已符合要求的视频会自动跳过。',
+      'minimo 会记住你选择的压缩质量，在 iOS 上还会记住是否保留元数据。每次替换原视频都需要你手动选择。',
       '恢复压缩后，视频数量和节省的空间不会再重复统计。感谢 @OpenDeernet 修复此问题！',
     ],
     Language.hi: [
-      'सरल मोड में हर वीडियो के लिए आकार की सीमा तय करें। MB में मान दर्ज करें या दिए गए विकल्पों में से चुनें।',
+      'सरल मोड में हर वीडियो के लिए MB में सीमा तय करें। जो वीडियो पहले से सीमा के अंदर हैं, उन्हें छोड़ दिया जाएगा।',
+      'minimo आपकी चुनी हुई क्वालिटी याद रखता है। iOS पर मेटाडेटा रखने का विकल्प भी याद रहता है। मूल वीडियो को बदलने के लिए हर बार यह विकल्प चुनना होगा।',
       'कंप्रेशन फिर से शुरू करने पर वीडियो की संख्या और बची हुई जगह अब दो बार नहीं गिनी जातीं। इस सुधार के लिए @OpenDeernet का धन्यवाद!',
     ],
     Language.nl: [
-      'stel in de eenvoudige modus een maximumgrootte per video in. vul een waarde in MB in of kies een van de opties.',
+      'stel in de eenvoudige modus een maximumgrootte in MB per video in. video’s die al klein genoeg zijn, worden overgeslagen.',
+      'minimo onthoudt de gekozen kwaliteit en op iOS ook of je metadata wilt behouden. je kiest elke keer zelf of je het origineel wilt vervangen.',
       'als je de compressie hervat, worden video’s en bespaarde ruimte niet meer dubbel geteld. bedankt @OpenDeernet voor de oplossing!',
     ],
     Language.ko: [
-      '간단 모드에서 동영상별 최대 용량을 설정할 수 있어요. MB 단위로 입력하거나 미리 설정된 값을 선택하세요.',
+      '간단 모드에서 동영상별 최대 용량을 MB 단위로 설정하세요. 이미 용량 제한을 충족하는 동영상은 건너뛰어요.',
+      'minimo가 선택한 화질을 기억하고 iOS에서는 메타데이터 유지 여부도 기억해요. 원본 교체는 매번 직접 선택해야 해요.',
       '압축을 재개해도 동영상 수와 절약한 공간이 중복 집계되지 않아요. 수정해 주신 @OpenDeernet 님께 감사드립니다!',
     ],
     Language.ja: [
-      'シンプルモードで動画ごとのサイズ上限を設定できます。MB 単位で入力するか、候補から選んでください。',
+      'シンプルモードで動画ごとのサイズ上限を MB 単位で指定できます。すでに上限以内の動画はスキップされます。',
+      'minimo は選択した画質を記憶します。iOS ではメタデータを保持するかどうかも記憶します。元の動画を置き換える場合は毎回選択してください。',
       '圧縮を再開した際に、動画の本数と節約できた容量が二重に集計される問題を修正しました。修正にご協力いただいた @OpenDeernet さん、ありがとうございます！',
     ],
     Language.it: [
-      'in modalità semplice puoi impostare un limite per ogni video. inserisci un valore in MB o scegli una delle opzioni.',
+      'in modalità semplice, imposta un limite in MB per ogni video. i video che rientrano già nel limite vengono saltati.',
+      'minimo ricorda la qualità scelta e, su iOS, se vuoi conservare i metadati. decidi ogni volta se sostituire l’originale.',
       'quando riprendi la compressione, i video e lo spazio risparmiato non vengono più conteggiati due volte. grazie a @OpenDeernet per la correzione!',
     ],
     Language.tr: [
-      'basit modda her video için boyut sınırı belirleyebilirsin. MB cinsinden bir değer gir veya hazır seçeneklerden birini seç.',
+      'basit modda her video için MB cinsinden bir boyut sınırı belirle. sınırı aşmayan videolar atlanır.',
+      'minimo seçtiğin kaliteyi ve iOS’ta meta verileri koruma tercihini hatırlar. orijinal videoyu değiştirip değiştirmeyeceğine her seferinde sen karar verirsin.',
       'sıkıştırmaya devam ettiğinde video sayısı ve kazanılan alan artık iki kez sayılmıyor. düzeltme için teşekkürler @OpenDeernet!',
     ],
   },

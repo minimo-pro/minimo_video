@@ -162,7 +162,7 @@ class SEn extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'saves compressed videos to the $album album instead of recently saved';
+    return 'automatically adds compressed videos to the $album album';
   }
 
   @override
@@ -187,7 +187,7 @@ class SEn extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'the compressed video will be saved, then Photos will ask to confirm deleting the original';
+      'copies the recording date and metadata when possible. Photos asks before deleting the original';
 
   @override
   String get preventScreenSleep => 'keep screen awake';

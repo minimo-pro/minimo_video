@@ -162,7 +162,7 @@ class SRu extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'сохраняет сжатые видео в альбом $album вместо недавних сохранений';
+    return 'автоматически добавляет сжатые видео в альбом $album';
   }
 
   @override
@@ -187,7 +187,7 @@ class SRu extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'сжатое видео сохранится, затем Фото попросит подтвердить удаление оригинала';
+      'по возможности переносит дату съёмки и метаданные. «Фото» запросит подтверждение удаления оригинала';
 
   @override
   String get preventScreenSleep => 'не выключать экран';

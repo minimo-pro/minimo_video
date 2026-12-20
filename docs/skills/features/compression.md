@@ -65,8 +65,8 @@ On older iOS versions, unsupported devices, or denied task admission, the compre
 ## Importing and Adding Videos During Configuration
 
 External imports reuse `CompressRoute(initialVideos, initialSettings)`. iOS
-Shortcuts map High/Medium/Low to the same three preset settings; platform Share
-Sheets use Medium. Shared sources never allow original replacement or deletion.
+Shortcuts override the saved preset for that session. Platform Share Sheets
+use the saved preset, defaulting to Medium. Shared sources never allow original replacement or deletion.
 
 After the start-screen source choice, `CompressScreen` opens the native picker and owns the import. Until native selection is confirmed, it shows the intermediate `VideoLoadingView` instead of an empty settings placeholder; empty `(0, 0)` progress does not reveal settings. Cancellation or a failed empty initial import returns to the start screen. Once `pickProgress(0, total)` confirms a non-empty selection, simple and advanced settings appear and remain interactive while cloud-backed videos download or files copy into cache. Until the first import completes, the preview area shows `MinimoLoader` plus the cloud/large-file hint; zero-byte estimates and the no-savings message stay hidden. After import, each pending thumbnail keeps a compact `MinimoLoader` until its video frame is ready. The Compress button shows its own compact `MinimoLoader` plus picker batch progress and stays disabled until every selected video is ready. Add-more is disabled during import. Top and system back remain available through a confirmation dialog; accepting returns to the start screen while late picker results are ignored. An add-more error restores the actions and shows a localized snackbar.
 

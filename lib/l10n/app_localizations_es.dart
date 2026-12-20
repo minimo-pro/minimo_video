@@ -163,7 +163,7 @@ class SEs extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'guarda los videos comprimidos en el álbum $album en vez de elementos recientes';
+    return 'añade automáticamente los videos comprimidos al álbum $album';
   }
 
   @override
@@ -188,7 +188,7 @@ class SEs extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'el video comprimido se guardará y luego Fotos pedirá confirmar la eliminación del original';
+      'copia la fecha de grabación y los metadatos cuando es posible. Fotos pedirá confirmación antes de eliminar el original';
 
   @override
   String get preventScreenSleep => 'mantener la pantalla encendida';

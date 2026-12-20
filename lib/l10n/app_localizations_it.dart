@@ -163,7 +163,7 @@ class SIt extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'salva i video compressi nell\'album $album invece che tra gli elementi recenti';
+    return 'aggiunge automaticamente i video compressi all’album $album';
   }
 
   @override
@@ -188,7 +188,7 @@ class SIt extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'il video compresso verrà salvato, poi Foto chiederà di confermare l\'eliminazione dell\'originale';
+      'copia la data di registrazione e i metadati quando possibile. Foto chiederà conferma prima di eliminare l’originale';
 
   @override
   String get preventScreenSleep => 'mantieni lo schermo acceso';

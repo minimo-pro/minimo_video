@@ -87,7 +87,7 @@
   "showOverheatWarning": "überhitzungswarnung anzeigen",
   "showOverheatWarningDescription": "zeigt während der komprimierung einen kleinen hinweis, wenn das gerät langsamer werden kann",
   "saveVideosToAlbum": "videos in album speichern",
-  "saveVideosToAlbumDescription": "speichert komprimierte videos im album {album} statt unter den zuletzt gespeicherten",
+  "saveVideosToAlbumDescription": "fügt komprimierte Videos automatisch zum Album {album} hinzu",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -101,7 +101,7 @@
   "saveBesideOriginal": "neben original speichern",
   "saveBesideOriginalDescription": "original behalten und datum sowie metadaten kopieren",
   "replaceOriginal": "original ersetzen",
-  "replaceOriginalDescription": "das komprimierte video wird gespeichert; danach bittet Fotos um bestätigung zum löschen des originals",
+  "replaceOriginalDescription": "übernimmt nach Möglichkeit das Aufnahmedatum und die Metadaten. Fotos fragt vor dem Löschen des Originals nach",
   "preventScreenSleep": "bildschirm aktiv halten",
   "preventScreenSleepDescription": "verhindert den ruhezustand des bildschirms, während videos geladen oder komprimiert werden",
   "clearCache": "cache leeren",

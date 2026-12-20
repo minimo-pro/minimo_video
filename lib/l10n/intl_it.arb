@@ -87,7 +87,7 @@
   "showOverheatWarning": "mostra avviso di surriscaldamento",
   "showOverheatWarningDescription": "mostra un piccolo avviso durante la compressione quando il dispositivo potrebbe rallentare",
   "saveVideosToAlbum": "salva i video in un album",
-  "saveVideosToAlbumDescription": "salva i video compressi nell'album {album} invece che tra gli elementi recenti",
+  "saveVideosToAlbumDescription": "aggiunge automaticamente i video compressi all’album {album}",
   "@saveVideosToAlbumDescription": {
     "placeholders": {
       "album": {
@@ -101,7 +101,7 @@
   "saveBesideOriginal": "salva accanto all'originale",
   "saveBesideOriginalDescription": "mantieni l'originale e copia data e metadati",
   "replaceOriginal": "sostituisci l'originale",
-  "replaceOriginalDescription": "il video compresso verrà salvato, poi Foto chiederà di confermare l'eliminazione dell'originale",
+  "replaceOriginalDescription": "copia la data di registrazione e i metadati quando possibile. Foto chiederà conferma prima di eliminare l’originale",
   "preventScreenSleep": "mantieni lo schermo acceso",
   "preventScreenSleepDescription": "impedisce allo schermo di spegnersi durante il caricamento o la compressione",
   "clearCache": "svuota cache",

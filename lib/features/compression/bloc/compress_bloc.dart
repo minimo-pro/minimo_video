@@ -47,7 +47,7 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
 
   CompressBloc({
     List<PickedVideo> initialVideos = const [],
-    CompressionSettings initialSettings = const CompressionSettings(),
+    CompressionSettings? initialSettings,
     VideoFileAdapter? videoFileAdapter,
     VideoCompressorAdapter? videoCompressorAdapter,
     AppSettingsService? appSettings,
@@ -61,7 +61,17 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
        _screenAwakeService = screenAwakeService ?? ScreenAwakeService.instance,
        _backgroundCompression =
            backgroundCompressionService ?? BackgroundCompressionService(),
-       super(CompressState.initial(initialVideos, settings: initialSettings)) {
+       super(
+         CompressState.initial(
+           initialVideos,
+           settings:
+               initialSettings ??
+               CompressionSettings.fromQuality(
+                 (appSettings ?? AppSettingsService.instance)
+                     .compressionQuality,
+               ),
+         ),
+       ) {
     on<CompressThumbnailsRequested>(_handle(_onThumbnailsRequested));
     on<CompressEstimateRequested>(_handle(_onEstimateRequested));
     on<CompressVideosAdded>(_handle(_onVideosAdded));
@@ -218,32 +228,13 @@ class CompressBloc extends Bloc<CompressEvent, CompressState> {
     CompressSimpleQualityChanged event,
     Emitter<CompressState> emit,
   ) {
-    switch (event.quality) {
-      case SimpleCompressionQuality.high:
-        emit(
-          state.copyWith(
-            settings: const CompressionSettings(crf: 22, resolution: null),
-            isEstimating: true,
-          ),
-        );
-      case SimpleCompressionQuality.medium:
-        emit(
-          state.copyWith(
-            settings: const CompressionSettings(
-              crf: 28,
-              resolution: '1280:720',
-            ),
-            isEstimating: true,
-          ),
-        );
-      case SimpleCompressionQuality.low:
-        emit(
-          state.copyWith(
-            settings: const CompressionSettings(crf: 34, resolution: '854:480'),
-            isEstimating: true,
-          ),
-        );
-    }
+    emit(
+      state.copyWith(
+        settings: CompressionSettings.fromQuality(event.quality),
+        isEstimating: true,
+      ),
+    );
+    unawaited(_appSettings.setCompressionQuality(event.quality));
     _requestEstimate();
   }
 

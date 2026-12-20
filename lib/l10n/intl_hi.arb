@@ -87,7 +87,7 @@
     "showOverheatWarning": "ओवरहीट चेतावनी दिखाएँ",
     "showOverheatWarningDescription": "डिवाइस धीमा हो सकने पर कंप्रेशन के दौरान छोटा बैनर दिखाता है",
     "saveVideosToAlbum": "वीडियो एल्बम में सेव करें",
-    "saveVideosToAlbumDescription": "कंप्रेस्ड वीडियो को {album} एल्बम में सेव करता है",
+    "saveVideosToAlbumDescription": "कंप्रेस किए गए वीडियो अपने आप {album} एल्बम में जोड़ता है",
     "@saveVideosToAlbumDescription": {
         "placeholders": {
             "album": {
@@ -101,7 +101,7 @@
     "saveBesideOriginal": "मूल के पास सेव करें",
     "saveBesideOriginalDescription": "मूल रखें और उसकी तारीख व मेटाडेटा कॉपी करें",
     "replaceOriginal": "मूल बदलें",
-    "replaceOriginalDescription": "कंप्रेस्ड वीडियो सेव होगा, फिर फ़ोटो मूल वीडियो हटाने की पुष्टि मांगेगा",
+    "replaceOriginalDescription": "जहाँ संभव हो, रिकॉर्डिंग की तारीख और मेटाडेटा कॉपी करता है। मूल वीडियो हटाने से पहले फ़ोटो ऐप पुष्टि मांगेगा",
     "preventScreenSleep": "स्क्रीन चालू रखें",
     "preventScreenSleepDescription": "लोडिंग या कंप्रेशन के दौरान स्क्रीन को सोने नहीं देता",
     "clearCache": "कैश साफ़ करें",

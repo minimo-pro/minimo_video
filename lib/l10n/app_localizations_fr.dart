@@ -163,7 +163,7 @@ class SFr extends S {
 
   @override
   String saveVideosToAlbumDescription(String album) {
-    return 'enregistre les vidéos compressées dans l\'album $album plutôt que dans les ajouts récents';
+    return 'ajoute automatiquement les vidéos compressées à l’album $album';
   }
 
   @override
@@ -188,7 +188,7 @@ class SFr extends S {
 
   @override
   String get replaceOriginalDescription =>
-      'la vidéo compressée sera enregistrée, puis Photos demandera de confirmer la suppression de l\'original';
+      'copie si possible la date de prise de vue et les métadonnées. Photos demandera confirmation avant de supprimer l’original';
 
   @override
   String get preventScreenSleep => 'garder l\'écran allumé';
