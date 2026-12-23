@@ -11,7 +11,11 @@ PackageInfo _packageInfo(String version) => PackageInfo(
 );
 
 void main() {
-  for (final (previous, current) in [('1.3.5', '1.3.6'), ('1.3.4', '1.3.5')]) {
+  for (final (previous, current) in [
+    ('1.4.0', '1.4.1'),
+    ('1.3.5', '1.3.6'),
+    ('1.3.4', '1.3.5'),
+  ]) {
     test('bundled $current notes cover every language', () {
       final translations = <String>{};
       for (final language in Language.values) {

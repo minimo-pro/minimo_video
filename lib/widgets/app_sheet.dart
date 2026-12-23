@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:stupid_simple_sheet/stupid_simple_sheet.dart';
 
+// TODO: Once stupid_simple_sheet uses material_ui, let SheetBackground resolve
+// the default surface color in both helpers. It still reads Flutter's legacy theme.
+
 /// Presents [child] in a [StupidSimpleSheetRoute] so a downward swipe at the
 /// top of any nested scrollable dismisses the sheet (native sheet behavior).
 ///

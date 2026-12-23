@@ -31,7 +31,7 @@ import 'package:minimo_video/widgets/pressable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _root = 'store_screenshots/public';
-const _mb = 1024 * 1024;
+const _mb = 1_000_000;
 const _marketingOnly = bool.fromEnvironment(
   'STORE_SCREENSHOTS_ONLY',
   defaultValue: true,

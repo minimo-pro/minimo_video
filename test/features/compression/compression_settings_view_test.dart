@@ -21,10 +21,12 @@ void main() {
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    const mb = 1024 * 1024;
+    const mb = 1_000_000;
     final bloc = CompressBloc(
       videoCompressorAdapter: _PreviewAdapter(),
-      initialVideos: const [PickedVideo(path: '/v', name: 'v', size: 25 * mb)],
+      initialVideos: const [
+        PickedVideo(path: '/v', name: 'v', size: 20_500_000),
+      ],
     );
     addTearDown(bloc.close);
     await tester.pumpWidget(
@@ -59,16 +61,21 @@ void main() {
     expect(bloc.state.settings.targetBytes, 10 * mb);
     expect(find.text('25 MB'), findsNothing);
     tester.view.viewInsets = const FakeViewPadding(bottom: 420);
-    for (final text in ['25', '26', '0', '']) {
+    for (final text in ['20,5', '21', '0', '']) {
       await tester.enterText(input, text);
       await tester.pump();
       await tester.pump();
       expect(enabled(), isFalse);
     }
-    await tester.enterText(input, '24,5');
+    await tester.enterText(input, '20');
     await tester.pump();
     await tester.pump();
-    expect(bloc.state.targetTotal, 24.5 * mb);
+    expect(bloc.state.settings.targetBytes, 20_000_000);
+    expect(enabled(), isTrue);
+    await tester.enterText(input, '19,5');
+    await tester.pump();
+    await tester.pump();
+    expect(bloc.state.targetTotal, 19.5 * mb);
     expect(enabled(), isTrue);
     tester.view.resetViewInsets();
     await tester.pump(const Duration(milliseconds: 200));
@@ -79,7 +86,7 @@ void main() {
     (tester) async {
       final bloc = CompressBloc();
       addTearDown(bloc.close);
-      const mb = CompressionSettings.bytesPerMb;
+      const mb = 1_000_000;
       for (final (limit, skipped) in [(5, 0), (15, 1), (25, 2), (60, 3)]) {
         final state = CompressState.initial(const [
           PickedVideo(path: '/a', name: 'a', size: 10 * mb),
@@ -220,5 +227,5 @@ class _PreviewAdapter extends VideoCompressorAdapter {
     Iterable<String> inputPaths,
     CompressionSettings settings, {
     bool Function()? isCancelled,
-  }) async => (bytes: 10 * 1024 * 1024, hdrPaths: <String>{});
+  }) async => (bytes: 10_000_000, hdrPaths: <String>{});
 }

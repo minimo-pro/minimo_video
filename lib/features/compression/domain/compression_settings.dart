@@ -1,5 +1,4 @@
 class CompressionSettings {
-  static const bytesPerMb = 1024 * 1024;
   final int? targetBytes;
   final double crf;
   final String? resolution;
