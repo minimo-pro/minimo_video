@@ -114,7 +114,7 @@ retry.
 
 - Min SDK: 24
 - Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin Gradle Plugin 2.4.20
-- `android.builtInKotlin=false` and `android.newDsl=false` so plugins that still apply `kotlin-android` keep building. `in_app_review` 2.0.12 is the remaining KGP holdout; `shared_preferences_android` 2.5.4 does not apply KGP.
+- `android.builtInKotlin=true` and `android.newDsl=false`.
 - The wrapper URL is `https://services.gradle.org/distributions/gradle-9.5.0-all.zip` (not `downloads.gradle.org`, and not `gradle-9.5`)
 - JitPack repository is required by `light_compressor_v2`
 - Hardware acceleration remains enabled

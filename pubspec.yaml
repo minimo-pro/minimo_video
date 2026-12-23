@@ -4,7 +4,7 @@ publish_to: 'none'
 version: 1.4.1+53
 
 environment:
-  sdk: ^3.12.0
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
@@ -17,24 +17,24 @@ dependencies:
   url_launcher: ^6.3.3
   light_compressor_v2: 1.15.0
   flutter_bloc: ^9.1.2
-  gal: ^3.0.1
+  gal: ^3.0.2
   flutter_svg: ^2.5.1
   flutter_launcher_icons: ^0.14.4
   auto_route: ^11.2.0
   auto_route_generator: ^10.7.0
-  build_runner: ^2.16.2
-  path_provider: ^2.1.5
+  build_runner: ^2.16.2+1
+  path_provider: ^2.1.7
   path: ^1.9.1
   reel_text: ^0.5.2
   motor: ^1.1.0
   package_info_plus: ^10.2.2
   wakelock_plus: ^1.8.2
-  rate_my_app: ^2.4.2
+  rate_my_app: ^3.0.0
   upgrader: ^14.0.0
   pub_semver: ^2.2.1
   video_player: 2.14.1
   stupid_simple_sheet: ^0.9.1+1
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
 
 dev_dependencies:

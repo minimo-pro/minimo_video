@@ -2,6 +2,11 @@
 
 ## [1.4.1]
 
+### Changed
+
+* Update `rate_my_app` to 3.0.0 and `material_ui` to 1.14.0. Remove the legacy Material theme bridge and raise the minimum Dart version to 3.13.
+* Update `gal` to 3.0.2, `path_provider` to 2.1.7 and `build_runner` to 2.16.2+1.
+
 ### Fixed
 
 * Use decimal units for video limits, displayed file sizes and storage savings. A 20 MB limit now means exactly 20,000,000 bytes, so a 20.5 MB video is no longer skipped.

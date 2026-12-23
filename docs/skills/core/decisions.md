@@ -48,7 +48,7 @@ Picked and compressed files live in app cache until saved/shared. Originals are 
 
 ## Material widgets from `material_ui`
 
-`upgrader` 14 builds its alert with the standalone `material_ui` and `cupertino_ui` packages. App UI imports those packages instead of `package:flutter/material.dart`. `MaterialUiCompatibilityBridge` stays in `MainApp` while `stupid_simple_sheet` and `rate_my_app` still look up the legacy Material theme.
+`upgrader` 14 builds its alert with the standalone `material_ui` and `cupertino_ui` packages. App UI imports those packages instead of `package:flutter/material.dart`. `rate_my_app` 3 also uses `material_ui`. Both app sheet helpers pass an explicit background color to `stupid_simple_sheet`, avoiding its legacy Material theme fallback.
 
 ## Sheets via `stupid_simple_sheet`
 
