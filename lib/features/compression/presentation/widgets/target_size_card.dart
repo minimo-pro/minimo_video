@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/app_localizations.dart';
+import '../../../../services/utils.dart';
 import '../../../../theme/app_colors.dart';
 import '../../bloc/compress_bloc.dart';
 import '../../bloc/compress_event.dart';
@@ -19,7 +20,7 @@ class TargetSizeCard extends StatefulWidget {
 }
 
 class _TargetSizeCardState extends State<TargetSizeCard> {
-  static const mb = CompressionSettings.bytesPerMb;
+  static const mb = Utils.bytesPerMb;
   final _focus = FocusNode();
   late final _controller = TextEditingController(text: _initialValue());
 
@@ -57,7 +58,7 @@ class _TargetSizeCardState extends State<TargetSizeCard> {
 
   void _select(String text) {
     final value = double.tryParse(text.replaceAll(',', '.')) ?? 0;
-    final bytes = (value * mb).floor();
+    final bytes = (value * mb).round();
     if (widget.state.settings.targetBytes == bytes) return;
     context.read<CompressBloc>().add(
       CompressSettingsChanged(CompressionSettings(targetBytes: bytes)),

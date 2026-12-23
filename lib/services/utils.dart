@@ -1,11 +1,17 @@
 class Utils {
+  static const _bytesPerKb = 1000;
+  static const bytesPerMb = 1000 * _bytesPerKb;
+  static const _bytesPerGb = 1000 * bytesPerMb;
+
   static String formatSize(int bytes) {
-    if (bytes < 1024) return '$bytes B';
-    if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
-    if (bytes < 1024 * 1024 * 1024) {
-      return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+    if (bytes < _bytesPerKb) return '$bytes B';
+    if (bytes < bytesPerMb) {
+      return '${(bytes / _bytesPerKb).toStringAsFixed(1)} KB';
     }
-    return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB';
+    if (bytes < _bytesPerGb) {
+      return '${(bytes / bytesPerMb).toStringAsFixed(1)} MB';
+    }
+    return '${(bytes / _bytesPerGb).toStringAsFixed(1)} GB';
   }
 
   static String savingsPercent(int original, int compressed) {

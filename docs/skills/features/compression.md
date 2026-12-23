@@ -1,5 +1,9 @@
 # Video Compression
 
+## File size limits
+
+The per-video limit and displayed file sizes use decimal units (1 MB = 1,000,000 bytes). At 20 MB, files up to and including 20,000,000 bytes are skipped. A 20,500,000-byte file needs compression. The adapter checks the output against the exact byte limit.
+
 ## Presets
 
 | Outcome | Internal CRF tier | Target bitrate | Resolution |

@@ -76,7 +76,7 @@ void main() {
 
         expect(shared?.method, 'share');
         final args = shared!.arguments as Map;
-        final size = count == 0 ? '0 B' : '1.5 GB';
+        final size = count == 0 ? '0 B' : '1.6 GB';
         expect(
           args['text'],
           locale == 'ru'

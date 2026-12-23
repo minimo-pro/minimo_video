@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [1.4.1]
+
+### Fixed
+
+* Use decimal units for video limits, displayed file sizes and storage savings. A 20 MB limit now means exactly 20,000,000 bytes, so a 20.5 MB video is no longer skipped.
+
 ## [1.4.0]
 
 ### Added

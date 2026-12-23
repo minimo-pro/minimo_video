@@ -43,6 +43,47 @@ enum Language {
 typedef Changelog = Map<String, Map<Language, List<String>>>;
 
 const Changelog _changelog = {
+  '1.4.1': {
+    Language.en: [
+      'fixed video size limits. 20 MB now means exactly 20,000,000 bytes.',
+    ],
+    Language.ru: [
+      'исправили расчёт лимита для видео. теперь 20 МБ — это ровно 20 000 000 байт.',
+    ],
+    Language.es: [
+      'corregimos el cálculo del límite de tamaño de los vídeos. ahora 20 MB equivalen exactamente a 20 000 000 bytes.',
+    ],
+    Language.pt: [
+      'corrigimos o cálculo do limite de tamanho dos vídeos. agora 20 MB equivalem a exatamente 20.000.000 bytes.',
+    ],
+    Language.de: [
+      'die Berechnung des Größenlimits für Videos wurde korrigiert. 20 MB entsprechen jetzt genau 20.000.000 Bytes.',
+    ],
+    Language.fr: [
+      'nous avons corrigé le calcul de la taille maximale des vidéos. 20 Mo correspondent désormais à exactement 20 000 000 octets.',
+    ],
+    Language.zh: [
+      '修正了视频大小上限的计算方式。现在 20 MB 正好等于 20,000,000 字节。',
+    ],
+    Language.hi: [
+      'वीडियो की साइज़ सीमा की गणना ठीक कर दी गई है। अब 20 MB का मतलब ठीक 2,00,00,000 बाइट है।',
+    ],
+    Language.nl: [
+      'de berekening van de maximale videogrootte is aangepast. 20 MB is nu precies 20.000.000 bytes.',
+    ],
+    Language.ko: [
+      '동영상 크기 제한 계산 오류를 수정했습니다. 이제 20MB는 정확히 20,000,000바이트입니다.',
+    ],
+    Language.ja: [
+      '動画のサイズ上限の計算を修正しました。20 MB はちょうど 20,000,000 バイトになりました。',
+    ],
+    Language.it: [
+      'abbiamo corretto il calcolo della dimensione massima dei video. ora 20 MB corrispondono esattamente a 20.000.000 byte.',
+    ],
+    Language.tr: [
+      'video boyutu sınırının hesaplanmasındaki hatayı düzelttik. artık 20 MB tam olarak 20.000.000 bayt.',
+    ],
+  },
   '1.4.0': {
     Language.en: [
       'in simple mode, enter a size limit in MB for each video. videos that already fit are skipped.',
