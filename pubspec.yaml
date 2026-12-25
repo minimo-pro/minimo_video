@@ -1,10 +1,10 @@
 name: minimo_video
 description: "minimo (video) - video compression app."
 publish_to: 'none'
-version: 1.4.1+53
+version: 1.4.2+54
 
 environment:
-  sdk: ^3.13.0
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
@@ -16,7 +16,7 @@ dependencies:
   share_plus: ^13.3.1
   url_launcher: ^6.3.3
   light_compressor_v2: 1.15.0
-  flutter_bloc: ^9.1.2
+  flutter_bloc: ^9.1.4
   gal: ^3.0.2
   flutter_svg: ^2.5.1
   flutter_launcher_icons: ^0.14.4

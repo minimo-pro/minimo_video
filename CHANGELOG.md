@@ -1,5 +1,17 @@
 ## [Unreleased]
 
+## [1.4.2]
+
+### Changed
+
+* Update `flutter_bloc` to 9.1.4, raise the minimum Dart version to 3.14 and use Flutter 3.50.2 in CI.
+* Refresh the lockfile, including platform implementations of `path_provider`, `shared_preferences` and `url_launcher`.
+
+### Fixed
+
+* Preserve the display aspect ratio of anamorphic videos in the comparison view on Android with `video_player_android` 2.13.0.
+* Prevent crashes when opening videos with a zero minimum frame duration or closing the comparison during playback operations on iOS with `video_player_avfoundation` 2.12.6.
+
 ## [1.4.1]
 
 ### Changed
