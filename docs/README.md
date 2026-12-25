@@ -2,7 +2,7 @@
 
 Modular documentation for **minimo (video)**. It is written for developers and AI coding agents working in this repository.
 
-Current version: **1.4.1+53** · updated December 21, 2026.
+Current version: **1.4.2+54** · updated December 26, 2026.
 
 ## Structure
 

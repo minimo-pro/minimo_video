@@ -46,7 +46,7 @@ The iOS project uses Flutter's Swift Package Manager integration. Do not add Coc
 
 ## Platform Requirements
 
-- Dart: `^3.13.0`
+- Dart: `^3.14.0` (CI uses Flutter 3.50.2)
 - Android min SDK: 24
 - Android build: JDK 21, Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20. AGP 9.3 lint calls `List.removeLast()`, so a JDK 19 `flutter config --jdk-dir` crashes release builds. Use Android Studio’s bundled JBR or another JDK 21.
 - iOS deployment target: 15.0
