@@ -5,7 +5,7 @@
 `ChangelogService` stores a local versioned changelog map in Dart. Keys are semantic versions, language keys use the `Language` enum, and version comparisons use `pub_semver`.
 The app never fetches changelog content remotely.
 
-The `1.4.2+54` release covers video comparison fixes on Android and iOS in all 13 languages.
+The `1.4.2+55` release covers video comparison fixes in all 13 languages.
 
 The `1.4.1+53` release corrects decimal file size limits and display units in all 13 languages.
 
