@@ -45,43 +45,43 @@ typedef Changelog = Map<String, Map<Language, List<String>>>;
 const Changelog _changelog = {
   '1.4.2': {
     Language.en: [
-      'when comparing videos, some clips could look stretched or the app could crash on iOS. we fixed both issues.',
+      'when comparing videos, some clips could look stretched or the app could crash. we fixed both issues.',
     ],
     Language.ru: [
-      'исправили две ошибки при сравнении видео. некоторые ролики выглядели растянутыми, а на iOS приложение могло закрыться.',
+      'исправили две ошибки при сравнении видео. некоторые ролики выглядели растянутыми, а приложение могло закрыться.',
     ],
     Language.es: [
-      'corregimos dos errores al comparar vídeos. algunos se veían estirados y en iOS la aplicación podía cerrarse de repente.',
+      'corregimos dos errores al comparar vídeos. algunos se veían estirados y la aplicación podía cerrarse de repente.',
     ],
     Language.pt: [
-      'corrigimos dois problemas na comparação de vídeos. alguns vídeos apareciam esticados e, no iOS, o app podia fechar sozinho.',
+      'corrigimos dois problemas na comparação de vídeos. alguns vídeos apareciam esticados e o app podia fechar sozinho.',
     ],
     Language.de: [
-      'wir haben zwei Fehler beim Videovergleich behoben. manche Videos wirkten gestreckt und auf iOS konnte die App abstürzen.',
+      'wir haben zwei Fehler beim Videovergleich behoben. manche Videos wirkten gestreckt und die App konnte abstürzen.',
     ],
     Language.fr: [
-      'nous avons corrigé deux problèmes lors de la comparaison de vidéos. certaines vidéos semblaient étirées et sur iOS, l’application pouvait se fermer brusquement.',
+      'nous avons corrigé deux problèmes lors de la comparaison de vidéos. certaines vidéos semblaient étirées et l’application pouvait se fermer brusquement.',
     ],
     Language.zh: [
-      '修复了对比视频时的两个问题。部分视频的画面会被拉伸，iOS 上应用可能会闪退。',
+      '修复了对比视频时的两个问题。部分视频的画面会被拉伸，应用可能会闪退。',
     ],
     Language.hi: [
-      'वीडियो की तुलना करते समय आने वाली दो समस्याएँ ठीक की गई हैं। कुछ वीडियो खिंचे हुए दिखते थे और iOS पर ऐप अचानक बंद हो सकता था।',
+      'वीडियो की तुलना करते समय आने वाली दो समस्याएँ ठीक की गई हैं। कुछ वीडियो खिंचे हुए दिखते थे और ऐप अचानक बंद हो सकता था।',
     ],
     Language.nl: [
-      'we hebben twee problemen bij het vergelijken van video’s opgelost. sommige video’s leken uitgerekt en op iOS kon de app vastlopen.',
+      'we hebben twee problemen bij het vergelijken van video’s opgelost. sommige video’s leken uitgerekt en de app kon vastlopen.',
     ],
     Language.ko: [
-      '동영상을 비교할 때 일부 영상이 늘어나 보이거나 iOS에서 앱이 갑자기 종료되는 문제를 해결했어요.',
+      '동영상을 비교할 때 일부 영상이 늘어나 보이거나 앱이 갑자기 종료되는 문제를 해결했어요.',
     ],
     Language.ja: [
-      '動画を比較するときに、一部の動画が引き伸ばされて表示される問題と、iOS でアプリが突然終了することがある問題を修正しました。',
+      '動画を比較するときに、一部の動画が引き伸ばされて表示される問題と、アプリが突然終了することがある問題を修正しました。',
     ],
     Language.it: [
-      'abbiamo risolto due problemi durante il confronto dei video. alcuni video apparivano allungati e su iOS l’app poteva chiudersi all’improvviso.',
+      'abbiamo risolto due problemi durante il confronto dei video. alcuni video apparivano allungati e l’app poteva chiudersi all’improvviso.',
     ],
     Language.tr: [
-      'video karşılaştırırken bazı videoların uzamış görünmesine ve iOS’ta uygulamanın aniden kapanmasına yol açan sorunları giderdik.',
+      'video karşılaştırırken bazı videoların uzamış görünmesine ve uygulamanın aniden kapanmasına yol açan sorunları giderdik.',
     ],
   },
   '1.4.1': {
